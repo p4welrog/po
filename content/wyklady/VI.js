@@ -3,22 +3,20 @@ WYKLADY.push({
     id: "VI",
     title: "Narzędzia języka i synteza kursu",
     examples: [
-        { n: 1, section: "Funkcje zakresu", slide: "Problem: powtarzana nazwa", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-class Report(
+        { n: 1, section: "Funkcje zakresu", slide: "Problem: powtarzana nazwa", mode: "split", lesson: null,
+          code: `class Report(
     var title: String = "",
     val lines: MutableList<String> = mutableListOf(),
 ) {
     fun render() = (listOf(title) + lines).joinToString("\\n")
 }
 
-val report = Report()
-report.title = "Raport"
-report.lines += "a"
-report.lines += "b"
-println(report.render())
-//sampleEnd
+fun main() {
+    val report = Report()
+    report.title = "Raport"
+    report.lines += "a"
+    report.lines += "b"
+    println(report.render())
 }` },
         { n: 2, section: "Funkcje zakresu", slide: "`apply` i `also` – zwracają obiekt", mode: "wrap", lesson: null,
           code: `import java.io.File
@@ -121,30 +119,27 @@ fun main() {
 var salary: Double
     get() = salary$delegate.getValue(this, ::salary)
     set(v) { salary$delegate.setValue(this, ::salary, v) }` },
-        { n: 8, section: "Delegowanie właściwości", slide: "`by lazy` – obliczenie przy pierwszym użyciu", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-class Config {
+        { n: 8, section: "Delegowanie właściwości", slide: "`by lazy` – obliczenie przy pierwszym użyciu", mode: "split", lesson: null,
+          code: `class Config {
     val settings: Map<String, String> by lazy {
         println("wczytuję konfigurację")
         mapOf("lang" to "pl")
     }
 }
 
-val c = Config()
-println("utworzono")
-println(c.settings["lang"])     // wczytuję konfigurację, pl
-println(c.settings["lang"])     // pl -- blok nie wykonuje się drugi raz
-//sampleEnd
+fun main() {
+    val c = Config()
+    println("utworzono")
+    println(c.settings["lang"])     // wczytuję konfigurację, pl
+    println(c.settings["lang"])     // pl -- blok nie wykonuje się drugi raz
 }` },
-        { n: 9, section: "Delegowanie właściwości", slide: "`observable` i `vetoable`", mode: "wrap", lesson: null,
+        { n: 9, section: "Delegowanie właściwości", slide: "`observable` i `vetoable`", mode: "split", lesson: null,
           code: `import java.io.File
 import kotlin.math.*
 import kotlin.properties.Delegates
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
-fun main() {
 //sampleStart
 class Thermostat {
     var target: Double by Delegates.observable(20.0) { _, old, new ->
@@ -153,23 +148,22 @@ class Thermostat {
     var limit: Int by Delegates.vetoable(10) { _, _, new -> new in 0..30 }
 }
 
-val t = Thermostat()
-t.target = 22.5        // temperatura: 20.0 -> 22.5
-t.limit = 50           // odrzucone -- limit nadal 10
-t.limit = 25           // przyjęte
-//sampleEnd
-}` },
-        { n: 10, section: "Delegowanie właściwości", slide: "Właściwości z mapy", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-class User(map: Map<String, Any?>) {
+fun main() {
+    val t = Thermostat()
+    t.target = 22.5        // temperatura: 20.0 -> 22.5
+    t.limit = 50           // odrzucone -- limit nadal 10
+    t.limit = 25           // przyjęte
+}
+//sampleEnd` },
+        { n: 10, section: "Delegowanie właściwości", slide: "Właściwości z mapy", mode: "split", lesson: null,
+          code: `class User(map: Map<String, Any?>) {
     val name: String by map
     val age: Int by map
 }
 
-val u = User(mapOf("name" to "Ala", "age" to 21))
-println("\${u.name} \${u.age}")          // Ala 21
-//sampleEnd
+fun main() {
+    val u = User(mapOf("name" to "Ala", "age" to 21))
+    println("\${u.name} \${u.age}")          // Ala 21
 }` },
         { n: 11, section: "Delegowanie właściwości", slide: "Własny delegat: walidacja w jednym miejscu", mode: "decl", lesson: null,
           code: `import java.io.File
@@ -199,26 +193,22 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }
 //sampleEnd` },
-        { n: 12, section: "Inicjalizacja: konstruktor, lateinit, lazy", slide: "`lateinit` – sprawdzanie i wyjątek", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-class Service {
+        { n: 12, section: "Inicjalizacja: konstruktor, lateinit, lazy", slide: "`lateinit` – sprawdzanie i wyjątek", mode: "split", lesson: null,
+          code: `class Service {
     lateinit var repo: MutableList<String>
     fun ready() = ::repo.isInitialized
 }
 
-val s = Service()
-println(s.ready())        // false
-s.repo.size               // UninitializedPropertyAccessException:
-                          // lateinit property repo has not been initialized
-s.repo = mutableListOf()
-println(s.ready())        // true
-//sampleEnd
+fun main() {
+    val s = Service()
+    println(s.ready())        // false
+    s.repo.size               // UninitializedPropertyAccessException:
+                              // lateinit property repo has not been initialized
+    s.repo = mutableListOf()
+    println(s.ready())        // true
 }` },
-        { n: 13, section: "Konwencje operatorów we własnych typach", slide: "Własny kontener: `get`, `set`, `contains`", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-data class Cell(val row: Int, val col: Int)
+        { n: 13, section: "Konwencje operatorów we własnych typach", slide: "Własny kontener: `get`, `set`, `contains`", mode: "split", lesson: null,
+          code: `data class Cell(val row: Int, val col: Int)
 
 class Board(val rows: Int, val cols: Int) {
     private val data = Array(rows) { CharArray(cols) { '.' } }
@@ -228,11 +218,11 @@ class Board(val rows: Int, val cols: Int) {
         cell.row in 0 until rows && cell.col in 0 until cols
 }
 
-val b = Board(2, 3)
-b[0, 1] = 'X'                 // b.set(0, 1, 'X')
-println(b[0, 1])              // X
-println(Cell(2, 0) in b)      // false
-//sampleEnd
+fun main() {
+    val b = Board(2, 3)
+    b[0, 1] = 'X'                 // b.set(0, 1, 'X')
+    println(b[0, 1])              // X
+    println(Cell(2, 0) in b)      // false
 }` },
         { n: 14, section: "Konwencje operatorów we własnych typach", slide: "Pętla `for`: `iterator`", mode: "frag", lesson: null,
           code: `class Board(val rows: Int, val cols: Int) : Iterable<Cell> {
@@ -253,20 +243,18 @@ class Greet(private val name: String) : Command {
 }
 
 fun main() {
-val cmd: Command = Greet("Ola")
-cmd()                         // Cześć, Ola!  -- czyli cmd.invoke()
+    val cmd: Command = Greet("Ola")
+    cmd()                         // Cześć, Ola!  -- czyli cmd.invoke()
 }` },
-        { n: 16, section: "Konwencje operatorów we własnych typach", slide: "`componentN` bez `data class`", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-class Range2(val from: Int, val to: Int) {
+        { n: 16, section: "Konwencje operatorów we własnych typach", slide: "`componentN` bez `data class`", mode: "split", lesson: null,
+          code: `class Range2(val from: Int, val to: Int) {
     operator fun component1() = from
     operator fun component2() = to
 }
 
-val (a, z) = Range2(3, 7)
-println("$a..$z")             // 3..7
-//sampleEnd
+fun main() {
+    val (a, z) = Range2(3, 7)
+    println("$a..$z")             // 3..7
 }` },
         { n: 17, section: "Konwencje operatorów we własnych typach", slide: "Pytanie kontrolne: konwencje", mode: "frag", lesson: null,
           code: `val book = library["978-83"]

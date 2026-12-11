@@ -22,8 +22,24 @@ fun adjust(heater: Heater) {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 2, section: "Dziedziczenie i rozszerzenia", slide: "Wzorzec Adapter – Kontekst", mode: "decl", lesson: null,
-          code: `interface LibType {
+        { n: 2, to: 3, section: "Dziedziczenie i rozszerzenia", slide: "Wzorzec Adapter – Kontekst → Adapter przez kompozycję – Implementacja", mode: "run", lesson: null,
+          code: `import java.io.File
+import kotlin.math.*
+import kotlin.properties.Delegates
+import kotlin.properties.ReadWriteProperty
+import kotlin.reflect.KProperty
+class MyClass {
+    fun g() = println("g()")
+    fun h() = println("h()")
+}
+
+fun useMyClass(mc: MyClass) {
+    mc.g()
+    mc.h()
+}
+
+//sampleStart
+interface LibType {
     fun f1()
     fun f2()
 }
@@ -36,11 +52,7 @@ fun utility2(lt: LibType) {
     lt.f1()
 }
 
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 3, section: "Dziedziczenie i rozszerzenia", slide: "Adapter przez kompozycję – Implementacja", mode: "frag", lesson: null,
-          code: `// MyClass -- klasa final z metodami g() i h()
+// MyClass -- klasa final z metodami g() i h()
 class MyClassAdaptedForLib : LibType {
     val field = MyClass()  // Kompozycja!
 
@@ -55,7 +67,8 @@ fun main() {
     utility2(mc)          // g() h()
     useMyClass(mc.field)  // Dostęp przez pole!
     // Wypisze kolejno: h() g() g() h() g() h()
-}` },
+}
+//sampleEnd` },
         { n: 4, section: "Delegacja klas", slide: "Delegacja bez wsparcia języka", mode: "decl", lesson: null,
           code: `interface Controls {
     fun forward(velocity: Int): String
@@ -423,7 +436,7 @@ fun area(s: Shape) = when (s) {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 22, section: "Sprawdzanie typów", slide: "Przykład: owady nielotne", mode: "decl", lesson: "sealed",
+        { n: 22, to: 23, section: "Sprawdzanie typów", slide: "Przykład: owady nielotne → Sprawdzanie wielu typów", mode: "decl", lesson: "sealed",
           code: `import java.io.File
 import kotlin.math.*
 import kotlin.properties.Delegates
@@ -453,24 +466,6 @@ fun Insect.basic() =
     else
         fly()
 
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}
-//sampleEnd` },
-        { n: 23, section: "Sprawdzanie typów", slide: "Sprawdzanie wielu typów", mode: "decl", lesson: "sealed",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface Insect {
-    fun walk() = "$name: walk"
-    fun fly() = "$name: fly"
-}
-val Any.name
-    get() = this::class.simpleName
-
-//sampleStart
 interface SwimmingInsect: Insect {
     fun swim() = "$name: swim"
 }
@@ -594,12 +589,14 @@ fun main() {
     // 'this' w obiekcie odnosi się do tej jednej instancji
 }` },
         { n: 30, section: "Obiekty (Objects)", slide: "Kotlin – prosty singleton", mode: "split", lesson: "objects",
-          code: `object MySingleton {
+          code: `// Kotlin - wbudowany Singleton
+object MySingleton {
     fun doSomething() { /* ... */ }
 }
 
 fun main() {
-MySingleton.doSomething()
+    // Użycie - bezpośrednie, bez getInstance()
+    MySingleton.doSomething()
 }` },
         { n: 31, section: "Obiekty (Objects)", slide: "`object` dziedziczący", mode: "run", lesson: "objects",
           code: `open class Paint(val color: String) {
@@ -719,8 +716,9 @@ fun main() {
 }
 
 fun main() {
-MyClass.constant
-MyClass.create()
+    // Kotlin:
+    MyClass.constant
+    MyClass.create()
 }` },
         { n: 38, section: "Obiekty towarzyszące (Companion Objects)", slide: "`companion` a `static` w Javie", mode: "frag", lesson: "objects",
           code: `class MyClass {
@@ -788,16 +786,14 @@ fun main() {
 }
 
 fun main() {
-Counter(); Counter()
-println(Counter.n)
+    Counter(); Counter()
+    println(Counter.n)
 }` },
-        { n: 43, section: "Klasy wartościowe (value class)", slide: "Problem: „gołe” typy proste", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-fun transfer(fromAccount: Long, toAccount: Long, amountCents: Long) { }
+        { n: 43, section: "Klasy wartościowe (value class)", slide: "Problem: „gołe” typy proste", mode: "split", lesson: null,
+          code: `fun transfer(fromAccount: Long, toAccount: Long, amountCents: Long) { }
 
-transfer(5000, 12, 34)   // kompiluje się -- ale co jest czym?
-//sampleEnd
+fun main() {
+    transfer(5000, 12, 34)   // kompiluje się -- ale co jest czym?
 }` },
         { n: 44, section: "Klasy wartościowe (value class)", slide: "`value class` – typ bez narzutu", mode: "split", lesson: null,
           code: `@JvmInline value class AccountId(val id: Long)
@@ -807,7 +803,8 @@ transfer(5000, 12, 34)   // kompiluje się -- ale co jest czym?
 fun transfer(from: AccountId, to: AccountId, amount: Cents) { /* ... */ }
 
 fun main() {
-transfer(AccountId(5000), AccountId(12), Cents(34))   // czytelne
+    transfer(AccountId(5000), AccountId(12), Cents(34))   // czytelne
+    // transfer(Cents(34), AccountId(12), AccountId(5000))  // błąd kompilacji
 }` },
         { n: 45, to: 46, section: "Dla chętnych", slide: "Adapter przez dziedziczenie → Adapter przez dziedziczenie – Implementacja", mode: "run", lesson: null,
           code: `import java.io.File

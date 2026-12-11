@@ -3,10 +3,8 @@ WYKLADY.push({
     id: "I",
     title: "Podstawowe koncepcje",
     examples: [
-        { n: 1, section: "Czym jest programowanie obiektowe?", slide: "Pierwszy program – porównanie", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-var accountBalance = 1000.0
+        { n: 1, section: "Czym jest programowanie obiektowe?", slide: "Pierwszy program – porównanie", mode: "decl", lesson: null,
+          code: `var accountBalance = 1000.0
 
 fun withdraw(amount: Double) {
     accountBalance -= amount
@@ -15,12 +13,12 @@ fun withdraw(amount: Double) {
 fun deposit(amount: Double) {
     accountBalance += amount
 }
-//sampleEnd
+
+fun main() {
+    // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 2, section: "Czym jest programowanie obiektowe?", slide: "Pierwszy program – podejście obiektowe", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-class BankAccount(private var balance: Double) {
+        { n: 2, section: "Czym jest programowanie obiektowe?", slide: "Pierwszy program – podejście obiektowe", mode: "split", lesson: null,
+          code: `class BankAccount(private var balance: Double) {
 
     fun withdraw(amount: Double) {
         balance -= amount
@@ -31,10 +29,10 @@ class BankAccount(private var balance: Double) {
     }
 }
 
-// Tworzenie obiektów
-val account1 = BankAccount(1000.0)
-val account2 = BankAccount(500.0)
-//sampleEnd
+fun main() {
+    // Tworzenie obiektów
+    val account1 = BankAccount(1000.0)
+    val account2 = BankAccount(500.0)
 }` },
         { n: 3, section: "Java i Kotlin – charakterystyka języków", slide: "Porównanie – Hello World", mode: "run", lesson: null,
           code: `fun main() {
@@ -46,17 +44,15 @@ val account2 = BankAccount(500.0)
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 5, section: "Java i Kotlin – charakterystyka języków", slide: "Porównanie – klasy i właściwości (c.d.)", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-class Person(var name: String, var age: Int) {
+        { n: 5, section: "Java i Kotlin – charakterystyka języków", slide: "Porównanie – klasy i właściwości (c.d.)", mode: "split", lesson: null,
+          code: `class Person(var name: String, var age: Int) {
     // gettery i settery generowane automatycznie!
 }
 
-val person = Person("Jan", 25)
-println(person.name)  // getter
-person.age = 26       // setter
-//sampleEnd
+fun main() {
+    val person = Person("Jan", 25)
+    println(person.name)  // getter
+    person.age = 26       // setter
 }` },
         { n: 6, section: "Java i Kotlin – charakterystyka języków", slide: "Porównanie – bezpieczeństwo `null`", mode: "frag", lesson: null,
           code: `var name: String = "Jan"
@@ -68,17 +64,15 @@ nullableName = null  // OK
 // println(nullableName.length)  // Błąd kompilacji!
 println(nullableName?.length)  // Safe call - OK
 println(nullableName?.length ?: 0)  // Elvis operator` },
-        { n: 7, to: 8, section: "Java i Kotlin – charakterystyka języków", slide: "Porównanie – klasy danych (c.d.)", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-data class Point(val x: Int, val y: Int)
+        { n: 7, to: 8, section: "Java i Kotlin – charakterystyka języków", slide: "Porównanie – klasy danych (c.d.)", mode: "split", lesson: null,
+          code: `data class Point(val x: Int, val y: Int)
 
-val p1 = Point(1, 2)
-val p2 = Point(1, 2)
-println(p1 == p2)  // true (porównanie wartości)
-println(p1)        // Point(x=1, y=2)
-val p3 = p1.copy(x = 5)  // Point(x=5, y=2)
-//sampleEnd
+fun main() {
+    val p1 = Point(1, 2)
+    val p2 = Point(1, 2)
+    println(p1 == p2)  // true (porównanie wartości)
+    println(p1)        // Point(x=1, y=2)
+    val p3 = p1.copy(x = 5)  // Point(x=5, y=2)
 }` },
         { n: 9, section: "Podstawowe konstrukcje składniowe", slide: "Zmienne – Kotlin", mode: "wrap", lesson: null,
           code: `fun main() {
@@ -129,30 +123,26 @@ fun main() {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 16, section: "Podstawowe konstrukcje składniowe", slide: "Argumenty domyślne i nazwane – Kotlin", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-fun greet(name: String, greeting: String = "Hello") {
+        { n: 16, section: "Podstawowe konstrukcje składniowe", slide: "Argumenty domyślne i nazwane – Kotlin", mode: "split", lesson: null,
+          code: `fun greet(name: String, greeting: String = "Hello") {
     println("$greeting, $name!")
 }
 
-greet("Jan")              // "Hello, Jan!"
-greet("Anna", "Hi")       // "Hi, Anna!"
-//sampleEnd
+fun main() {
+    greet("Jan")              // "Hello, Jan!"
+    greet("Anna", "Hi")       // "Hi, Anna!"
 }` },
-        { n: 17, section: "Podstawowe konstrukcje składniowe", slide: "Argumenty domyślne i nazwane – Kotlin", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-fun createUser(name: String, age: Int, city: String) {
+        { n: 17, section: "Podstawowe konstrukcje składniowe", slide: "Argumenty domyślne i nazwane – Kotlin", mode: "split", lesson: null,
+          code: `fun createUser(name: String, age: Int, city: String) {
     // ...
 }
 
-createUser(
-    name = "Jan",
-    age = 25,
-    city = "Warszawa"
-)
-//sampleEnd
+fun main() {
+    createUser(
+        name = "Jan",
+        age = 25,
+        city = "Warszawa"
+    )
 }` },
         { n: 18, section: "Podstawowe konstrukcje składniowe", slide: "Instrukcje warunkowe – if", mode: "frag", lesson: null,
           code: `val max = if (a > b) a else b

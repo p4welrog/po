@@ -468,17 +468,15 @@ fun main() {
     // Na nullable nie wywołamy metody!
     // s1.length  // Błąd kompilacji
 }` },
-        { n: 38, section: "Typy nullable – podstawy", slide: "Skąd biorą się wartości `null`?", mode: "wrap", lesson: "null-safety",
-          code: `fun main() {
-//sampleStart
-val ascii = mapOf("A" to 65, "B" to 66)
-val code: Int? = ascii["Z"]           // brak klucza → null
-
-class Group(private val grades: List<Int>) {
+        { n: 38, section: "Typy nullable – podstawy", slide: "Skąd biorą się wartości `null`?", mode: "split", lesson: "null-safety",
+          code: `class Group(private val grades: List<Int>) {
     val average: Double?               // brak ocen → null
         get() = if (grades.isEmpty()) null else grades.average()
 }
-//sampleEnd
+
+fun main() {
+    val ascii = mapOf("A" to 65, "B" to 66)
+    val code: Int? = ascii["Z"]           // brak klucza → null
 }` },
         { n: 39, section: "Typy nullable – podstawy", slide: "Pytanie kontrolne: typy nullable", mode: "wrap", lesson: "null-safety",
           code: `fun main() {

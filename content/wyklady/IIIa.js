@@ -29,15 +29,14 @@ fun main() {
     "Single".singleQuote()  // 'Single'
     "Double".doubleQuote()  // "Double"
 }` },
-        { n: 5, section: "Funkcje rozszerzające", slide: "Porównanie z Javą – cd.", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-fun String.singleQuote() = "'$this'"
+        { n: 5, section: "Funkcje rozszerzające", slide: "Porównanie z Javą – cd.", mode: "split", lesson: null,
+          code: `fun String.singleQuote() = "'$this'"
+
 fun String.doubleQuote() = "\\"$this\\""
 
-// Użycie
-val result = "Hi".singleQuote()
-//sampleEnd
+fun main() {
+    // Użycie
+    val result = "Hi".singleQuote()
 }` },
         { n: 6, section: "Funkcje rozszerzające", slide: "Funkcje najwyższego poziomu widziane z Javy", mode: "frag", lesson: null,
           code: `@file:JvmName("StringFunctions")   // opcjonalnie: własna nazwa klasy
@@ -57,13 +56,13 @@ fun main() {
     My().foo()    // 0 -- wywołuje metodę klasy
     My().foo(1)   // 3  - wywołuje extension function
 }` },
-        { n: 8, section: "Funkcje rozszerzające", slide: "Pytanie kontrolne: rozszerzenia", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-class A { fun f() = "member" }
+        { n: 8, section: "Funkcje rozszerzające", slide: "Pytanie kontrolne: rozszerzenia", mode: "split", lesson: null,
+          code: `class A { fun f() = "member" }
+
 fun A.f() = "ext"
-println(A().f())
-//sampleEnd
+
+fun main() {
+    println(A().f())
 }` },
         { n: 9, section: "Argumenty nazwane i domyślne", slide: "Argumenty nazwane – podstawy", mode: "run", lesson: "functions",
           code: `fun color(red: Int, green: Int, blue: Int) =
@@ -133,22 +132,20 @@ fun main() {
 fun main() {
     Color(red = 77)  // (77, 0, 0)
 }` },
-        { n: 14, section: "Argumenty nazwane i domyślne", slide: "Porównanie z Javą – cd.", mode: "wrap", lesson: "functions",
-          code: `fun main() {
-//sampleStart
-class Color(
+        { n: 14, section: "Argumenty nazwane i domyślne", slide: "Porównanie z Javą – cd.", mode: "split", lesson: "functions",
+          code: `class Color(
     val red: Int = 0,
     val green: Int = 0,
     val blue: Int = 0
 )
 
-// Wszystkie te wywołania działają:
-Color()
-Color(255)
-Color(red = 255)
-Color(255, 128)
-Color(red = 255, blue = 128)
-//sampleEnd
+fun main() {
+    // Wszystkie te wywołania działają:
+    Color()
+    Color(255)
+    Color(red = 255)
+    Color(255, 128)
+    Color(red = 255, blue = 128)
 }` },
         { n: 15, section: "Argumenty nazwane i domyślne", slide: "Przykład: joinToString()", mode: "run", lesson: "functions",
           code: `fun main() {
@@ -233,10 +230,8 @@ fun main() {
     val p2 = Point(30, 40)
     val p3 = p1 + p2  // Point(x=40, y=60)
 }` },
-        { n: 23, section: "Przeciążanie funkcji", slide: "Operatory: jednoargumentowe i z typem po lewej", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-data class Money(val cents: Long) {
+        { n: 23, section: "Przeciążanie funkcji", slide: "Operatory: jednoargumentowe i z typem po lewej", mode: "split", lesson: null,
+          code: `data class Money(val cents: Long) {
     operator fun plus(other: Money) = Money(cents + other.cents)
     operator fun times(k: Int) = Money(cents * k)
     operator fun unaryMinus() = Money(-cents)          // -m
@@ -244,11 +239,11 @@ data class Money(val cents: Long) {
 
 operator fun Int.times(m: Money) = m * this            // 3 * m
 
-val m = Money(250)
-println(-m)          // Money(cents=-250)
-println(m * 3)       // Money(cents=750)
-println(3 * m)       // Money(cents=750) -- funkcja rozszerzająca na Int
-//sampleEnd
+fun main() {
+    val m = Money(250)
+    println(-m)          // Money(cents=-250)
+    println(m * 3)       // Money(cents=750)
+    println(3 * m)       // Money(cents=750) -- funkcja rozszerzająca na Int
 }` },
         { n: 24, section: "Przeciążanie funkcji", slide: "`+=` bez `plusAssign`", mode: "wrap", lesson: null,
           code: `import java.io.File
@@ -269,20 +264,18 @@ var total = Money(100)
 total += Money(50)       // działa, choć Money nie ma plusAssign
 //sampleEnd
 }` },
-        { n: 25, section: "Przeciążanie funkcji", slide: "Porównania: `Comparable`", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-data class Version(val major: Int, val minor: Int) : Comparable<Version> {
+        { n: 25, section: "Przeciążanie funkcji", slide: "Porównania: `Comparable`", mode: "split", lesson: null,
+          code: `data class Version(val major: Int, val minor: Int) : Comparable<Version> {
     override fun compareTo(other: Version) =
         compareValuesBy(this, other, { it.major }, { it.minor })
 }
 
-val v = Version(1, 9)
-println(v < Version(2, 0))                                   // true
-val vs = listOf(Version(2, 0), Version(1, 9))
-println(vs.sorted())       // [Version(major=1, minor=9), Version(major=2, minor=0)]
-println(vs.maxOrNull())    // Version(major=2, minor=0)
-//sampleEnd
+fun main() {
+    val v = Version(1, 9)
+    println(v < Version(2, 0))                                   // true
+    val vs = listOf(Version(2, 0), Version(1, 9))
+    println(vs.sorted())       // [Version(major=1, minor=9), Version(major=2, minor=0)]
+    println(vs.maxOrNull())    // Version(major=2, minor=0)
 }` },
         { n: 26, section: "Wyrażenia when", slide: "`when` – podstawy", mode: "frag", lesson: "when",
           code: `fun ordinal(i: Int): String = when (i) {
@@ -376,17 +369,17 @@ fun main() {
     grade(95)  // "A"
     grade(72)  // "C"
 }` },
-        { n: 34, section: "Wyrażenia when", slide: "`when` z kolekcjami", mode: "wrap", lesson: "when",
-          code: `fun main() {
-//sampleStart
-val validNumbers = setOf(1, 3, 5, 7, 9)
+        { n: 34, section: "Wyrażenia when", slide: "`when` z kolekcjami", mode: "decl", lesson: "when",
+          code: `val validNumbers = setOf(1, 3, 5, 7, 9)
 
 fun checkNumber(n: Int) = when (n) {
     in validNumbers -> "Valid"
     !in validNumbers -> "Invalid"
     else -> "Unknown"
 }
-//sampleEnd
+
+fun main() {
+    // tu możesz wypróbować kod ze slajdu
 }` },
         { n: 35, section: "Wyrażenia when", slide: "Porównanie ze `switch` w Javie – cd.", mode: "frag", lesson: "when",
           code: `val result = when (x) {
