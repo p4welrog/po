@@ -432,32 +432,10 @@ fun main() {
     // name - nazwa jako String
     println(Size.Medium.name)       // "Medium"
 }` },
-        { n: 40, section: "Wyliczenia (enum)", slide: "Enum z właściwościami", mode: "decl", lesson: "enums",
-          code: `enum class Direction(val notation: String) {
-    North("N"),
-    South("S"),
-    East("E"),
-    West("W");  // Średnik wymagany!
-
-    val opposite: Direction
-        get() = when (this) {
-            North -> South
-            South -> North
-            West -> East
-            East -> West
-        }
-}
-
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 41, section: "Wyliczenia (enum)", slide: "Enum z właściwościami – użycie", mode: "run", lesson: "enums",
+        { n: 40, to: 41, section: "Wyliczenia (enum)", slide: "Enum z właściwościami → Enum z właściwościami – użycie", mode: "run", lesson: "enums",
           code: `import Direction.*
-import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
+
+//sampleStart
 enum class Direction(val notation: String) {
     North("N"),
     South("S"),
@@ -473,7 +451,6 @@ enum class Direction(val notation: String) {
         }
 }
 
-//sampleStart
 fun main() {
     println(North.notation)           // "N"
     println(North.opposite)           // South

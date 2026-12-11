@@ -68,22 +68,11 @@ nullableName = null  // OK
 // println(nullableName.length)  // Błąd kompilacji!
 println(nullableName?.length)  // Safe call - OK
 println(nullableName?.length ?: 0)  // Elvis operator` },
-        { n: 7, section: "Java i Kotlin – charakterystyka języków", slide: "Porównanie – klasy danych (c.d.)", mode: "decl", lesson: null,
-          code: `data class Point(val x: Int, val y: Int)
-
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 8, section: "Java i Kotlin – charakterystyka języków", slide: "Porównanie – klasy danych (c.d.)", mode: "wrap", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
+        { n: 7, to: 8, section: "Java i Kotlin – charakterystyka języków", slide: "Porównanie – klasy danych (c.d.)", mode: "wrap", lesson: null,
+          code: `fun main() {
+//sampleStart
 data class Point(val x: Int, val y: Int)
 
-fun main() {
-//sampleStart
 val p1 = Point(1, 2)
 val p2 = Point(1, 2)
 println(p1 == p2)  // true (porównanie wartości)

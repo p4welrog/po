@@ -48,32 +48,17 @@ fun log(msg: String): Unit {
     println(lst.sorted())        // [19.2, 22.1, 88.3]
     println(lst.sum())           // 129.6
 }` },
-        { n: 6, section: "Tworzenie klas", slide: "Najprostsza klasa w Kotlinie", mode: "decl", lesson: "classes",
+        { n: 6, to: 7, section: "Tworzenie klas", slide: "Najprostsza klasa w Kotlinie", mode: "run", lesson: "classes",
           code: `class Giraffe
 class Bear
 class Hippo
 
 fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 7, section: "Tworzenie klas", slide: "Najprostsza klasa w Kotlinie", mode: "run", lesson: "classes",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class Giraffe
-class Bear
-class Hippo
-
-//sampleStart
-fun main() {
     val g1 = Giraffe()
     val g2 = Giraffe()
     val b = Bear()
     val h = Hippo()
-}
-//sampleEnd` },
+}` },
         { n: 8, section: "Tworzenie klas", slide: "Java vs Kotlin: Tworzenie obiektów", mode: "frag", lesson: "classes",
           code: `class Animal
 // lub
@@ -219,7 +204,7 @@ fun main() {
     println("Pole: \${rect.area()}")       // Pole: 15
     println("Obwód: \${rect.perimeter()}")  // Obwód: 16
 }` },
-        { n: 18, section: "Właściwości", slide: "Wiele właściwości w klasie", mode: "decl", lesson: "constructors",
+        { n: 18, to: 19, section: "Właściwości", slide: "Wiele właściwości w klasie", mode: "run", lesson: "constructors",
           code: `class Book {
     var title: String = ""
     var author: String = ""
@@ -239,34 +224,6 @@ fun main() {
 }
 
 fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 19, section: "Właściwości", slide: "Wiele właściwości w klasie", mode: "run", lesson: "constructors",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class Book {
-    var title: String = ""
-    var author: String = ""
-    var pages: Int = 0
-    var currentPage: Int = 0
-
-    fun read(pagesRead: Int) {
-        currentPage += pagesRead
-        if (currentPage > pages) {
-            currentPage = pages
-        }
-    }
-
-    fun isFinished(): Boolean {
-        return currentPage >= pages
-    }
-}
-
-//sampleStart
-fun main() {
     val book = Book()
     book.title = "Atomic Kotlin"
     book.author = "Bruce Eckel"
@@ -274,8 +231,7 @@ fun main() {
     book.read(250)
     println(book.currentPage)  // 250
     println(book.isFinished()) // false
-}
-//sampleEnd` },
+}` },
         { n: 20, section: "Konstruktory", slide: "Najprostszy konstruktor", mode: "run", lesson: "constructors",
           code: `class Wombat
 
@@ -464,7 +420,7 @@ class Point(val x: Int, val y: Int)
 println(Point(1, 2) == Point(1, 2))
 //sampleEnd
 }` },
-        { n: 36, section: "Ograniczanie widoczności", slide: "private w klasie", mode: "decl", lesson: "visibility",
+        { n: 36, to: 37, section: "Ograniczanie widoczności", slide: "private w klasie → Enkapsulacja", mode: "run", lesson: "visibility",
           code: `class JetPack {
     private var fuel = 0.0  // [1]
     private var warning = false  // [1]
@@ -488,38 +444,6 @@ println(Point(1, 2) == Point(1, 2))
 }
 
 fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 37, section: "Ograniczanie widoczności", slide: "Enkapsulacja", mode: "run", lesson: "visibility",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class JetPack {
-    private var fuel = 0.0  // [1]
-    private var warning = false  // [1]
-
-    private fun burn() {  // [2]
-        if (fuel > 0) {
-            fuel--
-            println("Spalanie paliwa")
-        }
-    }
-
-    fun fly() {  // [3]
-        burn()
-    }
-
-    fun check() {  // [4]
-        if (fuel < 0.2) {
-            warning = true
-        }
-    }
-}
-
-//sampleStart
-fun main() {
     val jetPack = JetPack()
 
     jetPack.fly()      // OK
@@ -527,8 +451,7 @@ fun main() {
 
     // jetPack.fuel    // BŁĄD -- private
     // jetPack.burn()  // BŁĄD -- private
-}
-//sampleEnd` },
+}` },
         { n: 38, section: "Ograniczanie widoczności", slide: "private na poziomie pliku", mode: "frag", lesson: "visibility",
           code: `// File: Boxes.kt
 package summary2

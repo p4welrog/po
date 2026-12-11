@@ -107,7 +107,7 @@ class DelegatedControls(
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 6, section: "Delegacja klas", slide: "Przykład: Button z wieloma cechami", mode: "decl", lesson: null,
+        { n: 6, to: 7, section: "Delegacja klas", slide: "Przykład: Button z wieloma cechami → Button – delegacja do dwóch interfejsów", mode: "run", lesson: null,
           code: `interface Rectangle {
     fun paint(): String
 }
@@ -128,33 +128,6 @@ class UserInput : MouseManager {
     override fun hovering() = true
 }
 
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 7, section: "Delegacja klas", slide: "Button – delegacja do dwóch interfejsów", mode: "run", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface Rectangle {
-    fun paint(): String
-}
-interface MouseManager {
-    fun clicked(): Boolean
-    fun hovering(): Boolean
-}
-class ButtonImage(val width: Int, val height: Int)
-    : Rectangle {
-    override fun paint() =
-        "painting ButtonImage($width, $height)"
-}
-class UserInput : MouseManager {
-    override fun clicked() = true
-    override fun hovering() = true
-}
-
-//sampleStart
 class Button(
     val width: Int,
     val height: Int,
@@ -171,8 +144,7 @@ fun main() {
     // Można rzutować w górę na oba typy
     val rect: Rectangle = button
     val mouse: MouseManager = button
-}
-//sampleEnd` },
+}` },
         { n: 8, section: "Rzutowanie w dół (Downcasting)", slide: "Problem: wąski interfejs bazowy", mode: "run", lesson: "sealed",
           code: `interface Base {
     fun f()
@@ -837,21 +809,7 @@ fun transfer(from: AccountId, to: AccountId, amount: Cents) { /* ... */ }
 fun main() {
 transfer(AccountId(5000), AccountId(12), Cents(34))   // czytelne
 }` },
-        { n: 45, section: "Dla chętnych", slide: "Adapter przez dziedziczenie", mode: "decl", lesson: null,
-          code: `open class MyClass {
-    fun g() = println("g()")
-    fun h() = println("h()")
-}
-
-fun useMyClass(mc: MyClass) {
-    mc.g()
-    mc.h()
-}
-
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 46, section: "Dla chętnych", slide: "Adapter przez dziedziczenie – Implementacja", mode: "run", lesson: null,
+        { n: 45, to: 46, section: "Dla chętnych", slide: "Adapter przez dziedziczenie → Adapter przez dziedziczenie – Implementacja", mode: "run", lesson: null,
           code: `import java.io.File
 import kotlin.math.*
 import kotlin.properties.Delegates
@@ -869,16 +827,18 @@ fun utility2(lt: LibType) {
     lt.f2()
     lt.f1()
 }
+
+//sampleStart
 open class MyClass {
     fun g() = println("g()")
     fun h() = println("h()")
 }
+
 fun useMyClass(mc: MyClass) {
     mc.g()
     mc.h()
 }
 
-//sampleStart
 class MyClassAdaptedForLib :
     MyClass(), LibType {
     override fun f1() = h()
