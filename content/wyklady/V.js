@@ -70,7 +70,17 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
         { n: 7, section: "Instrukcje sprawdzające", slide: "`require()` – przykład użycia", mode: "decl", lesson: null,
-          code: `import java.io.File
+          code: `// Na stronie pliki są w pamięci: serwer Kotlin Playground nie pozwala zapisywać na dysku.
+val pliki = mutableMapOf("Results.txt" to "Results\\n# ok\\n", "trace.txt" to "main -> f -> g\\n")
+
+class File(val name: String) {
+    fun exists() = name in pliki
+    fun length() = (pliki[name] ?: "").length.toLong()
+    fun readText() = pliki[name] ?: throw java.io.FileNotFoundException(name)
+    fun writeText(text: String) { pliki[name] = text }
+    fun appendText(text: String) { pliki[name] = (pliki[name] ?: "") + text; println("[$name] $text") }
+    fun bufferedReader() = readText().reader().buffered()
+}
 
 //sampleStart
 fun getTrace(fileName: String): String {
@@ -196,7 +206,17 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
         { n: 21, section: "Czyszczenie zasobów", slide: "Kotlin: `use()` – eleganckie rozwiązanie", mode: "wrap", lesson: null,
-          code: `import java.io.File
+          code: `// Na stronie pliki są w pamięci: serwer Kotlin Playground nie pozwala zapisywać na dysku.
+val pliki = mutableMapOf("Results.txt" to "Results\\n# ok\\n", "trace.txt" to "main -> f -> g\\n")
+
+class File(val name: String) {
+    fun exists() = name in pliki
+    fun length() = (pliki[name] ?: "").length.toLong()
+    fun readText() = pliki[name] ?: throw java.io.FileNotFoundException(name)
+    fun writeText(text: String) { pliki[name] = text }
+    fun appendText(text: String) { pliki[name] = (pliki[name] ?: "") + text; println("[$name] $text") }
+    fun bufferedReader() = readText().reader().buffered()
+}
 
 fun main() {
 //sampleStart
