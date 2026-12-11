@@ -43,9 +43,9 @@ val percentage =
 
 fun main() {
     val r = parse("42x")
-    r.isFailure                 // true
-    r.getOrNull()               // null
-    r.getOrElse { 0 }           // 0
+    println(r.isFailure)                 // true
+    println(r.getOrNull())               // null
+    println(r.getOrElse { 0 })           // 0
     r.onFailure { println("Błąd: \${it.message}") }
 }` },
         { n: 5, section: "Obsługa wyjątków", slide: "Pytanie kontrolne: `try` jako wyrażenie", mode: "split", lesson: "exceptions",

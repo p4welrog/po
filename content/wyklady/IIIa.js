@@ -53,8 +53,8 @@ fun My.foo() = 1        // Nigdy nie zostanie wywołana!
 fun My.foo(i: Int) = i + 2  // OK - inna sygnatura
 
 fun main() {
-    My().foo()    // 0 -- wywołuje metodę klasy
-    My().foo(1)   // 3  - wywołuje extension function
+    println(My().foo())    // 0 -- wywołuje metodę klasy
+    println(My().foo(1))   // 3  - wywołuje extension function
 }` },
         { n: 8, section: "Funkcje rozszerzające", slide: "Pytanie kontrolne: rozszerzenia", mode: "split", lesson: null,
           code: `class A { fun f() = "member" }
@@ -100,9 +100,9 @@ fun main() {
 ) = "($red, $green, $blue)"
 
 fun main() {
-    color(139)              // "(139, 0, 0)"
+    println(color(139))              // "(139, 0, 0)"
     color(blue = 139)       // "(0, 0, 139)"
-    color(255, 165)         // "(255, 165, 0)"
+    println(color(255, 165))         // "(255, 165, 0)"
     color(red = 128, blue = 128) // "(128, 0, 128)"
 }` },
         { n: 12, section: "Argumenty nazwane i domyślne", slide: "Przecinek końcowy (trailing comma)", mode: "decl", lesson: "functions",
@@ -146,9 +146,9 @@ fun main() {
           code: `fun main() {
     val list = listOf(1, 2, 3)
 
-    list.toString()  // "[1, 2, 3]"
+    println(list.toString())  // "[1, 2, 3]"
 
-    list.joinToString()  // "1, 2, 3"
+    println(list.joinToString())  // "1, 2, 3"
 
     list.joinToString(
         prefix = "(",
@@ -174,21 +174,21 @@ fun main() {
 
 fun main() {
     val o = Overloading()
-    o.f()      // 0
-    o.f(11)    // 13
+    println(o.f())      // 0
+    println(o.f(11))    // 13
 }` },
         { n: 18, section: "Przeciążanie funkcji", slide: "Antywzorzec: imitowanie argumentów domyślnych", mode: "run", lesson: null,
           code: `fun f(n: Int) = n + 373
 fun f() = f(0)  // Wywołuje pierwszą funkcję
 
 fun main() {
-    f()  // 373
+    println(f())  // 373
 }` },
         { n: 19, section: "Przeciążanie funkcji", slide: "Antywzorzec: imitowanie argumentów domyślnych", mode: "run", lesson: null,
           code: `fun f(n: Int = 0) = n + 373
 
 fun main() {
-    f()  // 373
+    println(f())  // 373
 }` },
         { n: 20, section: "Przeciążanie funkcji", slide: "Przeciążanie a argumenty domyślne", mode: "run", lesson: null,
           code: `fun foo(n: Int = 99) {
@@ -211,8 +211,8 @@ fun add(i: Int, j: Int) = i + j
 fun add(i: Double, j: Double) = i + j
 
 fun main() {
-    add(5, 6)           // Int version
-    add(56.23, 44.77)   // Double version
+    println(add(5, 6))           // Int version
+    println(add(56.23, 44.77))   // Double version
 }` },
         { n: 22, section: "Przeciążanie funkcji", slide: "Przeciążanie operatorów", mode: "run", lesson: null,
           code: `data class Point(val x: Int, val y: Int) {
@@ -355,8 +355,8 @@ fun main() {
 }
 
 fun main() {
-    grade(95)  // "A"
-    grade(72)  // "C"
+    println(grade(95))  // "A"
+    println(grade(72))  // "C"
 }` },
         { n: 34, section: "Wyrażenia when", slide: "`when` z kolekcjami", mode: "decl", lesson: "when",
           code: `val validNumbers = setOf(1, 3, 5, 7, 9)
