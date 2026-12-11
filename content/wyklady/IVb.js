@@ -145,9 +145,9 @@ class Button(
 
 fun main() {
     val button = Button(10, 5)
-    button.paint()      // z Rectangle
-    button.clicked()    // z MouseManager
-    button.hovering()   // z MouseManager
+    println(button.paint())      // z Rectangle
+    println(button.clicked())    // z MouseManager
+    println(button.hovering())   // z MouseManager
 
     // Można rzutować w górę na oba typy
     val rect: Rectangle = button
@@ -1051,11 +1051,11 @@ class WithDefault {
 }
 
 fun main() {
-    WithNamed.s()                // OK
-    WithNamed.Named.s()          // OK
+    println(WithNamed.s())                // OK
+    println(WithNamed.Named.s())          // OK
 
-    WithDefault.s()              // OK
-    WithDefault.Companion.s()    // OK - domyślna nazwa
+    println(WithDefault.s())              // OK
+    println(WithDefault.Companion.s())    // OK - domyślna nazwa
 }` },
         { n: 59, section: "Dla chętnych", slide: "Rozszerzenia obiektów towarzyszących", mode: "run", lesson: null,
           code: `class WithCompanion {

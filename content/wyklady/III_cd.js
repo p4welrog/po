@@ -382,10 +382,10 @@ val length = s!!.length  // Tylko jeśli jesteś pewien!` },
 
 fun main() {
     val s1: String? = null
-    s1.isNullOrEmpty()  // true - bez safe call!
+    println(s1.isNullOrEmpty())  // true - bez safe call!
 
     val s2 = ""
-    s2.isNullOrEmpty()  // true
+    println(s2.isNullOrEmpty())  // true
 }` },
         { n: 38, section: "Rozszerzenia dla typów nullable", slide: "Biblioteka standardowa", mode: "run", lesson: null,
           code: `fun main() {
@@ -432,8 +432,8 @@ fun main() {
 fun <T> identity(arg: T): T = arg
 
 fun main() {
-    identity("Yellow")  // String
-    identity(1)         // Int
+    println(identity("Yellow"))  // String
+    println(identity(1))         // Int
 
     val d: Dog = identity(Dog())
 }
@@ -449,8 +449,8 @@ fun <T> List<T>.firstOrNull(): T? =
     if (isEmpty()) null else this[0]
 
 fun main() {
-    listOf(1, 2, 3).first()       // 1
-    emptyList<Int>().firstOrNull() // null
+    println(listOf(1, 2, 3).first())       // 1
+    println(emptyList<Int>().firstOrNull()) // null
 }` },
         { n: 43, section: "Wprowadzenie do typów generycznych", slide: "`Any` – uniwersalny typ?", mode: "run", lesson: null,
           code: `class AnyHolder(private val value: Any) {
@@ -510,8 +510,8 @@ fun main() {
     get() = if (isEmpty()) null else this[0]
 
 fun main() {
-    listOf(1, 2, 3).firstOrNull  // 1
-    emptyList<String>().firstOrNull  // null
+    println(listOf(1, 2, 3).firstOrNull)  // 1
+    println(emptyList<String>().firstOrNull)  // null
 }` },
         { n: 49, section: "Właściwości rozszerzające", slide: "Przykład – indices", mode: "run", lesson: null,
           code: `val String.indices: IntRange
@@ -521,8 +521,8 @@ fun main() {
 fun String.indices() = 0 until length
 
 fun main() {
-    "abc".indices    // Property
-    "abc".indices()  // Function
+    println("abc".indices)    // Property
+    println("abc".indices())  // Function
 }` },
         { n: 50, section: "break i continue", slide: "Etykiety", mode: "wrap", lesson: "while",
           code: `fun main() {

@@ -195,8 +195,8 @@ class BonoboB : Bonobo()
 fun GreatApe.info() = "wt: $weight age: $age"
 
 fun main() {
-    Bonobo().info()      // "wt: 100.0 age: 12"
-    Chimpanzee().info()  // "wt: 100.0 age: 12"
+    println(Bonobo().info())      // "wt: 100.0 age: 12"
+    println(Chimpanzee().info())  // "wt: 100.0 age: 12"
 }` },
         { n: 15, section: "Dziedziczenie i inicjalizacja klasy bazowej", slide: "Nadpisywanie metod", mode: "decl", lesson: "inheritance",
           code: `open class GreatApe {
@@ -419,7 +419,7 @@ class Actual(override val ch: Char) : Parent {
 }
 
 fun main() {
-    Actual('A').g()  // "ch = A; f() = 17"
+    println(Actual('A').g())  // "ch = A; f() = 17"
 }` },
         { n: 31, to: 32, section: "Klasy abstrakcyjne", slide: "Wzorzec Metoda szablonowa (Template Method) → Metoda szablonowa – po co?", mode: "split", lesson: "inheritance",
           code: `abstract class Exporter {
@@ -496,13 +496,13 @@ class Circle : Shape {
 }
 
 fun processShape(shape: Shape) {
-    shape.draw()  // OK
+    println(shape.draw())  // OK
     // shape.radius()  // BŁĄD! Shape nie ma radius()
 }
 
 fun main() {
     val circle = Circle()
-    circle.radius()  // OK - widzimy typ Circle
+    println(circle.radius())  // OK - widzimy typ Circle
     processShape(circle)  // rzutowanie w górę do Shape
 }
 //sampleEnd` },
@@ -839,7 +839,17 @@ fun main() {
     service.process("data")
 }` },
         { n: 60, section: "Kompozycja", slide: "Strategia z lambdą", mode: "run", lesson: null,
-          code: `import java.io.File
+          code: `// Na stronie pliki są w pamięci: serwer Kotlin Playground nie pozwala zapisywać na dysku.
+val pliki = mutableMapOf("Results.txt" to "Results\\n# ok\\n", "trace.txt" to "main -> f -> g\\n")
+
+class File(val name: String) {
+    fun exists() = name in pliki
+    fun length() = (pliki[name] ?: "").length.toLong()
+    fun readText() = pliki[name] ?: throw java.io.FileNotFoundException(name)
+    fun writeText(text: String) { pliki[name] = text }
+    fun appendText(text: String) { pliki[name] = (pliki[name] ?: "") + text; println("[$name] $text") }
+    fun bufferedReader() = readText().reader().buffered()
+}
 
 //sampleStart
 class Service(private val log: (String) -> Unit) {

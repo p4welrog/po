@@ -54,7 +54,7 @@ val len = name?.let { it.length } ?: 0                   // 4
 val text = Report().run {
     title = "Raport"
     lines += "a"
-    render()                      // wynik bloku
+    println(render())                      // wynik bloku
 }
 
 val s = with(StringBuilder()) {
@@ -182,7 +182,7 @@ fun main() {
 fun main() {
     val s = Service()
     println(s.ready())        // false
-    s.repo.size               // UninitializedPropertyAccessException:
+    println(s.repo.size)               // UninitializedPropertyAccessException:
                               // lateinit property repo has not been initialized
     s.repo = mutableListOf()
     println(s.ready())        // true
