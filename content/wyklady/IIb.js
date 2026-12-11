@@ -290,12 +290,7 @@ fun main() {
     // 5 7 11 13 17 19 23 primes
 }` },
         { n: 24, section: "Listy argumentów zmiennej długości", slide: "Operator rozwinięcia `*` (spread)", mode: "run", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-fun varargs(s: String, vararg ints: Int) {
+          code: `fun varargs(s: String, vararg ints: Int) {
     for (i in ints) {
         print("$i ")
     }

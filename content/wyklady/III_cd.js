@@ -426,12 +426,7 @@ fun main() {
     val s: String = h3.getValue()
 }` },
         { n: 41, section: "Wprowadzenie do typów generycznych", slide: "Funkcje generyczne", mode: "run", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class Dog { fun bark() = "Ruff!" }
+          code: `class Dog { fun bark() = "Ruff!" }
 
 //sampleStart
 fun <T> identity(arg: T): T = arg
@@ -470,12 +465,7 @@ fun main() {
     // any.bark()  // Błąd - any jest typu Any!
 }` },
         { n: 44, section: "Wprowadzenie do typów generycznych", slide: "Generyki zachowują typ (dla kompilatora)", mode: "run", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class Dog { fun bark() = "Ruff!" }
+          code: `class Dog { fun bark() = "Ruff!" }
 
 //sampleStart
 class GenericHolder<T>(private val value: T) {

@@ -65,12 +65,7 @@ class Animal {}
 // Tworzenie obiektu
 val a = Animal()` },
         { n: 9, section: "Tworzenie klas", slide: "Wyświetlanie obiektów", mode: "run", lesson: "classes",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class Giraffe
+          code: `class Giraffe
 
 //sampleStart
 fun main() {
@@ -309,12 +304,7 @@ fun main() {
     // Ciało klasy
 }` },
         { n: 28, section: "Konstruktory", slide: "toString() – reprezentacja tekstowa", mode: "run", lesson: "constructors",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class AlienSpecies(
+          code: `class AlienSpecies(
     val name: String,
     val eyes: Int,
     val hands: Int,
