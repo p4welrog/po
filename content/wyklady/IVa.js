@@ -281,33 +281,13 @@ fun main() {
     val d1 = Derived(11)  // d1.i == 11
     val d2 = Derived()    // d2.i == 9
 }` },
-        { n: 21, section: "Dziedziczenie i inicjalizacja klasy bazowej", slide: "Zasada podstawienia Liskov (LSP)", mode: "decl", lesson: "inheritance",
-          code: `open class Rectangle(open var width: Int, open var height: Int) {
-    fun area() = width * height
-}
-
-class Square(side: Int) : Rectangle(side, side) {
-    private var side = side                  // kwadrat musi zostać kwadratem
-    override var width: Int
-        get() = side
-        set(v) { side = v }
-    override var height: Int
-        get() = side
-        set(v) { side = v }
-}
-
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 22, section: "Dziedziczenie i inicjalizacja klasy bazowej", slide: "LSP – dlaczego `Square : Rectangle` łamie zasadę", mode: "wrap", lesson: "inheritance",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
+        { n: 21, to: 22, section: "Dziedziczenie i inicjalizacja klasy bazowej", slide: "Zasada podstawienia Liskov (LSP) → LSP – dlaczego `Square : Rectangle` łamie zasadę", mode: "wrap", lesson: "inheritance",
+          code: `fun main() {
+//sampleStart
 open class Rectangle(open var width: Int, open var height: Int) {
     fun area() = width * height
 }
+
 class Square(side: Int) : Rectangle(side, side) {
     private var side = side                  // kwadrat musi zostać kwadratem
     override var width: Int
@@ -318,8 +298,6 @@ class Square(side: Int) : Rectangle(side, side) {
         set(v) { side = v }
 }
 
-fun main() {
-//sampleStart
 fun stretch(r: Rectangle) {
     r.width = 10
     r.height = 2
@@ -469,37 +447,9 @@ class Actual(override val ch: Char) : Parent {
 fun main() {
 Actual('A').g()  // "ch = A; f() = 17"
 }` },
-        { n: 31, section: "Klasy abstrakcyjne", slide: "Wzorzec Metoda szablonowa (Template Method)", mode: "decl", lesson: "inheritance",
-          code: `abstract class Exporter {
-    // metoda szablonowa (domyślnie final)
-    fun export(rows: List<List<String>>): String =
-        header() + rows.joinToString("") { row(it) } + footer()
-
-    protected abstract fun row(cells: List<String>): String  // krok obowiązkowy
-    protected open fun header() = ""                         // haki: kroki
-    protected open fun footer() = ""                         // opcjonalne
-}
-
-class CsvExporter : Exporter() {
-    override fun row(cells: List<String>) = cells.joinToString(";") + "\\n"
-}
-
-class HtmlExporter : Exporter() {
-    override fun header() = "<table>\\n"
-    override fun row(cells: List<String>) =
-        cells.joinToString("", "<tr>", "</tr>\\n") { "<td>$it</td>" }
-    override fun footer() = "</table>"
-}
-
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 32, section: "Klasy abstrakcyjne", slide: "Metoda szablonowa – po co?", mode: "wrap", lesson: "inheritance",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
+        { n: 31, to: 32, section: "Klasy abstrakcyjne", slide: "Wzorzec Metoda szablonowa (Template Method) → Metoda szablonowa – po co?", mode: "wrap", lesson: "inheritance",
+          code: `fun main() {
+//sampleStart
 abstract class Exporter {
     // metoda szablonowa (domyślnie final)
     fun export(rows: List<List<String>>): String =
@@ -509,9 +459,11 @@ abstract class Exporter {
     protected open fun header() = ""                         // haki: kroki
     protected open fun footer() = ""                         // opcjonalne
 }
+
 class CsvExporter : Exporter() {
     override fun row(cells: List<String>) = cells.joinToString(";") + "\\n"
 }
+
 class HtmlExporter : Exporter() {
     override fun header() = "<table>\\n"
     override fun row(cells: List<String>) =
@@ -519,56 +471,38 @@ class HtmlExporter : Exporter() {
     override fun footer() = "</table>"
 }
 
-fun main() {
-//sampleStart
 val rows = listOf(listOf("Kawa", "12.50"), listOf("Herbata", "9.00"))
 println(CsvExporter().export(rows))    // Kawa;12.50 / Herbata;9.00
 println(HtmlExporter().export(rows))   // <table> <tr><td>Kawa</td>... </table>
 //sampleEnd
 }` },
-        { n: 33, section: "Rzutowanie w górę (upcasting)", slide: "Podstawowy przykład rzutowania w górę", mode: "decl", lesson: "inheritance",
-          code: `interface Shape {
-    fun draw(): String
-    fun erase(): String
-}
-
-class Circle : Shape {
-    override fun draw() = "Circle.draw"
-    override fun erase() = "Circle.erase"
-}
-
-class Square : Shape {
-    override fun draw() = "Square.draw"
-    override fun erase() = "Square.erase"
-}
-
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 34, section: "Rzutowanie w górę (upcasting)", slide: "Wykorzystanie rzutowania w górę", mode: "run", lesson: "inheritance",
+        { n: 33, to: 34, section: "Rzutowanie w górę (upcasting)", slide: "Podstawowy przykład rzutowania w górę → Wykorzystanie rzutowania w górę", mode: "run", lesson: "inheritance",
           code: `import java.io.File
 import kotlin.math.*
 import kotlin.properties.Delegates
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
-interface Shape {
-    fun draw(): String
-    fun erase(): String
-}
-class Circle : Shape {
-    override fun draw() = "Circle.draw"
-    override fun erase() = "Circle.erase"
-}
-class Square : Shape {
-    override fun draw() = "Square.draw"
-    override fun erase() = "Square.erase"
-}
 class Triangle : Shape {
     override fun draw() = "Triangle.draw"
     override fun erase() = "Triangle.erase"
 }
 
 //sampleStart
+interface Shape {
+    fun draw(): String
+    fun erase(): String
+}
+
+class Circle : Shape {
+    override fun draw() = "Circle.draw"
+    override fun erase() = "Circle.erase"
+}
+
+class Square : Shape {
+    override fun draw() = "Square.draw"
+    override fun erase() = "Square.erase"
+}
+
 fun show(shape: Shape) {
     println("Show: \${shape.draw()}")
 }
@@ -731,7 +665,7 @@ fun main() {
     println(talk(Dog()))  // "Bark!"
     println(talk(Cat()))  // "Meow"
 }` },
-        { n: 44, section: "Polimorfizm", slide: "Złożony przykład: gra fantasy (1)", mode: "decl", lesson: "inheritance",
+        { n: 44, to: 46, section: "Polimorfizm", slide: "Złożony przykład: gra fantasy (1) → Złożony przykład: gra fantasy (2) → Polimorficzne wywołania", mode: "run", lesson: "inheritance",
           code: `abstract class Character(val name: String) {
     abstract fun play(): String
 }
@@ -744,26 +678,6 @@ interface Magician {
     fun doMagic() = "Magic!"
 }
 
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 45, section: "Polimorfizm", slide: "Złożony przykład: gra fantasy (2)", mode: "decl", lesson: "inheritance",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-abstract class Character(val name: String) {
-    abstract fun play(): String
-}
-interface Fighter {
-    fun fight() = "Fight!"
-}
-interface Magician {
-    fun doMagic() = "Magic!"
-}
-
-//sampleStart
 class Warrior : Character("Warrior"), Fighter {
     override fun play() = fight()
 }
@@ -776,36 +690,6 @@ class FightingElf : Elf(), Fighter {
     override fun play() = super.play() + fight()
 }
 
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}
-//sampleEnd` },
-        { n: 46, section: "Polimorfizm", slide: "Polimorficzne wywołania", mode: "run", lesson: "inheritance",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-abstract class Character(val name: String) {
-    abstract fun play(): String
-}
-interface Fighter {
-    fun fight() = "Fight!"
-}
-interface Magician {
-    fun doMagic() = "Magic!"
-}
-class Warrior : Character("Warrior"), Fighter {
-    override fun play() = fight()
-}
-open class Elf : Character("Elf"), Magician {
-    override fun play() = doMagic()
-}
-class FightingElf : Elf(), Fighter {
-    override fun play() = super.play() + fight()
-}
-
-//sampleStart
 fun Character.playTurn() =
     println("$name: \${play()}")
 
@@ -818,8 +702,7 @@ fun main() {
     // Warrior: Fight!
     // Elf: Magic!
     // FightingElf: Magic!Fight!
-}
-//sampleEnd` },
+}` },
         { n: 47, section: "Polimorfizm", slide: "Problem: sprawdzanie typów zamiast polimorfizmu", mode: "decl", lesson: "inheritance",
           code: `import java.io.File
 import kotlin.math.*
@@ -965,7 +848,7 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }
 //sampleEnd` },
-        { n: 55, section: "Kompozycja", slide: "Kompozycja w praktyce: samochód", mode: "decl", lesson: null,
+        { n: 55, to: 56, section: "Kompozycja", slide: "Kompozycja w praktyce: samochód → Samochód jako kompozycja", mode: "run", lesson: null,
           code: `class Engine {
     fun start() = println("Engine start")
     fun stop() = println("Engine stop")
@@ -984,31 +867,6 @@ class Door(val side: String) {
     fun open() = println("$side door open")
 }
 
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 56, section: "Kompozycja", slide: "Samochód jako kompozycja", mode: "run", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class Engine {
-    fun start() = println("Engine start")
-    fun stop() = println("Engine stop")
-}
-class Wheel {
-    fun inflate(psi: Int) = println("Inflate($psi)")
-}
-class Window(val side: String) {
-    fun rollUp() = println("$side window up")
-}
-class Door(val side: String) {
-    val window = Window(side)
-    fun open() = println("$side door open")
-}
-
-//sampleStart
 class Car {
     val engine = Engine()
     val wheels = List(4) { Wheel() }
@@ -1022,8 +880,7 @@ fun main() {
     car.rightDoor.window.rollUp()
     car.wheels[0].inflate(72)
     car.engine.start()
-}
-//sampleEnd` },
+}` },
         { n: 57, section: "Kompozycja", slide: "Ukrywanie implementacji przez kompozycję", mode: "decl", lesson: null,
           code: `class Features {
     fun f1() = "feature1"

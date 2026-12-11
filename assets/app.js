@@ -596,6 +596,9 @@
     root.querySelectorAll(".example").forEach(el => lazyObs.observe(el));
   }
 
+  // numer przykładu; scalony z kilku bloków (ciąg dalszy na kolejnych slajdach): „#7–8”
+  const exNum = e => "#" + e.n + (e.to && e.to !== e.n ? "–" + e.to : "");
+
   function renderLecture(id, n) {
     closeFocus();
     const w = WYKLADY.find(x => x.id === id);
@@ -623,12 +626,12 @@
         ${sec.items.map(e => `
           <section class="example panel kt ${e.mode}" id="ex-${e.n}">
             <div class="focus-bar">
-              <div class="focus-title"><span class="num">#${e.n}</span>${inline(e.slide)}</div>
+              <div class="focus-title"><span class="num">${exNum(e)}</span>${inline(e.slide)}</div>
               ${fontSeg()}
               ${closeBtn}
             </div>
             <div class="panel-head">
-              <span class="badge kt">#${e.n}</span><span class="hint ex-slide">${inline(e.slide)}</span>
+              <span class="badge kt">${exNum(e)}</span><span class="hint ex-slide">${inline(e.slide)}</span>
               ${MODE[e.mode][0] ? `<span class="pill plain">${MODE[e.mode][0]}</span>` : ""}
               <div class="tools">
                 <button type="button" class="tool ex-max" title="Pełny ekran">${ICON.expand}</button>
@@ -654,7 +657,9 @@
     });
     mountLazy(view);
     if (n) {
-      const el = document.getElementById("ex-" + n);
+      // numer z wnętrza scalonego przykładu (np. 8 w „#7–8”) prowadzi do jego początku
+      const hit = w.examples.find(x => x.n <= Number(n) && Number(n) <= (x.to || x.n));
+      const el = hit && document.getElementById("ex-" + hit.n);
       if (el) {
         mountPlaygrounds(el);
         el.classList.add("target");
