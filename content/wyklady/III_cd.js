@@ -14,7 +14,7 @@ data class Money(val cents: Long) {
 operator fun Int.times(m: Money) = Money(m.cents * this)    // 3 * m
 
 fun main() {
-println(Grade.entries)          // [DST, DB, BDB] -- zamiast values()
+    println(Grade.entries)          // [DST, DB, BDB] -- zamiast values()
 }` },
         { n: 2, section: "Deklaracje destrukturyzujące", slide: "Pair – zwracanie dwóch wartości", mode: "run", lesson: "data-classes",
           code: `fun compute(input: Int): Pair<Int, String> =
@@ -165,17 +165,15 @@ fun main() {
     // Na nullable nie wywołamy metody!
     // s1.length  // Błąd kompilacji
 }` },
-        { n: 15, section: "Typy nullable", slide: "Skąd biorą się wartości `null`?", mode: "wrap", lesson: "null-safety",
-          code: `fun main() {
-//sampleStart
-val ascii = mapOf("A" to 65, "B" to 66)
-val code: Int? = ascii["Z"]           // brak klucza → null
-
-class Group(private val grades: List<Int>) {
+        { n: 15, section: "Typy nullable", slide: "Skąd biorą się wartości `null`?", mode: "split", lesson: "null-safety",
+          code: `class Group(private val grades: List<Int>) {
     val average: Double?               // brak ocen → null
         get() = if (grades.isEmpty()) null else grades.average()
 }
-//sampleEnd
+
+fun main() {
+    val ascii = mapOf("A" to 65, "B" to 66)
+    val code: Int? = ascii["Z"]           // brak klucza → null
 }` },
         { n: 16, section: "Typy nullable", slide: "Pytanie kontrolne: typy nullable", mode: "wrap", lesson: "null-safety",
           code: `fun main() {
@@ -211,14 +209,12 @@ val v = m["b"]
     println(first)   // "yes"
     println(second)  // null
 }` },
-        { n: 20, section: "Typy nullable", slide: "Porównanie z Javą", mode: "wrap", lesson: "null-safety",
-          code: `fun main() {
-//sampleStart
-var s: String = "abc"
-// s = null  // Błąd kompilacji!
-
+        { n: 20, section: "Typy nullable", slide: "Porównanie z Javą", mode: "split", lesson: "null-safety",
+          code: `// s = null  // Błąd kompilacji!
 fun getLength(s: String): Int = s.length  // Bezpieczne!
-//sampleEnd
+
+fun main() {
+    var s: String = "abc"
 }` },
         { n: 21, section: "Typy nullable", slide: "`Optional` w Javie a typy nullable", mode: "wrap", lesson: "null-safety",
           code: `fun main() {
@@ -492,20 +488,18 @@ fun main() {
     println(dog.bark())  // "Ruff!" - działa!
 }
 //sampleEnd` },
-        { n: 45, section: "Wprowadzenie do typów generycznych", slide: "Ograniczenia typu (upper bound)", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-fun <T : Comparable<T>> maxOf3(a: T, b: T, c: T): T {
+        { n: 45, section: "Wprowadzenie do typów generycznych", slide: "Ograniczenia typu (upper bound)", mode: "split", lesson: null,
+          code: `fun <T : Comparable<T>> maxOf3(a: T, b: T, c: T): T {
     var m = a
     if (b > m) m = b                 // > działa, bo T jest Comparable
     if (c > m) m = c
     return m
 }
 
-println(maxOf3(3, 7, 5))             // 7
-println(maxOf3("kot", "pies", "mysz")) // pies
-// maxOf3(Dog(), Dog(), Dog())       // błąd: Dog nie jest Comparable
-//sampleEnd
+fun main() {
+    println(maxOf3(3, 7, 5))             // 7
+    println(maxOf3("kot", "pies", "mysz")) // pies
+    // maxOf3(Dog(), Dog(), Dog())       // błąd: Dog nie jest Comparable
 }` },
         { n: 46, section: "Wprowadzenie do typów generycznych", slide: "Wymazywanie typów i `reified`", mode: "frag", lesson: null,
           code: `fun <T> isA(value: Any) = value is T        // błąd: T jest wymazane

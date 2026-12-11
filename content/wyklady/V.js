@@ -38,28 +38,24 @@ fun main() {
 val percentage =
     if (number in 0..100) number
     else throw IllegalArgumentException("Out of range: $number")` },
-        { n: 4, section: "Obsługa wyjątków", slide: "`Result` i `runCatching`", mode: "wrap", lesson: "exceptions",
-          code: `fun main() {
-//sampleStart
-fun parse(s: String): Result<Int> = runCatching { s.toInt() }
+        { n: 4, section: "Obsługa wyjątków", slide: "`Result` i `runCatching`", mode: "split", lesson: "exceptions",
+          code: `fun parse(s: String): Result<Int> = runCatching { s.toInt() }
 
-val r = parse("42x")
-r.isFailure                 // true
-r.getOrNull()               // null
-r.getOrElse { 0 }           // 0
-r.onFailure { println("Błąd: \${it.message}") }
-//sampleEnd
+fun main() {
+    val r = parse("42x")
+    r.isFailure                 // true
+    r.getOrNull()               // null
+    r.getOrElse { 0 }           // 0
+    r.onFailure { println("Błąd: \${it.message}") }
 }` },
-        { n: 5, section: "Obsługa wyjątków", slide: "Pytanie kontrolne: `try` jako wyrażenie", mode: "wrap", lesson: "exceptions",
-          code: `fun main() {
-//sampleStart
-fun f(): Int =
+        { n: 5, section: "Obsługa wyjątków", slide: "Pytanie kontrolne: `try` jako wyrażenie", mode: "split", lesson: "exceptions",
+          code: `fun f(): Int =
     try { "12x".toInt() }
     catch (e: NumberFormatException) { -1 }
     finally { println("finally") }
 
-println(f())
-//sampleEnd
+fun main() {
+    println(f())
 }` },
         { n: 6, section: "Instrukcje sprawdzające", slide: "`require()` – warunki wstępne", mode: "decl", lesson: null,
           code: `data class Month(val monthNumber: Int) {
@@ -140,7 +136,7 @@ fun main() {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 14, section: "Typ Nothing", slide: "`Nothing` w wyrażeniach warunkowych", mode: "decl", lesson: null,
+        { n: 14, to: 15, section: "Typ Nothing", slide: "`Nothing` w wyrażeniach warunkowych → Operator Elvis i `Nothing`", mode: "decl", lesson: null,
           code: `class BadData(m: String) : Exception(m)
 
 fun checkObject(obj: Any?): String =
@@ -149,18 +145,6 @@ fun checkObject(obj: Any?): String =
     else
         throw BadData("Needs String, got $obj")
 
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 15, section: "Typ Nothing", slide: "Operator Elvis i `Nothing`", mode: "decl", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class BadData(m: String) : Exception(m)
-
-//sampleStart
 fun failWithBadData(obj: Any?): Nothing =
     throw BadData("Needs String, got $obj")
 
@@ -169,8 +153,7 @@ fun checkObject2(obj: Any?): String =
 
 fun main() {
     // tu możesz wypróbować kod ze slajdu
-}
-//sampleEnd` },
+}` },
         { n: 16, section: "Typ Nothing", slide: "`error()` – wbudowana funkcja z `Nothing`", mode: "decl", lesson: null,
           code: `class Address(val city: String)
 class Company(val address: Address?)

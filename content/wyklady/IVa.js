@@ -281,10 +281,8 @@ fun main() {
     val d1 = Derived(11)  // d1.i == 11
     val d2 = Derived()    // d2.i == 9
 }` },
-        { n: 21, to: 22, section: "Dziedziczenie i inicjalizacja klasy bazowej", slide: "Zasada podstawienia Liskov (LSP) → LSP – dlaczego `Square : Rectangle` łamie zasadę", mode: "wrap", lesson: "inheritance",
-          code: `fun main() {
-//sampleStart
-open class Rectangle(open var width: Int, open var height: Int) {
+        { n: 21, to: 22, section: "Dziedziczenie i inicjalizacja klasy bazowej", slide: "Zasada podstawienia Liskov (LSP) → LSP – dlaczego `Square : Rectangle` łamie zasadę", mode: "split", lesson: "inheritance",
+          code: `open class Rectangle(open var width: Int, open var height: Int) {
     fun area() = width * height
 }
 
@@ -304,19 +302,18 @@ fun stretch(r: Rectangle) {
     check(r.area() == 20)   // dla Rectangle: OK
 }
 
-stretch(Rectangle(1, 1))    // OK
-stretch(Square(1))          // area() == 4 → IllegalStateException!
-//sampleEnd
+fun main() {
+    stretch(Rectangle(1, 1))    // OK
+    stretch(Square(1))          // area() == 4 → IllegalStateException!
 }` },
-        { n: 23, section: "Dziedziczenie i inicjalizacja klasy bazowej", slide: "Pytanie kontrolne: dziedziczenie", mode: "wrap", lesson: "inheritance",
-          code: `fun main() {
-//sampleStart
-open class A { open fun f() = "A" }
+        { n: 23, section: "Dziedziczenie i inicjalizacja klasy bazowej", slide: "Pytanie kontrolne: dziedziczenie", mode: "split", lesson: "inheritance",
+          code: `open class A { open fun f() = "A" }
+
 class B : A() { override fun f() = "B" }
 
-val a: A = B()
-println(a.f())
-//sampleEnd
+fun main() {
+    val a: A = B()
+    println(a.f())
 }` },
         { n: 24, section: "Klasy abstrakcyjne", slide: "Podstawowa składnia", mode: "decl", lesson: "inheritance",
           code: `abstract class WithProperty {
@@ -375,7 +372,7 @@ fun main() {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 28, section: "Klasy abstrakcyjne", slide: "Stan w klasach abstrakcyjnych", mode: "decl", lesson: "inheritance",
+        { n: 28, to: 29, section: "Klasy abstrakcyjne", slide: "Stan w klasach abstrakcyjnych → Hierarchia klas abstrakcyjnych", mode: "decl", lesson: "inheritance",
           code: `abstract class BeverageContainer(val name: String) {
     protected var quantity: Int = 100
 
@@ -393,28 +390,6 @@ class SteelCan(name: String) : BeverageContainer(name) {
     override fun recycle() = "Recycle Steel"
 }
 
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 29, section: "Klasy abstrakcyjne", slide: "Hierarchia klas abstrakcyjnych", mode: "decl", lesson: "inheritance",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-abstract class BeverageContainer(val name: String) {
-    protected var quantity: Int = 100
-
-    abstract fun open(): String
-    abstract fun recycle(): String
-
-    fun drink(amount: Int) {
-        quantity -= amount
-        println("Pozostało: $quantity")
-    }
-}
-
-//sampleStart
 abstract class Bottle : BeverageContainer("Bottle") {
     override fun open() = "Remove Cap"
 }
@@ -431,8 +406,7 @@ class PETBottle : PlasticBottle() {
 
 fun main() {
     // tu możesz wypróbować kod ze slajdu
-}
-//sampleEnd` },
+}` },
         { n: 30, section: "Klasy abstrakcyjne", slide: "Metody z implementacją wywołujące abstrakcyjne", mode: "split", lesson: "inheritance",
           code: `interface Parent {
     val ch: Char
@@ -445,12 +419,10 @@ class Actual(override val ch: Char) : Parent {
 }
 
 fun main() {
-Actual('A').g()  // "ch = A; f() = 17"
+    Actual('A').g()  // "ch = A; f() = 17"
 }` },
-        { n: 31, to: 32, section: "Klasy abstrakcyjne", slide: "Wzorzec Metoda szablonowa (Template Method) → Metoda szablonowa – po co?", mode: "wrap", lesson: "inheritance",
-          code: `fun main() {
-//sampleStart
-abstract class Exporter {
+        { n: 31, to: 32, section: "Klasy abstrakcyjne", slide: "Wzorzec Metoda szablonowa (Template Method) → Metoda szablonowa – po co?", mode: "split", lesson: "inheritance",
+          code: `abstract class Exporter {
     // metoda szablonowa (domyślnie final)
     fun export(rows: List<List<String>>): String =
         header() + rows.joinToString("") { row(it) } + footer()
@@ -471,10 +443,10 @@ class HtmlExporter : Exporter() {
     override fun footer() = "</table>"
 }
 
-val rows = listOf(listOf("Kawa", "12.50"), listOf("Herbata", "9.00"))
-println(CsvExporter().export(rows))    // Kawa;12.50 / Herbata;9.00
-println(HtmlExporter().export(rows))   // <table> <tr><td>Kawa</td>... </table>
-//sampleEnd
+fun main() {
+    val rows = listOf(listOf("Kawa", "12.50"), listOf("Herbata", "9.00"))
+    println(CsvExporter().export(rows))    // Kawa;12.50 / Herbata;9.00
+    println(HtmlExporter().export(rows))   // <table> <tr><td>Kawa</td>... </table>
 }` },
         { n: 33, to: 34, section: "Rzutowanie w górę (upcasting)", slide: "Podstawowy przykład rzutowania w górę → Wykorzystanie rzutowania w górę", mode: "run", lesson: "inheritance",
           code: `import java.io.File
@@ -602,18 +574,17 @@ interface Consumer<in T>  { fun consume(item: T) }    // T tylko na wejściu
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 39, section: "Rzutowanie w górę (upcasting)", slide: "Porównanie z Javą: jawne vs niejawne", mode: "wrap", lesson: "inheritance",
-          code: `fun main() {
-//sampleStart
-open class Animal
+        { n: 39, section: "Rzutowanie w górę (upcasting)", slide: "Porównanie z Javą: jawne vs niejawne", mode: "split", lesson: "inheritance",
+          code: `open class Animal
+
 class Dog : Animal()
 
 fun process(animal: Animal) { }
 
-val dog = Dog()
-process(dog)  // niejawne rzutowanie w górę
-val animal: Animal = dog  // niejawne rzutowanie w górę
-//sampleEnd
+fun main() {
+    val dog = Dog()
+    process(dog)  // niejawne rzutowanie w górę
+    val animal: Animal = dog  // niejawne rzutowanie w górę
 }` },
         { n: 40, section: "Rzutowanie w górę (upcasting)", slide: "Rzutowanie w górę a funkcje rozszerzające", mode: "decl", lesson: "inheritance",
           code: `open class Animal
@@ -682,11 +653,11 @@ class Warrior : Character("Warrior"), Fighter {
     override fun play() = fight()
 }
 
-open class Elf : Character("Elf"), Magician {
+open class Elf(name: String = "Elf") : Character(name), Magician {
     override fun play() = doMagic()
 }
 
-class FightingElf : Elf(), Fighter {
+class FightingElf : Elf("FightingElf"), Fighter {
     override fun play() = super.play() + fight()
 }
 
@@ -734,7 +705,7 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }
 //sampleEnd` },
-        { n: 48, section: "Polimorfizm", slide: "Problem: sprawdzanie typów zamiast polimorfizmu", mode: "decl", lesson: "inheritance",
+        { n: 48, to: 49, section: "Polimorfizm", slide: "Problem: sprawdzanie typów zamiast polimorfizmu → Polimorfizm a rozszerzalność", mode: "run", lesson: "inheritance",
           code: `interface Shape {
     fun turn(): String
 }
@@ -744,23 +715,6 @@ class Square : Shape { override fun turn() = "Square: Rotate" }
 
 fun turn(shape: Shape) = shape.turn()
 
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 49, section: "Polimorfizm", slide: "Polimorfizm a rozszerzalność", mode: "run", lesson: "inheritance",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface Shape {
-    fun turn(): String
-}
-class Circle : Shape { override fun turn() = "Circle: Rotate" }
-class Square : Shape { override fun turn() = "Square: Rotate" }
-fun turn(shape: Shape) = shape.turn()
-
-//sampleStart
 class Triangle : Shape {
     override fun turn() = "Triangle: Rotate"
 }
@@ -769,8 +723,7 @@ fun main() {
     val shapes = listOf(Circle(), Square(), Triangle())
     shapes.forEach { println(it.turn()) }
     // automatycznie działa dla Triangle!
-}
-//sampleEnd` },
+}` },
         { n: 50, section: "Polimorfizm", slide: "Polimorfizm w praktyce", mode: "decl", lesson: "inheritance",
           code: `interface Renderer {
     fun render(text: String)
@@ -793,19 +746,19 @@ fun display(renderer: Renderer, message: String) {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 51, section: "Polimorfizm", slide: "Przeciążanie a nadpisywanie", mode: "wrap", lesson: "inheritance",
-          code: `fun main() {
-//sampleStart
-open class Animal { open fun sound() = "..." }
+        { n: 51, section: "Polimorfizm", slide: "Przeciążanie a nadpisywanie", mode: "split", lesson: "inheritance",
+          code: `open class Animal { open fun sound() = "..." }
+
 class Dog : Animal() { override fun sound() = "Hau" }
 
 fun label(a: Animal) = "zwierzę"
+
 fun label(d: Dog) = "pies"
 
-val a: Animal = Dog()
-println(label(a))     // zwierzę -- przeciążenie
-println(a.sound())    // Hau     -- nadpisanie
-//sampleEnd
+fun main() {
+    val a: Animal = Dog()
+    println(label(a))     // zwierzę -- przeciążenie
+    println(a.sound())    // Hau     -- nadpisanie
 }` },
         { n: 52, section: "Polimorfizm", slide: "Koszt polimorfizmu", mode: "decl", lesson: "inheritance",
           code: `open class Base {
@@ -1013,7 +966,7 @@ val items = listOf(
     MenuItem("Wyczyść ekran") { repeat(30) { println() } },
 )
 items[0].action()      // wykonanie polecenia` },
-        { n: 64, section: "Kompozycja", slide: "Wzorzec Repozytorium (Repository)", mode: "decl", lesson: null,
+        { n: 64, to: 65, section: "Kompozycja", slide: "Wzorzec Repozytorium (Repository) → Repozytorium: warstwy aplikacji", mode: "split", lesson: null,
           code: `data class Product(val id: Int, val name: String)
 
 interface ProductRepository {        // „kolekcja” obiektów domenowych
@@ -1031,32 +984,6 @@ class InMemoryProductRepository : ProductRepository {
     override fun delete(id: Int) = items.remove(id) != null
 }
 
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}` },
-        { n: 65, section: "Kompozycja", slide: "Repozytorium: warstwy aplikacji", mode: "wrap", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-data class Product(val id: Int, val name: String)
-interface ProductRepository {        // „kolekcja” obiektów domenowych
-    fun findById(id: Int): Product?
-    fun findAll(): List<Product>
-    fun save(p: Product): Product
-    fun delete(id: Int): Boolean
-}
-class InMemoryProductRepository : ProductRepository {
-    private val items = mutableMapOf<Int, Product>()
-    override fun findById(id: Int) = items[id]
-    override fun findAll() = items.values.toList()
-    override fun save(p: Product): Product { items[p.id] = p; return p }
-    override fun delete(id: Int) = items.remove(id) != null
-}
-
-fun main() {
-//sampleStart
 class ProductService(private val repo: ProductRepository) {
     fun all() = repo.findAll()
     fun add(p: Product) = repo.save(p)
@@ -1067,8 +994,9 @@ class ProductService(private val repo: ProductRepository) {
         return repo.save(p.copy(name = newName))
     }
 }
-val service = ProductService(InMemoryProductRepository())  // lub plik, baza...
-//sampleEnd
+
+fun main() {
+    val service = ProductService(InMemoryProductRepository())  // lub plik, baza...
 }` },
         { n: 66, section: "Dla chętnych", slide: "Abstrakcja w interfejsach: `abstract` jest zbędne", mode: "decl", lesson: null,
           code: `interface Redundant {

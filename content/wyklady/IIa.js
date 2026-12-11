@@ -28,16 +28,14 @@ WYKLADY.push({
     println(s.length)          // 4
     println(s[0])              // A
 }` },
-        { n: 4, section: "Wprowadzenie", slide: "Wspólny korzeń: `Any`", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-val things: List<Any> =
-    listOf(1, "dwa", 3.0)
-
-fun log(msg: String): Unit {
+        { n: 4, section: "Wprowadzenie", slide: "Wspólny korzeń: `Any`", mode: "split", lesson: null,
+          code: `fun log(msg: String): Unit {
     println(msg)
 }  // ": Unit" zwykle pomijamy
-//sampleEnd
+
+fun main() {
+    val things: List<Any> =
+        listOf(1, "dwa", 3.0)
 }` },
         { n: 5, section: "Wprowadzenie", slide: "Kolekcje – kontenery obiektów", mode: "run", lesson: null,
           code: `fun main() {
@@ -263,21 +261,19 @@ fun main() {
     println(alien1.name)  // Parasite
     println(alien2.name)  // Krombopolis Michael
 }` },
-        { n: 23, section: "Konstruktory", slide: "var vs val w parametrach konstruktora", mode: "wrap", lesson: "constructors",
-          code: `fun main() {
-//sampleStart
-class Person(var name: String)
-val p = Person("Jan")
-p.name = "Anna"  // OK
-//sampleEnd
+        { n: 23, section: "Konstruktory", slide: "var vs val w parametrach konstruktora", mode: "split", lesson: "constructors",
+          code: `class Person(var name: String)
+
+fun main() {
+    val p = Person("Jan")
+    p.name = "Anna"  // OK
 }` },
-        { n: 24, section: "Konstruktory", slide: "var vs val w parametrach konstruktora", mode: "wrap", lesson: "constructors",
-          code: `fun main() {
-//sampleStart
-class Person(val name: String)
-val p = Person("Jan")
-// p.name = "Anna" // BŁĄD
-//sampleEnd
+        { n: 24, section: "Konstruktory", slide: "var vs val w parametrach konstruktora", mode: "split", lesson: "constructors",
+          code: `class Person(val name: String)
+
+fun main() {
+    val p = Person("Jan")
+    // p.name = "Anna" // BŁĄD
 }` },
         { n: 25, section: "Konstruktory", slide: "var vs val w parametrach konstruktora", mode: "decl", lesson: "constructors",
           code: `class Person(name: String) {
@@ -390,17 +386,15 @@ fun main() {
     person.haveBirthday()       // Anna ma teraz 26 lat
     println(person)             // Person(Anna Kowalska, 26)
 }` },
-        { n: 33, section: "Równość obiektów", slide: "Równość obiektów: `==` i `===`", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-class Point(val x: Int, val y: Int)
+        { n: 33, section: "Równość obiektów", slide: "Równość obiektów: `==` i `===`", mode: "split", lesson: null,
+          code: `class Point(val x: Int, val y: Int)
 
-val p1 = Point(1, 2)
-val p2 = Point(1, 2)
-println(p1 == p2)    // false -- domyślne equals porównuje tożsamość
-println(p1 === p2)   // false -- to dwa różne obiekty
-println(p1 === p1)   // true
-//sampleEnd
+fun main() {
+    val p1 = Point(1, 2)
+    val p2 = Point(1, 2)
+    println(p1 == p2)    // false -- domyślne equals porównuje tożsamość
+    println(p1 === p2)   // false -- to dwa różne obiekty
+    println(p1 === p1)   // true
 }` },
         { n: 34, section: "Równość obiektów", slide: "Zwykła klasa: `equals` bez `hashCode`", mode: "run", lesson: null,
           code: `class Point(val x: Int, val y: Int) {
@@ -413,12 +407,11 @@ fun main() {
     println(Point(1, 2) == Point(1, 2))               // true
     println(hashSetOf(Point(1, 2)).contains(Point(1, 2))) // false (zwykle)
 }` },
-        { n: 35, section: "Równość obiektów", slide: "Pytanie kontrolne: równość obiektów", mode: "wrap", lesson: null,
-          code: `fun main() {
-//sampleStart
-class Point(val x: Int, val y: Int)
-println(Point(1, 2) == Point(1, 2))
-//sampleEnd
+        { n: 35, section: "Równość obiektów", slide: "Pytanie kontrolne: równość obiektów", mode: "split", lesson: null,
+          code: `class Point(val x: Int, val y: Int)
+
+fun main() {
+    println(Point(1, 2) == Point(1, 2))
 }` },
         { n: 36, to: 37, section: "Ograniczanie widoczności", slide: "private w klasie → Enkapsulacja", mode: "run", lesson: "visibility",
           code: `class JetPack {
@@ -470,7 +463,7 @@ fun main() {
     val box = Box(5)  // OK
     println(box.volume())
 }` },
-        { n: 39, section: "Ograniczanie widoczności", slide: "internal – widoczność w module", mode: "frag", lesson: "visibility",
+        { n: 39, section: "Ograniczanie widoczności", slide: "internal – widoczność w module", mode: "decl", lesson: "visibility",
           code: `// W module A
 internal class InternalClass {
     internal fun internalMethod() {
@@ -479,9 +472,12 @@ internal class InternalClass {
 }
 
 internal val internalValue = 42
-
 // W module B
-// val x = InternalClass()  // BŁĄD` },
+// val x = InternalClass()  // BŁĄD
+
+fun main() {
+    // tu możesz wypróbować kod ze slajdu
+}` },
         { n: 40, section: "Pakiety", slide: "Deklaracja pakietu", mode: "frag", lesson: null,
           code: `// File: ALibrary.kt
 package com.yoururl.libraryname
