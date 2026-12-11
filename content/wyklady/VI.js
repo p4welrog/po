@@ -106,20 +106,31 @@ fun main() {
 var salary: Double
     get() = salary$delegate.getValue(this, ::salary)
     set(v) { salary$delegate.setValue(this, ::salary, v) }` },
-        { n: 8, section: "Delegowanie właściwości", slide: "`by lazy` – obliczenie przy pierwszym użyciu", mode: "split", lesson: null,
-          code: `class Config {
-    val settings: Map<String, String> by lazy {
-        println("wczytuję konfigurację")
-        mapOf("lang" to "pl")
+        { n: 8, section: "Delegowanie właściwości", slide: "Własny delegat: walidacja w jednym miejscu", mode: "decl", lesson: null,
+          code: `import kotlin.properties.ReadWriteProperty
+import kotlin.reflect.KProperty
+
+//sampleStart
+class NonNegative(private var value: Double) :
+        ReadWriteProperty<Any?, Double> {
+    init { require(value >= 0) { "wartość ujemna: $value" } }
+    override fun getValue(thisRef: Any?, property: KProperty<*>) = value
+    override fun setValue(thisRef: Any?, property: KProperty<*>, value: Double) {
+        require(value >= 0) { "\${property.name} nie może być ujemne: $value" }
+        this.value = value
     }
 }
 
+class Employee(salary: Double, bonus: Double) {
+    var salary by NonNegative(salary)
+    var bonus by NonNegative(bonus)
+}
+// Employee(5000.0, 0.0).bonus = -1.0  →  bonus nie może być ujemne: -1.0
+
 fun main() {
-    val c = Config()
-    println("utworzono")
-    println(c.settings["lang"])     // wczytuję konfigurację, pl
-    println(c.settings["lang"])     // pl -- blok nie wykonuje się drugi raz
-}` },
+    // tu możesz wypróbować kod ze slajdu
+}
+//sampleEnd` },
         { n: 9, section: "Delegowanie właściwości", slide: "`observable` i `vetoable`", mode: "split", lesson: null,
           code: `import kotlin.properties.Delegates
 
@@ -148,32 +159,7 @@ fun main() {
     val u = User(mapOf("name" to "Ala", "age" to 21))
     println("\${u.name} \${u.age}")          // Ala 21
 }` },
-        { n: 11, section: "Delegowanie właściwości", slide: "Własny delegat: walidacja w jednym miejscu", mode: "decl", lesson: null,
-          code: `import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-
-//sampleStart
-class NonNegative(private var value: Double) :
-        ReadWriteProperty<Any?, Double> {
-    init { require(value >= 0) { "wartość ujemna: $value" } }
-    override fun getValue(thisRef: Any?, property: KProperty<*>) = value
-    override fun setValue(thisRef: Any?, property: KProperty<*>, value: Double) {
-        require(value >= 0) { "\${property.name} nie może być ujemne: $value" }
-        this.value = value
-    }
-}
-
-class Employee(salary: Double, bonus: Double) {
-    var salary by NonNegative(salary)
-    var bonus by NonNegative(bonus)
-}
-// Employee(5000.0, 0.0).bonus = -1.0  →  bonus nie może być ujemne: -1.0
-
-fun main() {
-    // tu możesz wypróbować kod ze slajdu
-}
-//sampleEnd` },
-        { n: 12, section: "Inicjalizacja: konstruktor, lateinit, lazy", slide: "`lateinit` – sprawdzanie i wyjątek", mode: "split", lesson: null,
+        { n: 11, section: "Inicjalizacja: konstruktor, lateinit, lazy", slide: "`lateinit` – sprawdzanie i wyjątek", mode: "split", lesson: null,
           code: `class Service {
     lateinit var repo: MutableList<String>
     fun ready() = ::repo.isInitialized
@@ -182,10 +168,27 @@ fun main() {
 fun main() {
     val s = Service()
     println(s.ready())        // false
-    println(s.repo.size)               // UninitializedPropertyAccessException:
-                              // lateinit property repo has not been initialized
+    try {
+        println(s.repo.size)           // UninitializedPropertyAccessException
+    } catch (e: UninitializedPropertyAccessException) {
+        println(e.message)    // lateinit property repo has not been initialized
+    }
     s.repo = mutableListOf()
     println(s.ready())        // true
+}` },
+        { n: 12, section: "Inicjalizacja: konstruktor, lateinit, lazy", slide: "`by lazy` – obliczenie przy pierwszym użyciu", mode: "split", lesson: null,
+          code: `class Config {
+    val settings: Map<String, String> by lazy {
+        println("wczytuję konfigurację")
+        mapOf("lang" to "pl")
+    }
+}
+
+fun main() {
+    val c = Config()
+    println("utworzono")
+    println(c.settings["lang"])     // wczytuję konfigurację, pl
+    println(c.settings["lang"])     // pl -- blok nie wykonuje się drugi raz
 }` },
         { n: 13, section: "Konwencje operatorów we własnych typach", slide: "Własny kontener: `get`, `set`, `contains`", mode: "split", lesson: null,
           code: `data class Cell(val row: Int, val col: Int)
