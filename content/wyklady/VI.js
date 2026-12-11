@@ -19,12 +19,7 @@ fun main() {
     println(report.render())
 }` },
         { n: 2, section: "Funkcje zakresu", slide: "`apply` i `also` – zwracają obiekt", mode: "wrap", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class Report(
+          code: `class Report(
     var title: String = "",
     val lines: MutableList<String> = mutableListOf(),
 ) {
@@ -44,12 +39,7 @@ val list = mutableListOf(1, 2).also {
 //sampleEnd
 }` },
         { n: 3, section: "Funkcje zakresu", slide: "`let`, `run`, `with` – zwracają wynik bloku", mode: "wrap", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class Report(
+          code: `class Report(
     var title: String = "",
     val lines: MutableList<String> = mutableListOf(),
 ) {
@@ -90,10 +80,7 @@ println(x)
 //sampleEnd
 }` },
         { n: 6, section: "Delegowanie właściwości", slide: "Idea: właściwość deleguje `get` i `set`", mode: "decl", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
+          code: `import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 class NonNegative(private var value: Double) :
         ReadWriteProperty<Any?, Double> {
@@ -134,11 +121,7 @@ fun main() {
     println(c.settings["lang"])     // pl -- blok nie wykonuje się drugi raz
 }` },
         { n: 9, section: "Delegowanie właściwości", slide: "`observable` i `vetoable`", mode: "split", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
+          code: `import kotlin.properties.Delegates
 
 //sampleStart
 class Thermostat {
@@ -166,10 +149,7 @@ fun main() {
     println("\${u.name} \${u.age}")          // Ala 21
 }` },
         { n: 11, section: "Delegowanie właściwości", slide: "Własny delegat: walidacja w jednym miejscu", mode: "decl", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
+          code: `import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
 //sampleStart

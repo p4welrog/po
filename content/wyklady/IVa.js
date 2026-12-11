@@ -449,12 +449,7 @@ fun main() {
     println(HtmlExporter().export(rows))   // <table> <tr><td>Kawa</td>... </table>
 }` },
         { n: 33, to: 34, section: "Rzutowanie w górę (upcasting)", slide: "Podstawowy przykład rzutowania w górę → Wykorzystanie rzutowania w górę", mode: "run", lesson: "inheritance",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class Triangle : Shape {
+          code: `class Triangle : Shape {
     override fun draw() = "Triangle.draw"
     override fun erase() = "Triangle.erase"
 }
@@ -488,12 +483,7 @@ fun main() {
 }
 //sampleEnd` },
         { n: 35, section: "Rzutowanie w górę (upcasting)", slide: "Utrata informacji przy rzutowaniu w górę", mode: "run", lesson: "inheritance",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface Shape {
+          code: `interface Shape {
     fun draw(): String
     fun erase(): String
 }
@@ -538,18 +528,9 @@ fun main() {
     // Woof!
 }` },
         { n: 37, section: "Rzutowanie w górę (upcasting)", slide: "Wariancja: czy `List<Circle>` to `List<Shape>`?", mode: "wrap", lesson: "inheritance",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface Shape {
+          code: `interface Shape {
     fun draw(): String
     fun erase(): String
-}
-class Square : Shape {
-    override fun draw() = "Square.draw"
-    override fun erase() = "Square.erase"
 }
 class Circle : Shape {
     override fun draw() = "Circle.draw"
@@ -675,24 +656,9 @@ fun main() {
     // FightingElf: Magic!Fight!
 }` },
         { n: 47, section: "Polimorfizm", slide: "Problem: sprawdzanie typów zamiast polimorfizmu", mode: "decl", lesson: "inheritance",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface Shape {
-    fun draw(): String
-    fun erase(): String
-}
-class Square : Shape {
-    override fun draw() = "Square.draw"
-    override fun erase() = "Square.erase"
-}
-class Circle : Shape {
-    override fun draw() = "Circle.draw"
-    override fun erase() = "Circle.erase"
-    fun radius() = 5.0  // specyficzna dla Circle
-}
+          code: `interface Shape
+class Circle : Shape
+class Square : Shape
 
 //sampleStart
 fun turn(shape: Shape): String = when(shape) {
@@ -784,12 +750,7 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
         { n: 54, section: "Kompozycja", slide: "Podstawowy przykład kompozycji", mode: "decl", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface Building
+          code: `interface Building
 interface Kitchen
 
 //sampleStart
@@ -879,19 +840,6 @@ fun main() {
 }` },
         { n: 60, section: "Kompozycja", slide: "Strategia z lambdą", mode: "run", lesson: null,
           code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-fun process(animal: Animal) { }
-fun Cat.sound() = "Meow"
-open class Pet {
-    open fun speak() = "Pet"
-}
-class Cat : Pet() {
-    override fun speak() = "Meow"
-}
-open class Animal { open fun sound() = "..." }
 
 //sampleStart
 class Service(private val log: (String) -> Unit) {
@@ -921,22 +869,7 @@ class ListProductsCommand(private val service: ProductService) : Command {
     override fun execute() = service.all().forEach(::println)
 }` },
         { n: 62, section: "Kompozycja", slide: "Polecenie: menu z obiektów", mode: "decl", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-fun Cat.sound() = "Meow"
-open class Pet {
-    open fun speak() = "Pet"
-}
-class Cat : Pet() {
-    override fun speak() = "Meow"
-}
-open class Animal { open fun sound() = "..." }
-class Dog : Animal() { override fun sound() = "Hau" }
-fun label(d: Dog) = "pies"
-interface Command {
+          code: `interface Command {
     val label: String
     fun execute()
 }

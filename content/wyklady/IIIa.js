@@ -80,12 +80,7 @@ fun main() {
     )  // "(76, 89, 0)"
 }` },
         { n: 10, section: "Argumenty nazwane i domyślne", slide: "Zmiana kolejności argumentów", mode: "run", lesson: "functions",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-fun color(red: Int, green: Int, blue: Int) =
+          code: `fun color(red: Int, green: Int, blue: Int) =
     "($red, $green, $blue)"
 
 //sampleStart
@@ -246,17 +241,11 @@ fun main() {
     println(3 * m)       // Money(cents=750) -- funkcja rozszerzająca na Int
 }` },
         { n: 24, section: "Przeciążanie funkcji", slide: "`+=` bez `plusAssign`", mode: "wrap", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-data class Money(val cents: Long) {
+          code: `data class Money(val cents: Long) {
     operator fun plus(other: Money) = Money(cents + other.cents)
     operator fun times(k: Int) = Money(cents * k)
     operator fun unaryMinus() = Money(-cents)          // -m
 }
-operator fun Int.times(m: Money) = m * this            // 3 * m
 
 fun main() {
 //sampleStart

@@ -71,10 +71,6 @@ fun main() {
 }` },
         { n: 7, section: "Instrukcje sprawdzające", slide: "`require()` – przykład użycia", mode: "decl", lesson: null,
           code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
 
 //sampleStart
 fun getTrace(fileName: String): String {
@@ -201,10 +197,6 @@ fun main() {
 }` },
         { n: 21, section: "Czyszczenie zasobów", slide: "Kotlin: `use()` – eleganckie rozwiązanie", mode: "wrap", lesson: null,
           code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
 
 fun main() {
 //sampleStart
@@ -365,11 +357,7 @@ fun \`should throw on division by zero\`() {
     }
 }` },
         { n: 40, section: "Testowanie jednostkowe", slide: "Testowanie wyjątków – Kotlin", mode: "decl", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
+          code: `import kotlin.math.*
 
 //sampleStart
 fun safeSqrt(x: Double): Double {

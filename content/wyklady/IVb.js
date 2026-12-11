@@ -23,12 +23,7 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
         { n: 2, to: 3, section: "Dziedziczenie i rozszerzenia", slide: "Wzorzec Adapter – Kontekst → Adapter przez kompozycję – Implementacja", mode: "run", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class MyClass {
+          code: `class MyClass {
     fun g() = println("g()")
     fun h() = println("h()")
 }
@@ -179,12 +174,7 @@ fun main() {
     // b1.g() // BŁĄD! g() nie jest w Base
 }` },
         { n: 9, section: "Rzutowanie w dół (Downcasting)", slide: "Inteligentne rzutowanie – przykład", mode: "run", lesson: "sealed",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface Base {
+          code: `interface Base {
     fun f()
 }
 class Derived1 : Base {
@@ -241,12 +231,7 @@ fun show(b: Box) {
     if (i is String) println(i.length)             // OK
 }` },
         { n: 12, section: "Rzutowanie w dół (Downcasting)", slide: "Operator `as` – niebezpieczne rzutowanie", mode: "run", lesson: "sealed",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface Creature
+          code: `interface Creature
 class Human : Creature {
     fun greeting() = "I'm Human"
 }
@@ -269,12 +254,7 @@ fun main() {
 }
 //sampleEnd` },
         { n: 13, section: "Rzutowanie w dół (Downcasting)", slide: "Operator `as?` – bezpieczne rzutowanie", mode: "run", lesson: "sealed",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface Creature
+          code: `interface Creature
 class Human : Creature {
     fun greeting() = "I'm Human"
 }
@@ -292,12 +272,7 @@ fun main() {
 }
 //sampleEnd` },
         { n: 14, section: "Rzutowanie w dół (Downcasting)", slide: "Znajdowanie typów w listach", mode: "wrap", lesson: "sealed",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface Creature
+          code: `interface Creature
 class Human : Creature {
     fun greeting() = "I'm Human"
 }
@@ -437,12 +412,7 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
         { n: 22, to: 23, section: "Sprawdzanie typów", slide: "Przykład: owady nielotne → Sprawdzanie wielu typów", mode: "decl", lesson: "sealed",
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-val Any.name
+          code: `val Any.name
     get() = this::class.simpleName
 
 //sampleStart
@@ -807,12 +777,7 @@ fun main() {
     // transfer(Cents(34), AccountId(12), AccountId(5000))  // błąd kompilacji
 }` },
         { n: 45, to: 46, section: "Dla chętnych", slide: "Adapter przez dziedziczenie → Adapter przez dziedziczenie – Implementacja", mode: "run", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface LibType {
+          code: `interface LibType {
     fun f1()
     fun f2()
 }
@@ -866,12 +831,7 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
         { n: 48, section: "Dla chętnych", slide: "Adapter: dlaczego nie funkcje rozszerzające?", mode: "decl", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-class MyClass {  // Not open!
+          code: `class MyClass {  // Not open!
     fun g() = println("g()")
     fun h() = println("h()")
 }
@@ -987,12 +947,7 @@ fun g() { Shared.i += 7 }
 
 // Wszyscy operują na tym samym stanie!` },
         { n: 54, section: "Dla chętnych", slide: "Wyrażenie `object` a zmienne z otoczenia", mode: "decl", lesson: null,
-          code: `import java.io.File
-import kotlin.math.*
-import kotlin.properties.Delegates
-import kotlin.properties.ReadWriteProperty
-import kotlin.reflect.KProperty
-interface MouseListener {
+          code: `interface MouseListener {
     fun onClick()
     fun onHover()
 }
