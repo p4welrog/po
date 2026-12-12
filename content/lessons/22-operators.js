@@ -134,6 +134,7 @@ true
         "Operator z innym typem po lewej stronie (`3 * coffee`) nie może być metodą `Money`, bo lewym operandem jest `Int`. Pomaga rozszerzenie: `operator fun Int.times(m: Money)`.",
         "Implementacja `Comparable<Money>` i metoda `compareTo` dają operatory `<`, `>`, `<=`, `>=`, a także `sorted()` i `maxOrNull()` dla list.",
         "`bill += coffee` przy braku `plusAssign` zamienia się na `bill = bill + coffee`. Dlatego działa dla niemodyfikowalnej klasy, ale wymaga zmiennej `var`.",
+        "Te same konwencje obejmują inne operatory (wykład VI): `operator fun get` daje `a[i]`, `set` daje `a[i] = x`, `contains` daje `x in a`, `invoke` daje `a()`, a `iterator` pozwala użyć obiektu w pętli `for`.",
         "Przeciążanie funkcji: kilka funkcji o tej samej nazwie i różnych parametrach (`price(9)`, `price(12, 50)`). Działa tak samo jak w Javie. Często wystarczy jedna funkcja z argumentem domyślnym."
     ],
     traps: [
