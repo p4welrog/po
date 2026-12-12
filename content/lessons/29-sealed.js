@@ -103,7 +103,7 @@ null
     traps: [
         { text: "Inteligentne rzutowanie nie działa dla właściwości `var` (mogłaby się zmienić między sprawdzeniem a użyciem). Przepisz ją najpierw do lokalnego `val`." },
         { text: "`else` w `when` po klasie zapieczętowanej wyłącza ochronę: nowa podklasa trafi do `else` bez żadnego ostrzeżenia." },
-        { text: "Długi łańcuch `if (x is A) … else if (x is B) …` po zwykłej, otwartej hierarchii zwykle oznacza, że brakuje metody polimorficznej (lekcja 24)." }
+        { text: "Długi łańcuch `if (x is A) … else if (x is B) …` po zwykłej, otwartej hierarchii zwykle oznacza, że brakuje metody polimorficznej (lekcja 27)." }
     ],
     extras: [],
     exercise: {

@@ -121,7 +121,7 @@ Ujemny stan: -5
         "Kotlin nie ma wyjątków sprawdzanych (checked) ani słowa `throws`. W Javie wyjątek dziedziczący z `Exception` (a nie z `RuntimeException`) trzeba złapać albo zadeklarować w nagłówku metody.",
         "`try` jest wyrażeniem: jego wartością jest ostatnie wyrażenie z bloku `try` albo z `catch`.",
         "`finally` wykonuje się zawsze, także po `return` i po nieobsłużonym wyjątku.",
-        "Własny wyjątek to klasa dziedzicząca z `Exception` lub innego wyjątku. Może mieć dodatkowe właściwości, np. `missing`. Dziedziczenie: lekcja 24."
+        "Własny wyjątek to klasa dziedzicząca z `Exception` lub innego wyjątku. Może mieć dodatkowe właściwości, np. `missing`. Dziedziczenie: lekcja 27."
     ],
     traps: [
         { text: "Bloki `catch` są sprawdzane po kolei. `catch (e: Exception)` na początku przechwyci wszystko, a dalsze bloki nigdy się nie wykonają." },
