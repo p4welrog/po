@@ -408,7 +408,7 @@ fun main() {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 40, section: "Wprowadzenie do typów generycznych", slide: "Klasa generyczna", mode: "run", lesson: null,
+        { n: 40, section: "Wprowadzenie do typów generycznych", slide: "Klasa generyczna", mode: "run", lesson: "generics",
           code: `data class Automobile(val brand: String)
 
 class GenericHolder<T>(private val value: T) {
@@ -425,7 +425,7 @@ fun main() {
     val h3 = GenericHolder("Chartreuse")
     val s: String = h3.getValue()
 }` },
-        { n: 41, section: "Wprowadzenie do typów generycznych", slide: "Funkcje generyczne", mode: "run", lesson: null,
+        { n: 41, section: "Wprowadzenie do typów generycznych", slide: "Funkcje generyczne", mode: "run", lesson: "generics",
           code: `class Dog { fun bark() = "Ruff!" }
 
 //sampleStart
@@ -438,7 +438,7 @@ fun main() {
     val d: Dog = identity(Dog())
 }
 //sampleEnd` },
-        { n: 42, section: "Wprowadzenie do typów generycznych", slide: "Generyczne funkcje rozszerzające", mode: "run", lesson: null,
+        { n: 42, section: "Wprowadzenie do typów generycznych", slide: "Generyczne funkcje rozszerzające", mode: "run", lesson: "generics",
           code: `fun <T> List<T>.first(): T {
     if (isEmpty())
         throw NoSuchElementException("Empty list")
@@ -452,7 +452,7 @@ fun main() {
     println(listOf(1, 2, 3).first())       // 1
     println(emptyList<Int>().firstOrNull()) // null
 }` },
-        { n: 43, section: "Wprowadzenie do typów generycznych", slide: "`Any` – uniwersalny typ?", mode: "run", lesson: null,
+        { n: 43, section: "Wprowadzenie do typów generycznych", slide: "`Any` – uniwersalny typ?", mode: "run", lesson: "generics",
           code: `class AnyHolder(private val value: Any) {
     fun getValue(): Any = value
 }
@@ -464,7 +464,7 @@ fun main() {
     val any = holder.getValue()
     // any.bark()  // Błąd - any jest typu Any!
 }` },
-        { n: 44, section: "Wprowadzenie do typów generycznych", slide: "Generyki zachowują typ (dla kompilatora)", mode: "run", lesson: null,
+        { n: 44, section: "Wprowadzenie do typów generycznych", slide: "Generyki zachowują typ (dla kompilatora)", mode: "run", lesson: "generics",
           code: `class Dog { fun bark() = "Ruff!" }
 
 //sampleStart
@@ -478,7 +478,7 @@ fun main() {
     println(dog.bark())  // "Ruff!" - działa!
 }
 //sampleEnd` },
-        { n: 45, section: "Wprowadzenie do typów generycznych", slide: "Ograniczenia typu (upper bound)", mode: "split", lesson: null,
+        { n: 45, section: "Wprowadzenie do typów generycznych", slide: "Ograniczenia typu (upper bound)", mode: "split", lesson: "generics",
           code: `fun <T : Comparable<T>> maxOf3(a: T, b: T, c: T): T {
     var m = a
     if (b > m) m = b                 // > działa, bo T jest Comparable
@@ -491,7 +491,7 @@ fun main() {
     println(maxOf3("kot", "pies", "mysz")) // pies
     // maxOf3(Dog(), Dog(), Dog())       // błąd: Dog nie jest Comparable
 }` },
-        { n: 46, section: "Wprowadzenie do typów generycznych", slide: "Wymazywanie typów i `reified`", mode: "frag", lesson: null,
+        { n: 46, section: "Wprowadzenie do typów generycznych", slide: "Wymazywanie typów i `reified`", mode: "frag", lesson: "generics",
           code: `fun <T> isA(value: Any) = value is T        // błąd: T jest wymazane
 
 inline fun <reified T> isA2(value: Any) = value is T   // OK

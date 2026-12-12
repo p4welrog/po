@@ -738,7 +738,7 @@ class Derived : Base() {              // klasy są domyślnie final
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 53, section: "Kompozycja", slide: "Podstawowy przykład kompozycji", mode: "decl", lesson: null,
+        { n: 53, section: "Kompozycja", slide: "Podstawowy przykład kompozycji", mode: "decl", lesson: "composition",
           code: `interface Building
 interface Kitchen
 
@@ -749,7 +749,7 @@ interface House : Building {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 54, section: "Kompozycja", slide: "Podstawowy przykład kompozycji", mode: "decl", lesson: null,
+        { n: 54, section: "Kompozycja", slide: "Podstawowy przykład kompozycji", mode: "decl", lesson: "composition",
           code: `interface Building
 interface Kitchen
 
@@ -762,7 +762,7 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }
 //sampleEnd` },
-        { n: 55, to: 56, section: "Kompozycja", slide: "Kompozycja w praktyce: samochód → Samochód jako kompozycja", mode: "run", lesson: null,
+        { n: 55, to: 56, section: "Kompozycja", slide: "Kompozycja w praktyce: samochód → Samochód jako kompozycja", mode: "run", lesson: "composition",
           code: `class Engine {
     fun start() = println("Engine start")
     fun stop() = println("Engine stop")
@@ -795,7 +795,7 @@ fun main() {
     car.wheels[0].inflate(72)
     car.engine.start()
 }` },
-        { n: 57, section: "Kompozycja", slide: "Ukrywanie implementacji przez kompozycję", mode: "decl", lesson: null,
+        { n: 57, section: "Kompozycja", slide: "Ukrywanie implementacji przez kompozycję", mode: "decl", lesson: "composition",
           code: `class Features {
     fun f1() = "feature1"
     fun f2() = "feature2"
@@ -811,14 +811,14 @@ class Form {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 58, section: "Kompozycja", slide: "Zapowiedź: delegacja klas", mode: "frag", lesson: null,
+        { n: 58, section: "Kompozycja", slide: "Zapowiedź: delegacja klas", mode: "frag", lesson: "composition",
           code: `class ExplicitControls : Controls {
     private val controls = SpaceShipControls()
     override fun forward(velocity: Int) = controls.forward(velocity)
     override fun back(velocity: Int) = controls.back(velocity)
     // ... i tak dla każdej metody interfejsu
 }` },
-        { n: 59, section: "Kompozycja", slide: "Wzorzec Strategia: komponowanie zachowań", mode: "run", lesson: null,
+        { n: 59, section: "Kompozycja", slide: "Wzorzec Strategia: komponowanie zachowań", mode: "run", lesson: "composition",
           code: `interface Logger {
     fun log(msg: String)
 }
@@ -838,7 +838,7 @@ fun main() {
     val service = Service(ConsoleLogger())
     service.process("data")
 }` },
-        { n: 60, section: "Kompozycja", slide: "Strategia z lambdą", mode: "run", lesson: null,
+        { n: 60, section: "Kompozycja", slide: "Strategia z lambdą", mode: "run", lesson: "composition",
           code: `// Na stronie pliki są w pamięci: serwer Kotlin Playground nie pozwala zapisywać na dysku.
 val pliki = mutableMapOf("Results.txt" to "Results\\n# ok\\n", "trace.txt" to "main -> f -> g\\n")
 
@@ -863,7 +863,7 @@ fun main() {
     Service { File("log.txt").appendText(it) }.process("b")  // do pliku
 }
 //sampleEnd` },
-        { n: 61, section: "Kompozycja", slide: "Wzorzec Polecenie (Command)", mode: "frag", lesson: null,
+        { n: 61, section: "Kompozycja", slide: "Wzorzec Polecenie (Command)", mode: "frag", lesson: "composition",
           code: `interface Command {
     val label: String
     fun execute()
@@ -878,7 +878,7 @@ class ListProductsCommand(private val service: ProductService) : Command {
     override val label = "Pokaż produkty"
     override fun execute() = service.all().forEach(::println)
 }` },
-        { n: 62, section: "Kompozycja", slide: "Polecenie: menu z obiektów", mode: "decl", lesson: null,
+        { n: 62, section: "Kompozycja", slide: "Polecenie: menu z obiektów", mode: "decl", lesson: "composition",
           code: `interface Command {
     val label: String
     fun execute()
@@ -901,7 +901,7 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }
 //sampleEnd` },
-        { n: 63, section: "Kompozycja", slide: "Polecenie z lambdą", mode: "frag", lesson: null,
+        { n: 63, section: "Kompozycja", slide: "Polecenie z lambdą", mode: "frag", lesson: "composition",
           code: `data class MenuItem(val label: String, val action: () -> Unit)
 
 val items = listOf(
@@ -909,7 +909,7 @@ val items = listOf(
     MenuItem("Wyczyść ekran") { repeat(30) { println() } },
 )
 items[0].action()      // wykonanie polecenia` },
-        { n: 64, to: 65, section: "Kompozycja", slide: "Wzorzec Repozytorium (Repository) → Repozytorium: warstwy aplikacji", mode: "split", lesson: null,
+        { n: 64, to: 65, section: "Kompozycja", slide: "Wzorzec Repozytorium (Repository) → Repozytorium: warstwy aplikacji", mode: "split", lesson: "composition",
           code: `data class Product(val id: Int, val name: String)
 
 interface ProductRepository {        // „kolekcja” obiektów domenowych

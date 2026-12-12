@@ -64,7 +64,7 @@ fun main() {
     // Wypisze kolejno: h() g() g() h() g() h()
 }
 //sampleEnd` },
-        { n: 4, section: "Delegacja klas", slide: "Delegacja bez wsparcia języka", mode: "decl", lesson: null,
+        { n: 4, section: "Delegacja klas", slide: "Delegacja bez wsparcia języka", mode: "decl", lesson: "composition",
           code: `interface Controls {
     fun forward(velocity: Int): String
     fun back(velocity: Int): String
@@ -89,7 +89,7 @@ class ManualDelegation : Controls {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 5, section: "Delegacja klas", slide: "Delegacja ze słowem kluczowym `by`", mode: "decl", lesson: null,
+        { n: 5, section: "Delegacja klas", slide: "Delegacja ze słowem kluczowym `by`", mode: "decl", lesson: "composition",
           code: `interface Controls {
     fun forward(velocity: Int): String
     fun back(velocity: Int): String
@@ -115,7 +115,7 @@ class DelegatedControls(
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 6, to: 7, section: "Delegacja klas", slide: "Przykład: Button z wieloma cechami → Button – delegacja do dwóch interfejsów", mode: "run", lesson: null,
+        { n: 6, to: 7, section: "Delegacja klas", slide: "Przykład: Button z wieloma cechami → Button – delegacja do dwóch interfejsów", mode: "run", lesson: "composition",
           code: `interface Rectangle {
     fun paint(): String
 }

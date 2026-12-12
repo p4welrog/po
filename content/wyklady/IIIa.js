@@ -3,11 +3,11 @@ WYKLADY.push({
     id: "IIIa",
     title: "Użyteczne narzędzia języka Kotlin I",
     examples: [
-        { n: 1, section: "Funkcje rozszerzające", slide: "Funkcje rozszerzające – definicja", mode: "frag", lesson: null,
+        { n: 1, section: "Funkcje rozszerzające", slide: "Funkcje rozszerzające – definicja", mode: "frag", lesson: "operators",
           code: `fun ReceiverType.extensionFunction() {
     // ciało funkcji
 }` },
-        { n: 2, section: "Funkcje rozszerzające", slide: "Przykład podstawowy", mode: "run", lesson: null,
+        { n: 2, section: "Funkcje rozszerzające", slide: "Przykład podstawowy", mode: "run", lesson: "operators",
           code: `fun String.singleQuote() = "'$this'"
 fun String.doubleQuote() = "\\"$this\\""
 
@@ -15,12 +15,12 @@ fun main() {
     println("Hi".singleQuote())   // 'Hi'
     println("Hi".doubleQuote())   // "Hi"
 }` },
-        { n: 3, section: "Funkcje rozszerzające", slide: "Import funkcji rozszerzających", mode: "frag", lesson: null,
+        { n: 3, section: "Funkcje rozszerzające", slide: "Import funkcji rozszerzających", mode: "frag", lesson: "operators",
           code: `package extensionfunctions
 
 fun String.singleQuote() = "'$this'"
 fun String.doubleQuote() = "\\"$this\\""` },
-        { n: 4, section: "Funkcje rozszerzające", slide: "Import funkcji rozszerzających", mode: "frag", lesson: null,
+        { n: 4, section: "Funkcje rozszerzające", slide: "Import funkcji rozszerzających", mode: "frag", lesson: "operators",
           code: `package other
 import extensionfunctions.doubleQuote
 import extensionfunctions.singleQuote
@@ -29,7 +29,7 @@ fun main() {
     "Single".singleQuote()  // 'Single'
     "Double".doubleQuote()  // "Double"
 }` },
-        { n: 5, section: "Funkcje rozszerzające", slide: "Porównanie z Javą – cd.", mode: "split", lesson: null,
+        { n: 5, section: "Funkcje rozszerzające", slide: "Porównanie z Javą – cd.", mode: "split", lesson: "operators",
           code: `fun String.singleQuote() = "'$this'"
 
 fun String.doubleQuote() = "\\"$this\\""
@@ -38,13 +38,13 @@ fun main() {
     // Użycie
     val result = "Hi".singleQuote()
 }` },
-        { n: 6, section: "Funkcje rozszerzające", slide: "Funkcje najwyższego poziomu widziane z Javy", mode: "frag", lesson: null,
+        { n: 6, section: "Funkcje rozszerzające", slide: "Funkcje najwyższego poziomu widziane z Javy", mode: "frag", lesson: "operators",
           code: `@file:JvmName("StringFunctions")   // opcjonalnie: własna nazwa klasy
 package strings
 
 fun joinToString(items: List<String>) = items.joinToString(", ")
 fun String.singleQuote() = "'$this'"` },
-        { n: 7, section: "Funkcje rozszerzające", slide: "Funkcje rozszerzające a metody klasy", mode: "run", lesson: null,
+        { n: 7, section: "Funkcje rozszerzające", slide: "Funkcje rozszerzające a metody klasy", mode: "run", lesson: "operators",
           code: `class My {
     fun foo() = 0
 }
@@ -56,7 +56,7 @@ fun main() {
     println(My().foo())    // 0 -- wywołuje metodę klasy
     println(My().foo(1))   // 3  - wywołuje extension function
 }` },
-        { n: 8, section: "Funkcje rozszerzające", slide: "Pytanie kontrolne: rozszerzenia", mode: "split", lesson: null,
+        { n: 8, section: "Funkcje rozszerzające", slide: "Pytanie kontrolne: rozszerzenia", mode: "split", lesson: "operators",
           code: `class A { fun f() = "member" }
 
 fun A.f() = "ext"
@@ -166,7 +166,7 @@ fun main() {
     h()  // DefaultArg@28d93b30
     h()  // DefaultArg@1b6d3586  <- inny obiekt!
 }` },
-        { n: 17, section: "Przeciążanie funkcji", slide: "Podstawowy przykład", mode: "run", lesson: null,
+        { n: 17, section: "Przeciążanie funkcji", slide: "Podstawowy przykład", mode: "run", lesson: "operators",
           code: `class Overloading {
     fun f() = 0
     fun f(n: Int) = n + 2
@@ -177,20 +177,20 @@ fun main() {
     println(o.f())      // 0
     println(o.f(11))    // 13
 }` },
-        { n: 18, section: "Przeciążanie funkcji", slide: "Antywzorzec: imitowanie argumentów domyślnych", mode: "run", lesson: null,
+        { n: 18, section: "Przeciążanie funkcji", slide: "Antywzorzec: imitowanie argumentów domyślnych", mode: "run", lesson: "operators",
           code: `fun f(n: Int) = n + 373
 fun f() = f(0)  // Wywołuje pierwszą funkcję
 
 fun main() {
     println(f())  // 373
 }` },
-        { n: 19, section: "Przeciążanie funkcji", slide: "Antywzorzec: imitowanie argumentów domyślnych", mode: "run", lesson: null,
+        { n: 19, section: "Przeciążanie funkcji", slide: "Antywzorzec: imitowanie argumentów domyślnych", mode: "run", lesson: "operators",
           code: `fun f(n: Int = 0) = n + 373
 
 fun main() {
     println(f())  // 373
 }` },
-        { n: 20, section: "Przeciążanie funkcji", slide: "Przeciążanie a argumenty domyślne", mode: "run", lesson: null,
+        { n: 20, section: "Przeciążanie funkcji", slide: "Przeciążanie a argumenty domyślne", mode: "run", lesson: "operators",
           code: `fun foo(n: Int = 99) {
     println("foo-1: $n")
 }
@@ -202,7 +202,7 @@ fun foo() {
 fun main() {
     foo()  // Która wersja zostanie wywołana?
 }` },
-        { n: 21, section: "Przeciążanie funkcji", slide: "Przykład: funkcje `add`", mode: "run", lesson: null,
+        { n: 21, section: "Przeciążanie funkcji", slide: "Przykład: funkcje `add`", mode: "run", lesson: "operators",
           code: `fun addInt(i: Int, j: Int) = i + j
 fun addDouble(i: Double, j: Double) = i + j
 
@@ -214,7 +214,7 @@ fun main() {
     println(add(5, 6))           // Int version
     println(add(56.23, 44.77))   // Double version
 }` },
-        { n: 22, section: "Przeciążanie funkcji", slide: "Przeciążanie operatorów", mode: "run", lesson: null,
+        { n: 22, section: "Przeciążanie funkcji", slide: "Przeciążanie operatorów", mode: "run", lesson: "operators",
           code: `data class Point(val x: Int, val y: Int) {
     operator fun plus(other: Point) =
         Point(x + other.x, y + other.y)
@@ -225,7 +225,7 @@ fun main() {
     val p2 = Point(30, 40)
     val p3 = p1 + p2  // Point(x=40, y=60)
 }` },
-        { n: 23, section: "Przeciążanie funkcji", slide: "Operatory: jednoargumentowe i z typem po lewej", mode: "split", lesson: null,
+        { n: 23, section: "Przeciążanie funkcji", slide: "Operatory: jednoargumentowe i z typem po lewej", mode: "split", lesson: "operators",
           code: `data class Money(val cents: Long) {
     operator fun plus(other: Money) = Money(cents + other.cents)
     operator fun times(k: Int) = Money(cents * k)
@@ -240,7 +240,7 @@ fun main() {
     println(m * 3)       // Money(cents=750)
     println(3 * m)       // Money(cents=750) -- funkcja rozszerzająca na Int
 }` },
-        { n: 24, section: "Przeciążanie funkcji", slide: "`+=` bez `plusAssign`", mode: "wrap", lesson: null,
+        { n: 24, section: "Przeciążanie funkcji", slide: "`+=` bez `plusAssign`", mode: "wrap", lesson: "operators",
           code: `data class Money(val cents: Long) {
     operator fun plus(other: Money) = Money(cents + other.cents)
     operator fun times(k: Int) = Money(cents * k)
@@ -253,7 +253,7 @@ var total = Money(100)
 total += Money(50)       // działa, choć Money nie ma plusAssign
 //sampleEnd
 }` },
-        { n: 25, section: "Przeciążanie funkcji", slide: "Porównania: `Comparable`", mode: "split", lesson: null,
+        { n: 25, section: "Przeciążanie funkcji", slide: "Porównania: `Comparable`", mode: "split", lesson: "operators",
           code: `data class Version(val major: Int, val minor: Int) : Comparable<Version> {
     override fun compareTo(other: Version) =
         compareValuesBy(this, other, { it.major }, { it.minor })

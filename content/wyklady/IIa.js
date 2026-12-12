@@ -376,7 +376,7 @@ fun main() {
     person.haveBirthday()       // Anna ma teraz 26 lat
     println(person)             // Person(Anna Kowalska, 26)
 }` },
-        { n: 33, section: "Równość obiektów", slide: "Równość obiektów: `==` i `===`", mode: "split", lesson: null,
+        { n: 33, section: "Równość obiektów", slide: "Równość obiektów: `==` i `===`", mode: "split", lesson: "equality",
           code: `class Point(val x: Int, val y: Int)
 
 fun main() {
@@ -386,7 +386,7 @@ fun main() {
     println(p1 === p2)   // false -- to dwa różne obiekty
     println(p1 === p1)   // true
 }` },
-        { n: 34, section: "Równość obiektów", slide: "Zwykła klasa: `equals` bez `hashCode`", mode: "run", lesson: null,
+        { n: 34, section: "Równość obiektów", slide: "Zwykła klasa: `equals` bez `hashCode`", mode: "run", lesson: "equality",
           code: `class Point(val x: Int, val y: Int) {
     override fun equals(other: Any?) =
         other is Point && x == other.x && y == other.y
@@ -397,7 +397,7 @@ fun main() {
     println(Point(1, 2) == Point(1, 2))               // true
     println(hashSetOf(Point(1, 2)).contains(Point(1, 2))) // false (zwykle)
 }` },
-        { n: 35, section: "Równość obiektów", slide: "Pytanie kontrolne: równość obiektów", mode: "split", lesson: null,
+        { n: 35, section: "Równość obiektów", slide: "Pytanie kontrolne: równość obiektów", mode: "split", lesson: "equality",
           code: `class Point(val x: Int, val y: Int)
 
 fun main() {
