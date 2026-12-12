@@ -111,22 +111,13 @@ PORADNIKI.push({
         {
             "title": "Diagram klas UML",
             "text": [
-                "Jak zapisać w UML to, co jest w kodzie Kotlina:"
-            ],
-            "list": [
-                "widoczność: `+` public, `-` private, `#` protected, `~` internal (pakiet);",
-                "właściwość `val title: String` → `- title: String {readOnly}` lub `+ title: String`; metoda `fun age(now: Int): Int` → `+ age(now: Int): Int`;",
-                "klasa abstrakcyjna i metoda abstrakcyjna: nazwa kursywą albo `{abstract}`; interfejs: `«interface»`;",
-                "dziedziczenie (`: Employee(...)`): linia ciągła z pustym trójkątem przy nadklasie;",
-                "implementacja interfejsu: linia przerywana z pustym trójkątem;",
-                "kompozycja (część nie istnieje bez całości, tworzona w środku): pełny romb przy całości; agregacja lub asocjacja, gdy obiekt przychodzi z zewnątrz: pusty romb lub zwykła linia."
-            ],
-            "code": "@startuml\ninterface NoteRepository {\n  + save(note: Note)\n  + findById(id: Int): Note?\n}\nclass InMemoryNoteRepository\nclass NoteService {\n  + add(text: String): Note\n}\nclass Note {\n  + id: Int\n  + text: String\n}\nclass Attachment {\n  + fileName: String\n}\nNoteRepository <|.. InMemoryNoteRepository\nNoteService o-- NoteRepository\nInMemoryNoteRepository o-- \"0..*\" Note\nNote *-- \"0..*\" Attachment\n@enduml",
-            "lang": "plaintext",
-            "after": [
-                "Diagram powyżej zapisano tekstem w PlantUML (wtyczka do IntelliJ): `<|..` to implementacja interfejsu, `o--` agregacja, `*--` kompozycja, `<|--` dziedziczenie. Można też rysować w dowolnym programie graficznym."
+                "Każde laboratorium i projekt wymagają diagramu klas. Notację, relacje, krotności, typowe błędy i zapis w PlantUML opisuje osobny poradnik."
             ],
             "links": [
+                [
+                    "Poradnik: Diagramy klas UML",
+                    "#/poradnik/uml"
+                ],
                 [
                     "Wykład IIa: diagramy klas UML",
                     "#/wyklad/IIa"

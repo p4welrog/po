@@ -603,6 +603,23 @@
   // numer przykładu; scalony z kilku bloków (ciąg dalszy na kolejnych slajdach): „#7–8”
   const exNum = e => "#" + e.n + (e.to && e.to !== e.n ? "–" + e.to : "");
 
+  // sekcja wykładu linkuje do lekcji (id) albo do poradnika („poradnik:id”)
+
+  function sideLink(target) {
+
+    if (!target) return "";
+
+    const g = target.startsWith("poradnik:") && PORADNIKI.find(x => x.id === target.slice(9));
+
+    if (g) return `<span class="h-side"><a class="btn small ghost" href="#/poradnik/${g.id}">Poradnik: ${esc(g.title)} →</a></span>`;
+
+    const l = LESSONS.find(x => x.id === target);
+
+    return l ? `<span class="h-side"><a class="btn small ghost" href="#/lekcja/${l.id}">Lekcja: ${esc(l.title)} →</a></span>` : "";
+
+  }
+
+
   function renderLecture(id, n) {
     closeFocus();
     const w = WYKLADY.find(x => x.id === id);
@@ -626,7 +643,7 @@
       </header>
       ${sections.map(sec => `
         <h2><span class="h-ico">${ICON.code}</span>${esc(sec.title)}
-          ${sec.lesson && LESSONS.some(l => l.id === sec.lesson) ? `<span class="h-side"><a class="btn small ghost" href="#/lekcja/${sec.lesson}">Lekcja: ${esc(LESSONS.find(l => l.id === sec.lesson).title)} →</a></span>` : ""}</h2>
+          ${sideLink(sec.lesson)}</h2>
         ${sec.items.map(e => `
           <section class="example panel kt ${e.mode}" id="ex-${e.n}">
             <div class="focus-bar">
@@ -762,9 +779,11 @@
         <section class="guide-sec">
           <h2><span class="h-ico">${ICON.layers}</span>${inline(sec.title)}</h2>
           ${(sec.text || []).map(t => `<p>${inline(t)}</p>`).join("")}
+          ${sec.fig ? `<figure class="guide-fig"><div class="guide-fig-img"><img src="${esc(sec.fig.src)}" alt="${esc(sec.fig.alt)}" loading="lazy"></div>${sec.fig.caption ? `<figcaption>${inline(sec.fig.caption)}</figcaption>` : ""}</figure>` : ""}
           ${sec.list ? `<ul class="guide-list">${sec.list.map(t => `<li>${inline(t)}</li>`).join("")}</ul>` : ""}
           ${sec.code ? `<div class="kt-host guide-code"><pre><code class="language-${sec.lang || "kotlin"}">${esc(sec.code)}</code></pre></div>` : ""}
           ${(sec.after || []).map(t => `<p>${inline(t)}</p>`).join("")}
+          ${sec.notes ? `<ul class="guide-list">${sec.notes.map(t => `<li>${inline(t)}</li>`).join("")}</ul>` : ""}
           ${sec.links ? `<p class="guide-links">${sec.links.map(link).join(" ")}</p>` : ""}
         </section>`).join("")}</div>`;
     highlight(view);
