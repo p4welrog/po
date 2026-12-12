@@ -5,7 +5,7 @@
   const WYKLADY = window.WYKLADY || [];
   const lname = id => id.replace("_cd", " (cd.)");
   const LANG_NAMES = { c: "C", py: "Python", java: "Java", cpp: "C++", kt: "Kotlin" };
-  const HL = { c: "c", py: "python", java: "java", cpp: "cpp" };
+  const HL = { c: "c", py: "python", java: "java", cpp: "cpp", kt: "kotlin" };
   const isOop = l => l && l.track === "oop";
   const view = document.getElementById("view");
   const pad = n => String(n).padStart(2, "0");

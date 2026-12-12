@@ -85,7 +85,7 @@ fun main() {
     println(c.count)          // 1
     // c.count = 10           // błąd kompilacji
 }` },
-        { n: 6, section: "Testowanie", slide: "Test bez frameworka", mode: "frag", lesson: null,
+        { n: 6, section: "Testowanie", slide: "Test bez frameworka", mode: "frag", lesson: "testing",
           code: `fun test(name: String, expected: Any?, actual: Any?) {
     val status = if (expected == actual) "OK  " else "BŁĄD"
     println("$status $name: oczekiwano $expected, jest $actual")
