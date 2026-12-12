@@ -534,3 +534,11 @@ body.dragging, body.dragging * { cursor: col-resize !important; user-select: non
   .seg .seg-label, .focus-hint { display: none; }
   .cheat-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* poradniki */
+.guide-sec { margin-bottom: 26px; }
+.guide-sec > p, .guide-list { max-width: 78ch; line-height: 1.65; }
+.guide-list { padding-left: 1.3em; }
+.guide-list li { margin: 4px 0; }
+.guide-code { margin: 10px 0 12px; border: 1px solid var(--editor-line); border-radius: 10px; background: var(--editor-bg); }
+.guide-links { display: flex; flex-wrap: wrap; gap: 8px; }

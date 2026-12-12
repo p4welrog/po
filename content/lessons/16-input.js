@@ -1,6 +1,7 @@
 LESSONS.push({
     id: "input",
     title: "Wczytywanie danych",
+    labs: "lab 4, projekt",
     atom: [],
     runnable: false,
     intro: "Linię tekstu ze standardowego wejścia wczytuje `readln()` — odpowiednik `input()` z Pythona. Zawsze dostajesz `String`, który zamieniasz na liczbę przez `toInt()` lub bezpieczniej `toIntOrNull()`. Uwaga: przeglądarkowy edytor nie obsługuje wejścia, więc ten kod uruchom w IntelliJ IDEA.",

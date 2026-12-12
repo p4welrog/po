@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Testy jednostkowe",
     lecture: "V",
+    labs: "lab 9, lab 10, projekt",
     atom: ["Unit Testing"],
     intro: "Test jednostkowy to krótka funkcja, która uruchamia fragment kodu i sprawdza wynik. Zamiast wypisywać „OK” i oglądać konsolę, używa się asercji z biblioteki `kotlin.test`, a narzędzie (Gradle, IntelliJ) uruchamia wszystkie testy i pokazuje, które nie przeszły. Zależności, takie jak czujnik czy baza danych, zastępuje się w testach prostymi zastępnikami.",
     java: `// ThermostatTest.java (JUnit 5; klasy Thermostat, Sensor, Heater jak obok)
@@ -207,8 +208,8 @@ fun main() = runTests(ThermostatTest::class.java)   // w projekcie testy urucham
         "Asercje: `assertEquals(oczekiwane, faktyczne)`, `assertTrue`, `assertFalse`, `assertNull`, `assertFailsWith<Wyjątek> { ... }`. W JUnit 5 (Java) odpowiednio `assertEquals`, `assertTrue`, `assertThrows`.",
         "Nazwę testu można zapisać w odwrotnych apostrofach, ze spacjami, tak jak w przykładzie obok. Wtedy raport z testów od razu mówi, jakie zachowanie zawiodło. W Javie podobny efekt daje `@DisplayName`.",
         "`@BeforeTest` (w JUnit 5 `@BeforeEach`) wywołuje się przed każdym testem. Każdy test dostaje świeży obiekt klasy testowej i nie zależy od innych testów ani od ich kolejności.",
-        "Układ testu AAA: przygotuj (_Arrange_), wykonaj (_Act_), sprawdź (_Assert_).",
-        "Zależność opisana interfejsem (`Sensor`, `Heater`) pozwala w teście podstawić zastępnik (_fake_): prostą klasę, która zwraca ustaloną wartość i zapisuje wywołania. Biblioteka MockK tworzy takie zastępniki automatycznie (przykład niżej)."
+        "Układ testu AAA: przygotuj (Arrange), wykonaj (Act), sprawdź (Assert).",
+        "Zależność opisana interfejsem (`Sensor`, `Heater`) pozwala w teście podstawić zastępnik (fake): prostą klasę, która zwraca ustaloną wartość i zapisuje wywołania. Biblioteka MockK tworzy takie zastępniki automatycznie (przykład niżej)."
     ],
     traps: [
         { text: "Test bez asercji zawsze przechodzi. Sprawdź, czy test potrafi się nie udać: zepsuj na chwilę kod i zobacz, czy test to wykryje." },

@@ -1,6 +1,7 @@
 LESSONS.push({
     id: "lists",
     title: "Listy i tablice",
+    labs: "lab 3, lab 4",
     atom: ["Lists"],
     intro: "Kotlin rozróżnia listę tylko do odczytu (`listOf`) i listę modyfikowalną (`mutableListOf`). Lista modyfikowalna odpowiada liście Pythona, a tablice o stałym rozmiarze (`IntArray`, `Array`) — tablicom z C, ale ze sprawdzaniem zakresu.",
     c: `#include <stdio.h>

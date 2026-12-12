@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Właściwości i konstruktory",
     lecture: "IIa",
+    labs: "lab 1, lab 2, lab 4",
     atom: ["Properties", "Constructors"],
     intro: "Konstruktor przygotowuje nowy obiekt do użycia. W Kotlinie najczęściej wystarcza konstruktor główny w nagłówku klasy: parametry z `val` lub `var` od razu stają się właściwościami. Java potrzebuje do tego pól, konstruktora i getterów.",
     java: `import java.util.ArrayList;

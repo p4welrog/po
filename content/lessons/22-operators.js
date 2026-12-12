@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Funkcje rozszerzające i operatory",
     lecture: "IIIa",
+    labs: "lab 5",
     atom: ["Extension Functions", "Overloading", "Operator Overloading"],
     intro: "Funkcja rozszerzająca dopisuje „metodę” do istniejącego typu, nawet takiego, którego kodu nie można zmienić, np. `Int` czy `List`. Przeciążanie operatorów pozwala pisać `a + b` i `a < b` dla własnych klas. Razem dają kod, który czyta się jak działania na liczbach.",
     java: `import java.util.ArrayList;

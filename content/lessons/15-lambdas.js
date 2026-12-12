@@ -1,6 +1,7 @@
 LESSONS.push({
     id: "lambdas",
     title: "Lambdy i operacje na kolekcjach",
+    labs: "lab 6",
     atom: ["Lambdas", "Operations on Collections"],
     intro: "Lambda to funkcja bez nazwy zapisana w klamrach: `{ x: Int -> x * x }`. Kolekcje mają metody przyjmujące lambdy (`map`, `filter`, `sortedBy`…), które w Kotlinie zastępują wyrażenia listowe z Pythona.",
     c: `#include <stdio.h>

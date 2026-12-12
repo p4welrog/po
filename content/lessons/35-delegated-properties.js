@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Delegowane właściwości i inicjalizacja",
     lecture: "VI",
+    labs: "projekt",
     atom: ["Property Delegation", "Property Delegation Tools", "Lazy Initialization", "Late Initialization"],
     intro: "Właściwość może oddać obsługę odczytu i zapisu innemu obiektowi: delegatowi. Gotowe delegaty z biblioteki standardowej liczą wartość dopiero przy pierwszym użyciu (`lazy`), odrzucają złe wartości (`vetoable`) albo reagują na zmiany (`observable`). Do tego `lateinit` pozwala ustawić właściwość później niż w konstruktorze.",
     java: `class Profile {

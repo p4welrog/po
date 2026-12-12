@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Wyjątki",
     lecture: "IIb",
+    labs: "lab 3, lab 7",
     atom: ["Exceptions", "Exception Handling"],
     intro: "Wyjątek przerywa normalny przebieg programu, gdy coś poszło nie tak, i wędruje w górę wywołań aż do pasującego `catch`. Składnia jest prawie jak w Javie. Najważniejsza różnica: Kotlin nie ma wyjątków sprawdzanych, więc kompilator nie zmusza do ich łapania.",
     java: `// wyjątek sprawdzany (checked): dziedziczy z Exception, nie z RuntimeException

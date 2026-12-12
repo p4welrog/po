@@ -494,7 +494,7 @@ fun main() {
     val text = "Hello"
     println(text.name)  // "String"
 }` },
-        { n: 26, section: "Klasy zagnieżdżone", slide: "Podstawowy przykład", mode: "run", lesson: null,
+        { n: 26, section: "Klasy zagnieżdżone", slide: "Podstawowy przykład", mode: "run", lesson: "nested-classes",
           code: `class Airport(private val code: String) {
     open class Plane {
         fun contact(airport: Airport) =
@@ -515,7 +515,7 @@ fun main() {
     // Nie możemy dostać się do PrivatePlane:
     // val privatePlane = Airport.PrivatePlane() // BŁĄD
 }` },
-        { n: 27, section: "Klasy zagnieżdżone", slide: "Porównanie Kotlin vs Java", mode: "decl", lesson: null,
+        { n: 27, section: "Klasy zagnieżdżone", slide: "Porównanie Kotlin vs Java", mode: "decl", lesson: "nested-classes",
           code: `class Outer {
     class Nested {
         // Brak dostępu do Outer
@@ -525,7 +525,7 @@ fun main() {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 28, section: "Klasy zagnieżdżone", slide: "Zagnieżdżone obiekty", mode: "run", lesson: null,
+        { n: 28, section: "Klasy zagnieżdżone", slide: "Zagnieżdżone obiekty", mode: "run", lesson: "nested-classes",
           code: `object Outer {
     object Nested {
         val a = "Outer.Nested.a"
@@ -608,7 +608,7 @@ fun main() {
     listener.onClick()   // "Clicked!"
     listener.onHover()   // "Hovering..."
 }` },
-        { n: 33, section: "Klasy wewnętrzne (Inner Classes)", slide: "Podstawowy przykład", mode: "run", lesson: null,
+        { n: 33, section: "Klasy wewnętrzne (Inner Classes)", slide: "Podstawowy przykład", mode: "run", lesson: "nested-classes",
           code: `class Hotel(private val reception: String) {
     open inner class Room(val id: Int = 0) {
         // Dostęp do reception z klasy zewnętrznej!
@@ -627,7 +627,7 @@ fun main() {
     println(room.callReception())
     // "Room 319 Calling 311"
 }` },
-        { n: 34, section: "Klasy wewnętrzne (Inner Classes)", slide: "Porównanie składni", mode: "decl", lesson: null,
+        { n: 34, section: "Klasy wewnętrzne (Inner Classes)", slide: "Porównanie składni", mode: "decl", lesson: "nested-classes",
           code: `class Outer {
     // Nested - bez dostępu
     class Nested { }
@@ -642,7 +642,7 @@ fun main() {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 35, section: "Klasy wewnętrzne (Inner Classes)", slide: "Kwalifikowane `this`", mode: "decl", lesson: null,
+        { n: 35, section: "Klasy wewnętrzne (Inner Classes)", slide: "Kwalifikowane `this`", mode: "decl", lesson: "nested-classes",
           code: `class Fruit {
     fun changeColor(color: String) = "Fruit $color"
 
@@ -759,13 +759,13 @@ fun main() {
     Counter(); Counter()
     println(Counter.n)
 }` },
-        { n: 43, section: "Klasy wartościowe (value class)", slide: "Problem: „gołe” typy proste", mode: "split", lesson: null,
+        { n: 43, section: "Klasy wartościowe (value class)", slide: "Problem: „gołe” typy proste", mode: "split", lesson: "nested-classes",
           code: `fun transfer(fromAccount: Long, toAccount: Long, amountCents: Long) { }
 
 fun main() {
     transfer(5000, 12, 34)   // kompiluje się -- ale co jest czym?
 }` },
-        { n: 44, section: "Klasy wartościowe (value class)", slide: "`value class` – typ bez narzutu", mode: "split", lesson: null,
+        { n: 44, section: "Klasy wartościowe (value class)", slide: "`value class` – typ bez narzutu", mode: "split", lesson: "nested-classes",
           code: `@JvmInline value class AccountId(val id: Long)
 
 @JvmInline value class Cents(val amount: Long)

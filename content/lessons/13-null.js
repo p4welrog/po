@@ -1,6 +1,7 @@
 LESSONS.push({
     id: "null-safety",
     title: "Bezpieczeństwo null",
+    labs: "lab 7",
     atom: ["Nullable Types", "Safe Calls & the Elvis Operator", "Non-Null Assertions"],
     intro: "Tego mechanizmu nie ma ani w C, ani w Pythonie. Zwykła zmienna typu `Int` czy `String` nie może zawierać `null`. Gdy wartość może być pusta, typ ma znak zapytania (`Int?`), a kompilator nie pozwoli jej użyć bez sprawdzenia.",
     c: `#include <stdio.h>
@@ -102,6 +103,7 @@ null
 }`
     },
     cheats: [
+        { from: "java", src: "Optional<String>", kt: "String?", note: "typ nullable zamiast opakowania" },
         { from: "py", src: "None", kt: "null", note: "" },
         { from: "c", src: "NULL", kt: "null", note: "" },
         { from: "c", src: "int *p  (może być NULL)", kt: "val p: Int?", note: "" },

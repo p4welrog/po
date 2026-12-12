@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Klasy zapieczętowane",
     lecture: "IVb",
+    labs: "lab 9",
     atom: ["Sealed Classes", "Type Checking", "Downcasting"],
     intro: "Czasem wiadomo z góry, jakie są wszystkie odmiany czegoś: płatność to gotówka, karta albo przelew. Klasa zapieczętowana (`sealed`) zamyka listę podklas, a `when` z `is` może je obsłużyć bez `else`. Po sprawdzeniu typu kompilator sam traktuje zmienną jako podklasę.",
     java: `import java.util.List;

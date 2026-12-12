@@ -1,6 +1,7 @@
 LESSONS.push({
     id: "functions",
     title: "Funkcje",
+    labs: "lab 3, lab 5",
     atom: ["Functions", "Named & Default Arguments"],
     intro: "Funkcję deklaruje się słowem `fun`. Typy parametrów są obowiązkowe jak w C, a argumenty domyślne i nazwane działają prawie jak w Pythonie.",
     c: `#include <stdio.h>

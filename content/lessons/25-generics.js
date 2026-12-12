@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Typy generyczne",
     lecture: "IIIb",
+    labs: "lab 7, lab 9",
     atom: ["Introduction to Generics", "Creating Generics"],
     intro: "`List<String>` i `List<Int>` to ta sama klasa, tylko z innym typem elementów. Typ generyczny ma parametr typu, który wybiera się przy użyciu. Dzięki temu jedną klasę stosu albo jedną funkcję można napisać raz dla wszystkich typów, a kompilator nadal pilnuje, co do nich trafia.",
     java: `import java.util.ArrayList;
@@ -92,7 +93,7 @@ k
         "W Kotlinie parametrem typu może być `Int`. Java nie przyjmuje typów prostych, więc trzeba pisać `Stack<Integer>`.",
         "Zamiast generyczności można przyjmować `Any?`, ale wtedy wynik też jest `Any?`: traci się informację o typie i trzeba rzutować (`as`).",
         "W bibliotece standardowej jest gotowa funkcja z takim ograniczeniem: `15.coerceIn(0, 10)`.",
-        "Wymazywanie typów (_type erasure_): w czasie działania programu `Stack<String>` i `Stack<Int>` to ta sama klasa. Dlatego sprawdzenie `x is Stack<String>` się nie skompiluje."
+        "Wymazywanie typów (type erasure): w czasie działania programu `Stack<String>` i `Stack<Int>` to ta sama klasa. Dlatego sprawdzenie `x is Stack<String>` się nie skompiluje."
     ],
     traps: [
         { text: "Bez ograniczenia nie da się porównać: w `fun <T> bigger(a: T, b: T) = if (a > b) a else b` kompilator zgłosi „unresolved reference”, bo nie wie, czy `T` ma `compareTo`." },

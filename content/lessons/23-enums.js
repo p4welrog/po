@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Wyliczenia",
     lecture: "IIIa",
+    labs: "lab 6",
     atom: ["Enumerations"],
     intro: "Wyliczenie (`enum class`) to typ z zamkniętym zbiorem wartości, np. kierunki świata albo kolory świateł. Każda wartość jest obiektem, więc może mieć właściwości i metody, a `when` po wyliczeniu kompilator sprawdza pod kątem kompletności.",
     java: `import java.util.ArrayList;

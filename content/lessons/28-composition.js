@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Kompozycja i delegacja",
     lecture: "IVa, IVb",
+    labs: "lab 10, projekt",
     atom: ["Composition", "Class Delegation"],
     intro: "Dziedziczenie wyraża relację „jest” (programista jest pracownikiem). Częściej potrzebna jest relacja „ma”: notatnik ma magazyn danych. To kompozycja: obiekt trzyma inny obiekt jako właściwość i korzysta z jego metod. Kotlin dodaje do tego delegację `by`, która oszczędza pisania metod przekazujących.",
     java: `import java.util.ArrayList;

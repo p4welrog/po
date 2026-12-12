@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Dziedziczenie",
     lecture: "IVa",
+    labs: "lab 8, lab 10, projekt",
     atom: ["Inheritance", "Base Class Initialization", "Abstract Classes", "Polymorphism"],
     intro: "Dziedziczenie pozwala zbudować nową klasę na bazie istniejącej: podklasa przejmuje właściwości i metody nadklasy i może zmienić część zachowania. W Kotlinie trzeba na to jawnie pozwolić: klasy i metody są domyślnie zamknięte.",
     java: `import java.util.List;

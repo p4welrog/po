@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Zapobieganie awariom",
     lecture: "V",
+    labs: "lab 8, lab 9, projekt",
     atom: ["Check Instructions", "The Nothing Type", "Resource Cleanup", "Logging"],
     intro: "Program, który dostał złe dane, powinien zatrzymać się od razu, z czytelnym komunikatem, a nie liczyć dalej na błędnych wartościach. Kotlin ma do tego krótkie funkcje `require`, `check` i `error`. Funkcja `use` zamyka zasoby nawet po wyjątku, a logowanie zostawia ślad tego, co się stało.",
     java: `import java.util.logging.Logger;

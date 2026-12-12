@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "object i obiekt towarzyszący",
     lecture: "IVb",
+    labs: "lab 3, lab 6, projekt",
     atom: ["Objects", "Companion Objects"],
     intro: "Kotlin nie ma słowa `static`. Gdy potrzebny jest dokładnie jeden obiekt (np. konfiguracja), piszesz `object`. Gdy coś ma należeć do klasy, a nie do pojedynczego obiektu (licznik, funkcja tworząca obiekty), trafia do obiektu towarzyszącego (`companion object`).",
     java: `final class Config {
