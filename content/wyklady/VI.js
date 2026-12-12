@@ -190,7 +190,7 @@ fun main() {
     println(c.settings["lang"])     // wczytuję konfigurację, pl
     println(c.settings["lang"])     // pl -- blok nie wykonuje się drugi raz
 }` },
-        { n: 13, section: "Konwencje operatorów we własnych typach", slide: "Własny kontener: `get`, `set`, `contains`", mode: "split", lesson: null,
+        { n: 13, section: "Konwencje operatorów we własnych typach", slide: "Własny kontener: `get`, `set`, `contains`", mode: "split", lesson: "operators",
           code: `data class Cell(val row: Int, val col: Int)
 
 class Board(val rows: Int, val cols: Int) {
@@ -207,7 +207,7 @@ fun main() {
     println(b[0, 1])              // X
     println(Cell(2, 0) in b)      // false
 }` },
-        { n: 14, section: "Konwencje operatorów we własnych typach", slide: "Pętla `for`: `iterator`", mode: "frag", lesson: null,
+        { n: 14, section: "Konwencje operatorów we własnych typach", slide: "Pętla `for`: `iterator`", mode: "frag", lesson: "operators",
           code: `class Board(val rows: Int, val cols: Int) : Iterable<Cell> {
     // ... jak wcześniej
     override operator fun iterator(): Iterator<Cell> = iterator {
@@ -218,7 +218,7 @@ fun main() {
 for (cell in b) if (b[cell.row, cell.col] == 'X') println(cell)
 // Cell(row=0, col=1)
 println(b.count())            // 6 -- Iterable daje count, filter, map...` },
-        { n: 15, section: "Konwencje operatorów we własnych typach", slide: "`invoke`: Polecenie wywoływane jak funkcja", mode: "split", lesson: null,
+        { n: 15, section: "Konwencje operatorów we własnych typach", slide: "`invoke`: Polecenie wywoływane jak funkcja", mode: "split", lesson: "operators",
           code: `interface Command { operator fun invoke() }
 
 class Greet(private val name: String) : Command {
@@ -229,7 +229,7 @@ fun main() {
     val cmd: Command = Greet("Ola")
     cmd()                         // Cześć, Ola!  -- czyli cmd.invoke()
 }` },
-        { n: 16, section: "Konwencje operatorów we własnych typach", slide: "`componentN` bez `data class`", mode: "split", lesson: null,
+        { n: 16, section: "Konwencje operatorów we własnych typach", slide: "`componentN` bez `data class`", mode: "split", lesson: "operators",
           code: `class Range2(val from: Int, val to: Int) {
     operator fun component1() = from
     operator fun component2() = to
@@ -239,7 +239,7 @@ fun main() {
     val (a, z) = Range2(3, 7)
     println("$a..$z")             // 3..7
 }` },
-        { n: 17, section: "Konwencje operatorów we własnych typach", slide: "Pytanie kontrolne: konwencje", mode: "frag", lesson: null,
+        { n: 17, section: "Konwencje operatorów we własnych typach", slide: "Pytanie kontrolne: konwencje", mode: "frag", lesson: "operators",
           code: `val book = library["978-83"]
 if (book in library) for (b in library) println(b)` }
     ]
