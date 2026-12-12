@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hl-light">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hl-dark" disabled>
-  <link rel="stylesheet" href="assets/style.css?v=22">
+  <link rel="stylesheet" href="assets/style.css?v=23">
 </head>
 <body>
   <header class="topbar">
@@ -55,7 +55,7 @@
             <li><b>Ścieżka</b> – lekcje 1–16: składnia Kotlina porównana z C i Pythonem.</li>
             <li><b>Obiektowo</b> – lekcje 17–35: klasy, równość obiektów, operatory, typy generyczne, dziedziczenie, kompozycja, klasy zagnieżdżone, zapobieganie awariom, testy, funkcje zakresu, delegaty i inne; Kotlin obok Javy, a C++ i Python w okienkach „Dla porównania”.</li>
             <li><b>Ściąga</b> – wyszukiwarka: wpisz, co znasz z C, Pythona lub Javy (np. <code>printf</code>, <code>static</code>), a zobaczysz odpowiednik w Kotlinie.</li>
-            <li><b>Poradniki</b> (w menu) – projekt w Gradle i IntelliJ (pakiety, testy, UML, dziennik) oraz wzorce projektowe z wykładów w jednym miejscu.</li>
+            <li><b>Poradniki</b> (w menu) – projekt w Gradle i IntelliJ (pakiety, testy, dziennik), diagramy klas UML oraz wzorce projektowe z wykładów w jednym miejscu.</li>
             <li><b>Przykłady z wykładów</b> (na dole menu) – kod ze slajdów gotowy do uruchomienia. Przycisk „▶ uruchom” na slajdzie prowadzi prosto do danego przykładu.</li>
           </ul>
         </section>
@@ -107,55 +107,56 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
   <script src="https://unpkg.com/kotlin-playground@1"></script>
   <script>window.LESSONS = [];</script>
-  <script src="content/lessons/01-hello.js?v=22"></script>
-  <script src="content/lessons/02-var-val.js?v=22"></script>
-  <script src="content/lessons/03-types.js?v=22"></script>
-  <script src="content/lessons/04-functions.js?v=22"></script>
-  <script src="content/lessons/05-if-expression.js?v=22"></script>
-  <script src="content/lessons/06-strings.js?v=22"></script>
-  <script src="content/lessons/07-booleans.js?v=22"></script>
-  <script src="content/lessons/08-while.js?v=22"></script>
-  <script src="content/lessons/09-looping-ranges.js?v=22"></script>
-  <script src="content/lessons/10-in.js?v=22"></script>
-  <script src="content/lessons/11-when.js?v=22"></script>
-  <script src="content/lessons/12-lists.js?v=22"></script>
-  <script src="content/lessons/13-null.js?v=22"></script>
-  <script src="content/lessons/14-maps-sets.js?v=22"></script>
-  <script src="content/lessons/15-lambdas.js?v=22"></script>
-  <script src="content/lessons/16-input.js?v=22"></script>
-  <script src="content/lessons/17-classes.js?v=22"></script>
-  <script src="content/lessons/18-constructors.js?v=22"></script>
-  <script src="content/lessons/19-equality.js?v=22"></script>
-  <script src="content/lessons/20-visibility.js?v=22"></script>
-  <script src="content/lessons/21-exceptions.js?v=22"></script>
-  <script src="content/lessons/22-operators.js?v=22"></script>
-  <script src="content/lessons/23-enums.js?v=22"></script>
-  <script src="content/lessons/24-data-classes.js?v=22"></script>
-  <script src="content/lessons/25-generics.js?v=22"></script>
-  <script src="content/lessons/26-interfaces.js?v=22"></script>
-  <script src="content/lessons/27-inheritance.js?v=22"></script>
-  <script src="content/lessons/28-composition.js?v=22"></script>
-  <script src="content/lessons/29-sealed.js?v=22"></script>
-  <script src="content/lessons/30-objects.js?v=22"></script>
-  <script src="content/lessons/31-nested-classes.js?v=22"></script>
-  <script src="content/lessons/32-failures.js?v=22"></script>
-  <script src="content/lessons/33-testing.js?v=22"></script>
-  <script src="content/lessons/34-scope-functions.js?v=22"></script>
-  <script src="content/lessons/35-delegated-properties.js?v=22"></script>
+  <script src="content/lessons/01-hello.js?v=23"></script>
+  <script src="content/lessons/02-var-val.js?v=23"></script>
+  <script src="content/lessons/03-types.js?v=23"></script>
+  <script src="content/lessons/04-functions.js?v=23"></script>
+  <script src="content/lessons/05-if-expression.js?v=23"></script>
+  <script src="content/lessons/06-strings.js?v=23"></script>
+  <script src="content/lessons/07-booleans.js?v=23"></script>
+  <script src="content/lessons/08-while.js?v=23"></script>
+  <script src="content/lessons/09-looping-ranges.js?v=23"></script>
+  <script src="content/lessons/10-in.js?v=23"></script>
+  <script src="content/lessons/11-when.js?v=23"></script>
+  <script src="content/lessons/12-lists.js?v=23"></script>
+  <script src="content/lessons/13-null.js?v=23"></script>
+  <script src="content/lessons/14-maps-sets.js?v=23"></script>
+  <script src="content/lessons/15-lambdas.js?v=23"></script>
+  <script src="content/lessons/16-input.js?v=23"></script>
+  <script src="content/lessons/17-classes.js?v=23"></script>
+  <script src="content/lessons/18-constructors.js?v=23"></script>
+  <script src="content/lessons/19-equality.js?v=23"></script>
+  <script src="content/lessons/20-visibility.js?v=23"></script>
+  <script src="content/lessons/21-exceptions.js?v=23"></script>
+  <script src="content/lessons/22-operators.js?v=23"></script>
+  <script src="content/lessons/23-enums.js?v=23"></script>
+  <script src="content/lessons/24-data-classes.js?v=23"></script>
+  <script src="content/lessons/25-generics.js?v=23"></script>
+  <script src="content/lessons/26-interfaces.js?v=23"></script>
+  <script src="content/lessons/27-inheritance.js?v=23"></script>
+  <script src="content/lessons/28-composition.js?v=23"></script>
+  <script src="content/lessons/29-sealed.js?v=23"></script>
+  <script src="content/lessons/30-objects.js?v=23"></script>
+  <script src="content/lessons/31-nested-classes.js?v=23"></script>
+  <script src="content/lessons/32-failures.js?v=23"></script>
+  <script src="content/lessons/33-testing.js?v=23"></script>
+  <script src="content/lessons/34-scope-functions.js?v=23"></script>
+  <script src="content/lessons/35-delegated-properties.js?v=23"></script>
   <script>window.PORADNIKI = [];</script>
-  <script src="content/poradniki/gradle.js?v=22"></script>
-  <script src="content/poradniki/wzorce.js?v=22"></script>
+  <script src="content/poradniki/gradle.js?v=23"></script>
+  <script src="content/poradniki/uml.js?v=23"></script>
+  <script src="content/poradniki/wzorce.js?v=23"></script>
   <script>window.WYKLADY = [];</script>
-  <script src="content/wyklady/I.js?v=22"></script>
-  <script src="content/wyklady/IIa.js?v=22"></script>
-  <script src="content/wyklady/IIb.js?v=22"></script>
-  <script src="content/wyklady/IIIa.js?v=22"></script>
-  <script src="content/wyklady/IIIb.js?v=22"></script>
-  <script src="content/wyklady/III_cd.js?v=22"></script>
-  <script src="content/wyklady/IVa.js?v=22"></script>
-  <script src="content/wyklady/IVb.js?v=22"></script>
-  <script src="content/wyklady/V.js?v=22"></script>
-  <script src="content/wyklady/VI.js?v=22"></script>
-  <script src="assets/app.js?v=22"></script>
+  <script src="content/wyklady/I.js?v=23"></script>
+  <script src="content/wyklady/IIa.js?v=23"></script>
+  <script src="content/wyklady/IIb.js?v=23"></script>
+  <script src="content/wyklady/IIIa.js?v=23"></script>
+  <script src="content/wyklady/IIIb.js?v=23"></script>
+  <script src="content/wyklady/III_cd.js?v=23"></script>
+  <script src="content/wyklady/IVa.js?v=23"></script>
+  <script src="content/wyklady/IVb.js?v=23"></script>
+  <script src="content/wyklady/V.js?v=23"></script>
+  <script src="content/wyklady/VI.js?v=23"></script>
+  <script src="assets/app.js?v=23"></script>
 </body>
 </html>

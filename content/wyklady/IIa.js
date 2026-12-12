@@ -518,7 +518,7 @@ fun main() {
     println(kotlin.math.PI)
     println(kotlin.math.cos(kotlin.math.PI))
 }` },
-        { n: 46, section: "Diagramy klas UML", slide: "Kotlin → UML", mode: "decl", lesson: null,
+        { n: 46, section: "Diagramy klas UML", slide: "Kotlin → UML", mode: "decl", lesson: "poradnik:uml",
           code: `class Student(
     val id: String,
     var firstName: String,

@@ -542,3 +542,7 @@ body.dragging, body.dragging * { cursor: col-resize !important; user-select: non
 .guide-list li { margin: 4px 0; }
 .guide-code { margin: 10px 0 12px; border: 1px solid var(--editor-line); border-radius: 10px; background: var(--editor-bg); }
 .guide-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-fig { margin: 12px 0 14px; }
+.guide-fig-img { display: inline-block; max-width: 100%; overflow-x: auto; background: #fff; border: 1px solid var(--editor-line); border-radius: 10px; padding: 10px; }
+.guide-fig-img img { display: block; max-width: 100%; height: auto; }
+.guide-fig figcaption { font-size: .9em; opacity: .75; margin-top: 6px; }
