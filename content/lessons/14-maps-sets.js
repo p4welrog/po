@@ -1,6 +1,7 @@
 LESSONS.push({
     id: "maps-sets",
     title: "Mapy i zbiory",
+    labs: "lab 4, lab 6",
     atom: ["Maps", "Sets"],
     intro: "Mapa to odpowiednik słownika (`dict`) z Pythona, a zbiór — `set`. W C nie ma ich w bibliotece standardowej. Jak przy listach, są wersje tylko do odczytu (`mapOf`, `setOf`) i modyfikowalne (`mutableMapOf`, `mutableSetOf`).",
     c: `#include <stdio.h>

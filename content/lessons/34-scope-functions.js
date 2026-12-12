@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Funkcje zakresu",
     lecture: "VI",
+    labs: "projekt",
     atom: ["Scope Functions"],
     intro: "Funkcje zakresu (`apply`, `also`, `let`, `run`, `with`) wykonują blok kodu w kontekście jednego obiektu. Pozwalają skonfigurować obiekt w jednym wyrażeniu, dopisać efekt uboczny bez zmiennej pomocniczej albo wykonać coś tylko wtedy, gdy wartość nie jest `null`. Różnią się dwoma rzeczami: jak w bloku nazywa się obiekt i co zwraca całe wyrażenie.",
     java: `import java.util.ArrayList;

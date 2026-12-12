@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Interfejsy",
     lecture: "IVa",
+    labs: "lab 9, lab 10, projekt",
     atom: ["Interfaces"],
     intro: "Interfejs opisuje, co obiekt potrafi, bez mówienia, jak to robi. Funkcja, która przyjmuje `Shape`, zadziała dla każdej klasy implementującej ten interfejs, także takiej, która powstanie później.",
     java: `import java.util.List;
@@ -160,6 +161,7 @@ fun main() {
 }`
     },
     cheats: [
+        { from: "java", src: "interface Shape { double area(); }", kt: "interface Shape { fun area(): Double }", note: "" },
         { from: "java", src: "class A implements Shape", kt: "class A : Shape", note: "" },
         { from: "java", src: "@Override", kt: "override", note: "obowiązkowe" },
         { from: "java", src: "default String describe() { ... }", kt: "fun describe() = ...", note: "metoda z implementacją w interfejsie" },

@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Klasy i obiekty",
     lecture: "IIa",
+    labs: "lab 1, lab 2",
     atom: ["Objects Everywhere", "Creating Classes"],
     intro: "Klasa łączy dane (właściwości) z operacjami na nich (metodami). Obiekt to konkretny egzemplarz klasy z własnym stanem. W C dane trzymasz w `struct`, a funkcje piszesz obok; w klasie jedno i drugie jest razem, a obiekt „wie”, co potrafi.",
     java: `// Counter.java i Main.java (tu w jednym pliku)

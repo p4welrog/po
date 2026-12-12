@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Klasy danych",
     lecture: "IIIb",
+    labs: "lab 6",
     atom: ["Data Classes", "Destructuring Declarations"],
     intro: "Wiele klas tylko przechowuje dane: student, punkt, książka. Dla takich klas porównywanie, wypisywanie i kopiowanie powinno działać „po wartości”. Słowo `data` przed `class` każe kompilatorowi wygenerować to wszystko. Java potrzebuje do tego kilkudziesięciu linii albo `record`.",
     java: `import java.util.HashSet;

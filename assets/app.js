@@ -3,6 +3,7 @@
 
   const LESSONS = window.LESSONS || [];
   const WYKLADY = window.WYKLADY || [];
+  const PORADNIKI = window.PORADNIKI || [];
   const lname = id => id.replace("_cd", " (cd.)");
   const LANG_NAMES = { c: "C", py: "Python", java: "Java", cpp: "C++", kt: "Kotlin" };
   const HL = { c: "c", py: "python", java: "java", cpp: "cpp", kt: "kotlin" };
@@ -220,6 +221,8 @@
     document.getElementById("lesson-list").innerHTML =
       `<li class="group">Składnia <small>${count(syntax.length)}</small></li>${syntax.map(item).join("")}` +
       (oop.length ? `<li class="group">Obiektowo <small>${count(oop.length)}</small></li>${oop.map(item).join("")}` : "") +
+      (PORADNIKI.length ? `<li class="group">Poradniki</li>` + PORADNIKI.map(g =>
+        `<li><a href="#/poradnik/${g.id}" class="${activeId === "poradnik:" + g.id ? "active" : ""}"><span class="num">§</span><span>${esc(g.title)}</span></a></li>`).join("") : "") +
       (WYKLADY.length ? `<li class="group">Przykłady z wykładów</li>` + WYKLADY.map(w =>
         `<li><a href="#/wyklad/${w.id}" class="${activeId === "wyklad:" + w.id ? "active" : ""}"><span class="num">${esc(w.id.replace("_cd", "+"))}</span><span>Wykład ${esc(lname(w.id))}</span></a></li>`).join("") : "");
     const a = document.querySelector(".sidebar a.active");
@@ -417,6 +420,7 @@
       <div class="lesson-meta">
         <span class="pill">${oop ? "Obiektowo" : "Składnia"} · lekcja ${num}</span>
         ${l.lecture ? `<span class="pill plain">Wykład ${esc(l.lecture)}</span>` : ""}
+        ${l.labs ? `<span class="pill plain">Przyda się: ${esc(l.labs)}</span>` : ""}
         <span class="progress">Ukończono ${done.size} z ${LESSONS.length}
           <span class="progress-bar"><span style="width:${Math.round(100 * done.size / LESSONS.length)}%"></span></span></span>
       </div>
@@ -739,11 +743,39 @@
       : `<p class="empty">Brak wpisów. Spróbuj innego słowa, zmień filtr albo przełącz „Porównuj z” na „oba”.</p>`;
   }
 
+  // ---------- poradniki ----------
+  function renderGuide(id) {
+    closeFocus();
+    const g = PORADNIKI.find(x => x.id === id);
+    if (!g) { location.hash = "#/"; return; }
+    setMode("guide");
+    document.body.classList.remove("oop");
+    renderSidebar("poradnik:" + id);
+    const link = ([label, href]) => `<a class="btn small ghost" href="${esc(href)}">${inline(label)} →</a>`;
+    view.innerHTML = `<div class="guide-root">
+      <div class="lesson-meta"><span class="pill">Poradnik</span></div>
+      <header class="lesson-head">
+        <h1>${esc(sierotki(g.title))}</h1>
+        <p class="intro">${inline(g.intro)}</p>
+      </header>
+      ${g.sections.map(sec => `
+        <section class="guide-sec">
+          <h2><span class="h-ico">${ICON.layers}</span>${inline(sec.title)}</h2>
+          ${(sec.text || []).map(t => `<p>${inline(t)}</p>`).join("")}
+          ${sec.list ? `<ul class="guide-list">${sec.list.map(t => `<li>${inline(t)}</li>`).join("")}</ul>` : ""}
+          ${sec.code ? `<div class="kt-host guide-code"><pre><code class="language-${sec.lang || "kotlin"}">${esc(sec.code)}</code></pre></div>` : ""}
+          ${(sec.after || []).map(t => `<p>${inline(t)}</p>`).join("")}
+          ${sec.links ? `<p class="guide-links">${sec.links.map(link).join(" ")}</p>` : ""}
+        </section>`).join("")}</div>`;
+    highlight(view);
+  }
+
   // ---------- router ----------
   function route() {
     const h = location.hash;
     if (h.startsWith("#/lekcja/")) renderLesson(decodeURIComponent(h.slice(9)));
     else if (h === "#/sciaga") renderCheat();
+    else if (h.startsWith("#/poradnik/")) renderGuide(decodeURIComponent(h.slice(11)));
     else if (h === "#/obiektowo" && LESSONS.some(isOop)) renderLesson(LESSONS.find(isOop).id);
     else if (h.startsWith("#/wyklad/")) {
       const [id, n] = decodeURIComponent(h.slice(9)).split("/");

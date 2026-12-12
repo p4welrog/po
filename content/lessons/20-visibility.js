@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Widoczność i akcesory",
     lecture: "IIa, IIb",
+    labs: "lab 1, lab 2, lab 4",
     atom: ["Constraining Visibility", "Property Accessors"],
     intro: "Hermetyzacja oznacza, że obiekt sam pilnuje swojego stanu: z zewnątrz można zrobić tylko to, na co klasa pozwala. Służą do tego modyfikatory widoczności oraz akcesory, czyli getter i setter, które w Kotlinie są częścią właściwości.",
     java: `import java.util.ArrayList;

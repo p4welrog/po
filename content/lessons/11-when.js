@@ -1,6 +1,7 @@
 LESSONS.push({
     id: "when",
     title: "when zamiast switch",
+    labs: "lab 5",
     atom: ["when Expressions"],
     intro: "`when` zastępuje `switch` z C i `match` z Pythona, a bez argumentu — łańcuch `if / else if`. Podobnie jak `if` jest wyrażeniem, więc zwraca wartość.",
     c: `#include <stdio.h>

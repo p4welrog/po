@@ -3,6 +3,7 @@ LESSONS.push({
     track: "oop",
     title: "Równość obiektów",
     lecture: "IIa",
+    labs: "lab 6",
     atom: [],
     intro: "Kiedy dwa obiekty są „takie same”? Czasem chodzi o ten sam obiekt w pamięci (tożsamość), a czasem o obiekty z tymi samymi danymi (równość). Kotlin ma na to dwa operatory: `===` i `==`. Co znaczy „te same dane”, decyduje klasa, nadpisując `equals` i `hashCode`.",
     java: `import java.util.HashSet;
@@ -98,7 +99,7 @@ false
         "`==` w Kotlinie wywołuje `equals`, czyli porównuje wartości. W Javie `==` dla obiektów porównuje referencje, a wartości porównuje się przez `a.equals(b)`.",
         "`===` sprawdza tożsamość: czy obie zmienne wskazują ten sam obiekt. To odpowiednik Javowego `==` dla obiektów i Pythonowego `is`.",
         "Klasa bez własnego `equals` dziedziczy go z `Any`, a ta wersja porównuje referencje. Dlatego dwa obiekty `Ticket(7)` są różne.",
-        "`equals` przyjmuje `Any?`, bo porównać można z czymkolwiek. `other is Book` sprawdza typ, a po nim kompilator pozwala używać `other.isbn` bez rzutowania (inteligentne rzutowanie, _smart cast_).",
+        "`equals` przyjmuje `Any?`, bo porównać można z czymkolwiek. `other is Book` sprawdza typ, a po nim kompilator pozwala używać `other.isbn` bez rzutowania (inteligentne rzutowanie, smart cast).",
         "Kontrakt: obiekty równe według `equals` muszą mieć ten sam `hashCode`. `HashSet` i `HashMap` najpierw szukają po `hashCode`, a dopiero potem sprawdzają `equals`.",
         "`hashCode` liczy się z tych samych właściwości co `equals`. Przy kilku właściwościach można użyć `Objects.hash(a, b)` albo `31 * a.hashCode() + b.hashCode()`.",
         "`a == b` jest bezpieczne dla `null`: działa jak `a?.equals(b) ?: (b === null)`. W Javie `a.equals(b)` przy `a == null` rzuca `NullPointerException`; bezpieczna wersja to `Objects.equals(a, b)`.",
@@ -166,6 +167,8 @@ fun main() {
 }`
     },
     cheats: [
+        { from: "java", src: "@Override public String toString()", kt: "override fun toString(): String", note: "" },
+        { from: "py", src: "__str__ / __repr__", kt: "override fun toString()", note: "" },
         { from: "java", src: "a.equals(b)", kt: "a == b", note: "bezpieczne dla null" },
         { from: "java", src: "a == b  (obiekty)", kt: "a === b", note: "tożsamość" },
         { from: "java", src: "public boolean equals(Object o)", kt: "override fun equals(other: Any?): Boolean", note: "" },
