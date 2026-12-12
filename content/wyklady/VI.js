@@ -3,7 +3,7 @@ WYKLADY.push({
     id: "VI",
     title: "Narzędzia języka i synteza kursu",
     examples: [
-        { n: 1, section: "Funkcje zakresu", slide: "Problem: powtarzana nazwa", mode: "split", lesson: null,
+        { n: 1, section: "Funkcje zakresu", slide: "Problem: powtarzana nazwa", mode: "split", lesson: "scope-functions",
           code: `class Report(
     var title: String = "",
     val lines: MutableList<String> = mutableListOf(),
@@ -18,7 +18,7 @@ fun main() {
     report.lines += "b"
     println(report.render())
 }` },
-        { n: 2, section: "Funkcje zakresu", slide: "`apply` i `also` – zwracają obiekt", mode: "wrap", lesson: null,
+        { n: 2, section: "Funkcje zakresu", slide: "`apply` i `also` – zwracają obiekt", mode: "wrap", lesson: "scope-functions",
           code: `class Report(
     var title: String = "",
     val lines: MutableList<String> = mutableListOf(),
@@ -38,7 +38,7 @@ val list = mutableListOf(1, 2).also {
 }
 //sampleEnd
 }` },
-        { n: 3, section: "Funkcje zakresu", slide: "`let`, `run`, `with` – zwracają wynik bloku", mode: "wrap", lesson: null,
+        { n: 3, section: "Funkcje zakresu", slide: "`let`, `run`, `with` – zwracają wynik bloku", mode: "wrap", lesson: "scope-functions",
           code: `class Report(
     var title: String = "",
     val lines: MutableList<String> = mutableListOf(),
@@ -62,7 +62,7 @@ val s = with(StringBuilder()) {
 }
 //sampleEnd
 }` },
-        { n: 4, section: "Funkcje zakresu", slide: "Pułapki", mode: "decl", lesson: null,
+        { n: 4, section: "Funkcje zakresu", slide: "Pułapki", mode: "decl", lesson: "scope-functions",
           code: `class Order(val id: Int) {
     fun copyTo(other: Order) = other.apply {
         println(id)               // id czyje? -- other.id, nie this.id!
@@ -72,14 +72,14 @@ val s = with(StringBuilder()) {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 5, section: "Funkcje zakresu", slide: "Pytanie kontrolne: funkcje zakresu", mode: "wrap", lesson: null,
+        { n: 5, section: "Funkcje zakresu", slide: "Pytanie kontrolne: funkcje zakresu", mode: "wrap", lesson: "scope-functions",
           code: `fun main() {
 //sampleStart
 val x = "abc".also { it.uppercase() }.let { it + "!" }
 println(x)
 //sampleEnd
 }` },
-        { n: 6, section: "Delegowanie właściwości", slide: "Idea: właściwość deleguje `get` i `set`", mode: "decl", lesson: null,
+        { n: 6, section: "Delegowanie właściwości", slide: "Idea: właściwość deleguje `get` i `set`", mode: "decl", lesson: "delegated-properties",
           code: `import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 class NonNegative(private var value: Double) :
@@ -101,12 +101,12 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }
 //sampleEnd` },
-        { n: 7, section: "Delegowanie właściwości", slide: "Idea: właściwość deleguje `get` i `set`", mode: "frag", lesson: null,
+        { n: 7, section: "Delegowanie właściwości", slide: "Idea: właściwość deleguje `get` i `set`", mode: "frag", lesson: "delegated-properties",
           code: `private val salary$delegate = NonNegative(salary)
 var salary: Double
     get() = salary$delegate.getValue(this, ::salary)
     set(v) { salary$delegate.setValue(this, ::salary, v) }` },
-        { n: 8, section: "Delegowanie właściwości", slide: "Własny delegat: walidacja w jednym miejscu", mode: "decl", lesson: null,
+        { n: 8, section: "Delegowanie właściwości", slide: "Własny delegat: walidacja w jednym miejscu", mode: "decl", lesson: "delegated-properties",
           code: `import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
@@ -131,7 +131,7 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }
 //sampleEnd` },
-        { n: 9, section: "Delegowanie właściwości", slide: "`observable` i `vetoable`", mode: "split", lesson: null,
+        { n: 9, section: "Delegowanie właściwości", slide: "`observable` i `vetoable`", mode: "split", lesson: "delegated-properties",
           code: `import kotlin.properties.Delegates
 
 //sampleStart
@@ -149,7 +149,7 @@ fun main() {
     t.limit = 25           // przyjęte
 }
 //sampleEnd` },
-        { n: 10, section: "Delegowanie właściwości", slide: "Właściwości z mapy", mode: "split", lesson: null,
+        { n: 10, section: "Delegowanie właściwości", slide: "Właściwości z mapy", mode: "split", lesson: "delegated-properties",
           code: `class User(map: Map<String, Any?>) {
     val name: String by map
     val age: Int by map
@@ -159,7 +159,7 @@ fun main() {
     val u = User(mapOf("name" to "Ala", "age" to 21))
     println("\${u.name} \${u.age}")          // Ala 21
 }` },
-        { n: 11, section: "Inicjalizacja: konstruktor, lateinit, lazy", slide: "`lateinit` – sprawdzanie i wyjątek", mode: "split", lesson: null,
+        { n: 11, section: "Inicjalizacja: konstruktor, lateinit, lazy", slide: "`lateinit` – sprawdzanie i wyjątek", mode: "split", lesson: "delegated-properties",
           code: `class Service {
     lateinit var repo: MutableList<String>
     fun ready() = ::repo.isInitialized
@@ -176,7 +176,7 @@ fun main() {
     s.repo = mutableListOf()
     println(s.ready())        // true
 }` },
-        { n: 12, section: "Inicjalizacja: konstruktor, lateinit, lazy", slide: "`by lazy` – obliczenie przy pierwszym użyciu", mode: "split", lesson: null,
+        { n: 12, section: "Inicjalizacja: konstruktor, lateinit, lazy", slide: "`by lazy` – obliczenie przy pierwszym użyciu", mode: "split", lesson: "delegated-properties",
           code: `class Config {
     val settings: Map<String, String> by lazy {
         println("wczytuję konfigurację")

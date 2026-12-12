@@ -57,7 +57,7 @@ fun main() {
 fun main() {
     println(f())
 }` },
-        { n: 6, section: "Instrukcje sprawdzające", slide: "`require()` – warunki wstępne", mode: "decl", lesson: null,
+        { n: 6, section: "Instrukcje sprawdzające", slide: "`require()` – warunki wstępne", mode: "decl", lesson: "failures",
           code: `data class Month(val monthNumber: Int) {
     init {
         require(monthNumber in 1..12) {
@@ -69,7 +69,7 @@ fun main() {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 7, section: "Instrukcje sprawdzające", slide: "`require()` – przykład użycia", mode: "decl", lesson: null,
+        { n: 7, section: "Instrukcje sprawdzające", slide: "`require()` – przykład użycia", mode: "decl", lesson: "failures",
           code: `// Na stronie pliki są w pamięci: serwer Kotlin Playground nie pozwala zapisywać na dysku.
 val pliki = mutableMapOf("Results.txt" to "Results\\n# ok\\n", "trace.txt" to "main -> f -> g\\n")
 
@@ -97,7 +97,7 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }
 //sampleEnd` },
-        { n: 8, section: "Instrukcje sprawdzające", slide: "`requireNotNull()` – sprawdzanie null", mode: "decl", lesson: null,
+        { n: 8, section: "Instrukcje sprawdzające", slide: "`requireNotNull()` – sprawdzanie null", mode: "decl", lesson: "failures",
           code: `fun notNull(n: Int?): Int {
     requireNotNull(n) {
         "Argument cannot be null"
@@ -108,7 +108,7 @@ fun main() {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 9, section: "Instrukcje sprawdzające", slide: "`check()` – warunki końcowe", mode: "frag", lesson: null,
+        { n: 9, section: "Instrukcje sprawdzające", slide: "`check()` – warunki końcowe", mode: "frag", lesson: "failures",
           code: `fun createResultFile(create: Boolean) {
     if (create)
         resultFile.writeText("Results\\n# ok")
@@ -117,9 +117,9 @@ fun main() {
         "\${resultFile.name} doesn't exist!"
     }
 }` },
-        { n: 10, section: "Instrukcje sprawdzające", slide: "`assert()` w Kotlinie i Javie", mode: "frag", lesson: null,
+        { n: 10, section: "Instrukcje sprawdzające", slide: "`assert()` w Kotlinie i Javie", mode: "frag", lesson: "failures",
           code: `assert(x >= 0) // Wymaga flagi -ea` },
-        { n: 11, section: "Typ Nothing", slide: "Przykład: nieskończona pętla", mode: "decl", lesson: null,
+        { n: 11, section: "Typ Nothing", slide: "Przykład: nieskończona pętla", mode: "decl", lesson: "failures",
           code: `fun infinite(): Nothing {
     while (true) {}
 }
@@ -127,7 +127,7 @@ fun main() {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 12, section: "Typ Nothing", slide: "`TODO()` – praktyczne zastosowanie", mode: "decl", lesson: null,
+        { n: 12, section: "Typ Nothing", slide: "`TODO()` – praktyczne zastosowanie", mode: "decl", lesson: "failures",
           code: `fun later(s: String): String = TODO("later()")
 
 fun later2(s: String): Int = TODO()
@@ -135,14 +135,14 @@ fun later2(s: String): Int = TODO()
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 13, section: "Typ Nothing", slide: "Funkcje pomocnicze z `Nothing`", mode: "decl", lesson: null,
+        { n: 13, section: "Typ Nothing", slide: "Funkcje pomocnicze z `Nothing`", mode: "decl", lesson: "failures",
           code: `fun fail(i: Int): Nothing =
     throw Exception("fail($i)")
 
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 14, to: 15, section: "Typ Nothing", slide: "`Nothing` w wyrażeniach warunkowych → Operator Elvis i `Nothing`", mode: "decl", lesson: null,
+        { n: 14, to: 15, section: "Typ Nothing", slide: "`Nothing` w wyrażeniach warunkowych → Operator Elvis i `Nothing`", mode: "decl", lesson: "failures",
           code: `class BadData(m: String) : Exception(m)
 
 fun checkObject(obj: Any?): String =
@@ -160,7 +160,7 @@ fun checkObject2(obj: Any?): String =
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 16, section: "Typ Nothing", slide: "`error()` – wbudowana funkcja z `Nothing`", mode: "decl", lesson: null,
+        { n: 16, section: "Typ Nothing", slide: "`error()` – wbudowana funkcja z `Nothing`", mode: "decl", lesson: "failures",
           code: `class Address(val city: String)
 class Company(val address: Address?)
 
@@ -172,7 +172,7 @@ fun printCity(company: Company) {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 17, section: "Typ Nothing", slide: "`Nothing?` – nullable `Nothing`", mode: "wrap", lesson: null,
+        { n: 17, section: "Typ Nothing", slide: "`Nothing?` – nullable `Nothing`", mode: "wrap", lesson: "failures",
           code: `fun main() {
 //sampleStart
 val none: Nothing? = null
@@ -181,16 +181,16 @@ nullableString = "abc"
 nullableString = none  // OK!
 //sampleEnd
 }` },
-        { n: 18, section: "Typ Nothing", slide: "`Nothing` w kolekcjach", mode: "wrap", lesson: null,
+        { n: 18, section: "Typ Nothing", slide: "`Nothing` w kolekcjach", mode: "wrap", lesson: "failures",
           code: `fun main() {
 //sampleStart
 val listNone: List<Nothing?> = listOf(null)
 val ints: List<Int?> = listOf(null)  // OK
 //sampleEnd
 }` },
-        { n: 19, section: "Typ Nothing", slide: "Pytanie kontrolne: `Nothing`", mode: "frag", lesson: null,
+        { n: 19, section: "Typ Nothing", slide: "Pytanie kontrolne: `Nothing`", mode: "frag", lesson: "failures",
           code: `val name = user?.name ?: error("Brak użytkownika")` },
-        { n: 20, section: "Czyszczenie zasobów", slide: "Tradycyjne podejście – `finally`", mode: "decl", lesson: null,
+        { n: 20, section: "Czyszczenie zasobów", slide: "Tradycyjne podejście – `finally`", mode: "decl", lesson: "failures",
           code: `fun checkValue(value: Int) {
     try {
         println(value)
@@ -205,7 +205,7 @@ val ints: List<Int?> = listOf(null)  // OK
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 21, section: "Czyszczenie zasobów", slide: "Kotlin: `use()` – eleganckie rozwiązanie", mode: "wrap", lesson: null,
+        { n: 21, section: "Czyszczenie zasobów", slide: "Kotlin: `use()` – eleganckie rozwiązanie", mode: "wrap", lesson: "failures",
           code: `// Na stronie pliki są w pamięci: serwer Kotlin Playground nie pozwala zapisywać na dysku.
 val pliki = mutableMapOf("Results.txt" to "Results\\n# ok\\n", "trace.txt" to "main -> f -> g\\n")
 
@@ -225,7 +225,7 @@ val first = File("Results.txt")
     .use { it.readLines().first() }
 //sampleEnd
 }` },
-        { n: 22, section: "Czyszczenie zasobów", slide: "Własna klasa z `AutoCloseable`", mode: "run", lesson: null,
+        { n: 22, section: "Czyszczenie zasobów", slide: "Własna klasa z `AutoCloseable`", mode: "run", lesson: "failures",
           code: `class Usable : AutoCloseable {
     fun func() = println("func()")
     override fun close() = println("close()")
@@ -235,7 +235,7 @@ fun main() {
     Usable().use { it.func() }
     // Wypisze: func(), potem close()
 }` },
-        { n: 23, section: "Czyszczenie zasobów", slide: "Jak działa `use()`?", mode: "decl", lesson: null,
+        { n: 23, section: "Czyszczenie zasobów", slide: "Jak działa `use()`?", mode: "decl", lesson: "failures",
           code: `inline fun <T : AutoCloseable?, R> T.use(block: (T) -> R): R {
     try {
         return block(this)
@@ -247,7 +247,7 @@ fun main() {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 24, section: "Czyszczenie zasobów", slide: "Ten sam wzorzec w bibliotece standardowej", mode: "frag", lesson: null,
+        { n: 24, section: "Czyszczenie zasobów", slide: "Ten sam wzorzec w bibliotece standardowej", mode: "frag", lesson: "failures",
           code: `// liczba niepustych linii; plik zamknięty automatycznie
 val n = File("data.txt").useLines { lines ->
     lines.count { it.isNotBlank() }
@@ -258,15 +258,15 @@ val lock = ReentrantLock()
 lock.withLock {
     // sekcja krytyczna
 }` },
-        { n: 25, section: "Czyszczenie zasobów", slide: "Porównanie: Kotlin vs Java", mode: "frag", lesson: null,
+        { n: 25, section: "Czyszczenie zasobów", slide: "Porównanie: Kotlin vs Java", mode: "frag", lesson: "failures",
           code: `file.bufferedReader().use { reader ->
     reader.readLines().forEach { println(it) }
 }` },
-        { n: 26, section: "Logowanie", slide: "Kotlin: kotlin-logging", mode: "frag", lesson: null,
+        { n: 26, section: "Logowanie", slide: "Kotlin: kotlin-logging", mode: "frag", lesson: "failures",
           code: `import io.github.oshai.kotlinlogging.KotlinLogging
 
 private val logger = KotlinLogging.logger {}` },
-        { n: 27, section: "Logowanie", slide: "Kotlin: kotlin-logging", mode: "frag", lesson: null,
+        { n: 27, section: "Logowanie", slide: "Kotlin: kotlin-logging", mode: "frag", lesson: "failures",
           code: `fun main() {
     logger.trace { "Hello, Kotlin Logging!" }
     logger.debug { "Hello, Kotlin Logging!" }
@@ -274,7 +274,7 @@ private val logger = KotlinLogging.logger {}` },
     logger.warn { "Hello, Kotlin Logging!" }
     logger.error { "Hello, Kotlin Logging!" }
 }` },
-        { n: 28, section: "Logowanie", slide: "Projekt: `System.Logger` w Kotlinie", mode: "frag", lesson: null,
+        { n: 28, section: "Logowanie", slide: "Projekt: `System.Logger` w Kotlinie", mode: "frag", lesson: "failures",
           code: `private val log = System.getLogger("shop.ProductService")
 
 class ProductService(private val repo: ProductRepository) {
@@ -287,7 +287,7 @@ class ProductService(private val repo: ProductRepository) {
 }
 // nieoczekiwany wyjątek -- razem ze śladem stosu:
 // log.log(System.Logger.Level.ERROR, "Nieoczekiwany błąd", e)` },
-        { n: 29, section: "Logowanie", slide: "Projekt: logi do pliku", mode: "run", lesson: null,
+        { n: 29, section: "Logowanie", slide: "Projekt: logi do pliku", mode: "run", lesson: "failures",
           code: `import java.util.logging.*
 
 //sampleStart
@@ -305,30 +305,30 @@ fun main() {
     // ... menu
 }
 //sampleEnd` },
-        { n: 30, section: "Logowanie", slide: "Najlepsze praktyki", mode: "frag", lesson: null,
+        { n: 30, section: "Logowanie", slide: "Najlepsze praktyki", mode: "frag", lesson: "failures",
           code: `  logger.debug { "User $userId logged in" }
   logger.error(ex) { "Database connection failed" }
   ` },
-        { n: 31, section: "Logowanie", slide: "Najlepsze praktyki", mode: "frag", lesson: null,
+        { n: 31, section: "Logowanie", slide: "Najlepsze praktyki", mode: "frag", lesson: "failures",
           code: `  logger.debug { "Complex: \${expensiveOperation()}" }
   ` },
-        { n: 32, section: "Testowanie jednostkowe", slide: "Od ręcznych testów do `kotlin.test`", mode: "frag", lesson: null,
+        { n: 32, section: "Testowanie jednostkowe", slide: "Od ręcznych testów do `kotlin.test`", mode: "frag", lesson: "testing",
           code: `test("1/2 + 1/3", Fraction(5, 6), Fraction(1, 2) + Fraction(1, 3))  // OK / BŁĄD` },
-        { n: 33, section: "Testowanie jednostkowe", slide: "Od ręcznych testów do `kotlin.test`", mode: "frag", lesson: null,
+        { n: 33, section: "Testowanie jednostkowe", slide: "Od ręcznych testów do `kotlin.test`", mode: "frag", lesson: "testing",
           code: `class FractionTest {
     @Test
     fun \`jedna druga plus jedna trzecia to pięć szóstych\`() {
         assertEquals(Fraction(5, 6), Fraction(1, 2) + Fraction(1, 3))
     }
 }` },
-        { n: 34, section: "Testowanie jednostkowe", slide: "Testy w projekcie Gradle", mode: "frag", lesson: null,
+        { n: 34, section: "Testowanie jednostkowe", slide: "Testy w projekcie Gradle", mode: "frag", lesson: "testing",
           code: `dependencies {
     testImplementation(kotlin("test"))
 }
 tasks.test {
     useJUnitPlatform()          // kotlin.test na JVM działa na JUnit 5
 }` },
-        { n: 35, section: "Testowanie jednostkowe", slide: "Podstawowe asercje – `kotlin.test`", mode: "frag", lesson: null,
+        { n: 35, section: "Testowanie jednostkowe", slide: "Podstawowe asercje – `kotlin.test`", mode: "frag", lesson: "testing",
           code: `import kotlin.test.*
 
 assertEquals(expected, actual, message)
@@ -339,9 +339,9 @@ assertNull(value)
 assertNotNull(value)
 assertFails { /* kod */ }
 assertFailsWith<ExceptionType> { /* kod */ }` },
-        { n: 36, section: "Testowanie jednostkowe", slide: "Adnotacja `@Test`", mode: "frag", lesson: null,
+        { n: 36, section: "Testowanie jednostkowe", slide: "Adnotacja `@Test`", mode: "frag", lesson: "testing",
           code: `typealias Test = org.junit.jupiter.api.Test` },
-        { n: 37, section: "Testowanie jednostkowe", slide: "Nazwy testów ze spacjami", mode: "frag", lesson: null,
+        { n: 37, section: "Testowanie jednostkowe", slide: "Nazwy testów ze spacjami", mode: "frag", lesson: "testing",
           code: `@Test
 fun \`should calculate correct sum\`() {
     assertEquals(5, calculator.add(2, 3))
@@ -353,14 +353,14 @@ fun \`should throw on division by zero\`() {
         calculator.divide(10, 0)
     }
 }` },
-        { n: 38, section: "Testowanie jednostkowe", slide: "Testy parametryzowane", mode: "frag", lesson: null,
+        { n: 38, section: "Testowanie jednostkowe", slide: "Testy parametryzowane", mode: "frag", lesson: "testing",
           code: `  @ParameterizedTest
   @ValueSource(ints = [1, 2, 3, 4, 5])
   fun \`is positive\`(n: Int) {
       assertTrue(isPositive(n))
   }
   ` },
-        { n: 39, section: "Testowanie jednostkowe", slide: "Przygotowanie i sprzątanie (setup, teardown)", mode: "frag", lesson: null,
+        { n: 39, section: "Testowanie jednostkowe", slide: "Przygotowanie i sprzątanie (setup, teardown)", mode: "frag", lesson: "testing",
           code: `class ProductServiceTest {
     private lateinit var repo: InMemoryProductRepository
     private lateinit var service: ProductService
@@ -376,7 +376,7 @@ fun \`should throw on division by zero\`() {
         // sprzątanie, np. usunięcie pliku tymczasowego
     }
 }` },
-        { n: 40, section: "Testowanie jednostkowe", slide: "Testowanie wyjątków – Kotlin", mode: "decl", lesson: null,
+        { n: 40, section: "Testowanie jednostkowe", slide: "Testowanie wyjątków – Kotlin", mode: "decl", lesson: "testing",
           code: `import kotlin.math.*
 
 //sampleStart
@@ -389,12 +389,12 @@ fun main() {
     // tu możesz wypróbować kod ze slajdu
 }
 //sampleEnd` },
-        { n: 41, section: "Testowanie jednostkowe", slide: "Testowanie wyjątków – Kotlin", mode: "frag", lesson: null,
+        { n: 41, section: "Testowanie jednostkowe", slide: "Testowanie wyjątków – Kotlin", mode: "frag", lesson: "testing",
           code: `@Test
 fun \`should throw for negative input\`() {
     assertFailsWith<IllegalArgumentException> { safeSqrt(-1.0) }
 }` },
-        { n: 42, section: "Testowanie jednostkowe", slide: "Przykład: funkcja pomocnicza", mode: "frag", lesson: null,
+        { n: 42, section: "Testowanie jednostkowe", slide: "Przykład: funkcja pomocnicza", mode: "frag", lesson: "testing",
           code: `fun makeLearner(
     id: Int,
     language: Language = Kotlin,
@@ -407,7 +407,7 @@ fun \`single Learner\`() {
     val learner = makeLearner(10, Java)
     assertEquals("Test Name 10", learner.name)
 }` },
-        { n: 43, section: "Testowanie jednostkowe", slide: "Przypomnienie: serwis i repozytorium (IVa, uproszczone)", mode: "decl", lesson: null,
+        { n: 43, section: "Testowanie jednostkowe", slide: "Przypomnienie: serwis i repozytorium (IVa, uproszczone)", mode: "decl", lesson: "testing",
           code: `data class Product(val id: Int, val name: String)
 
 interface ProductRepository {
@@ -427,7 +427,7 @@ class ProductService(private val repo: ProductRepository) {
 fun main() {
     // tu możesz wypróbować kod ze slajdu
 }` },
-        { n: 44, section: "Testowanie jednostkowe", slide: "Fake: zastępnik napisany ręcznie", mode: "frag", lesson: null,
+        { n: 44, section: "Testowanie jednostkowe", slide: "Fake: zastępnik napisany ręcznie", mode: "frag", lesson: "testing",
           code: `class FakeProductRepository : ProductRepository {
     private val items = mutableMapOf<Int, Product>()
     override fun findById(id: Int) = items[id]
@@ -440,13 +440,13 @@ fun \`zmiana nazwy zapisuje produkt\`() {
     ProductService(repo).rename(1, "Herbata")
     assertEquals("Herbata", repo.findById(1)?.name)
 }` },
-        { n: 45, section: "Testowanie jednostkowe", slide: "MockK: pierwszy mock", mode: "frag", lesson: null,
+        { n: 45, section: "Testowanie jednostkowe", slide: "MockK: pierwszy mock", mode: "frag", lesson: "testing",
           code: `// build.gradle.kts
 dependencies {
     testImplementation(kotlin("test"))
     testImplementation("io.mockk:mockk:1.14.11")
 }` },
-        { n: 46, section: "Testowanie jednostkowe", slide: "MockK: pierwszy mock", mode: "frag", lesson: null,
+        { n: 46, section: "Testowanie jednostkowe", slide: "MockK: pierwszy mock", mode: "frag", lesson: "testing",
           code: `import io.mockk.*
 import kotlin.test.*
 
@@ -462,7 +462,7 @@ class ProductServiceTest {
         assertEquals("Herbata", result.name)
     }
 }` },
-        { n: 47, section: "Testowanie jednostkowe", slide: "MockK: weryfikacja wywołań", mode: "frag", lesson: null,
+        { n: 47, section: "Testowanie jednostkowe", slide: "MockK: weryfikacja wywołań", mode: "frag", lesson: "testing",
           code: `@Test
 fun \`brak produktu -- nic nie jest zapisywane\`() {
     val repo = mockk<ProductRepository>()
@@ -480,7 +480,7 @@ fun \`pusta nazwa -- repozytorium nie jest używane\`() {
     assertFailsWith<IllegalArgumentException> { ProductService(repo).rename(1, " ") }
     verify { repo wasNot Called }
 }` },
-        { n: 48, section: "Testowanie jednostkowe", slide: "MockK: przechwytywanie argumentów i wyjątki", mode: "frag", lesson: null,
+        { n: 48, section: "Testowanie jednostkowe", slide: "MockK: przechwytywanie argumentów i wyjątki", mode: "frag", lesson: "testing",
           code: `@Test
 fun \`zapisywany produkt ma nową nazwę i ten sam id\`() {
     val repo = mockk<ProductRepository>()
@@ -503,7 +503,7 @@ fun \`błąd zapisu jest przekazywany dalej\`() {
         ProductService(repo).rename(1, "Herbata")
     }
 }` },
-        { n: 49, section: "Testowanie jednostkowe", slide: "Wzorzec AAA", mode: "frag", lesson: null,
+        { n: 49, section: "Testowanie jednostkowe", slide: "Wzorzec AAA", mode: "frag", lesson: "testing",
           code: `@Test
 fun \`should apply 10 percent discount\`() {
     // Arrange (Given)
@@ -516,7 +516,7 @@ fun \`should apply 10 percent discount\`() {
     // Assert (Then)
     assertEquals(90.0, total)
 }` },
-        { n: 50, section: "Testowanie jednostkowe", slide: "Pytanie kontrolne: testy z MockK", mode: "frag", lesson: null,
+        { n: 50, section: "Testowanie jednostkowe", slide: "Pytanie kontrolne: testy z MockK", mode: "frag", lesson: "testing",
           code: `val repo = mockk<ProductRepository>()
 assertFailsWith<IllegalArgumentException> { ProductService(repo).rename(1, " ") }
 verify { repo wasNot Called }` }
