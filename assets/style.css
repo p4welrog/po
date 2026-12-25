@@ -124,6 +124,7 @@ body.oop .compare { visibility: hidden; }
   border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer;
 }
 .icon-btn:hover { color: var(--accent); border-color: var(--kt-line); }
+.lang-switch { text-decoration: none; font-size: .78rem; font-weight: 600; }
 
 .offline-banner {
   background: var(--trap-bg); border-bottom: 1px solid var(--trap-line); color: var(--trap-ink);
