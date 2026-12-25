@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kotlin from C and Python</title>
+  <meta name="description" content="Kotlin syntax basics for people who know C and Python, and object-oriented programming in Kotlin and Java: material for the Object-Oriented Programming course.">
+  <script>
+    // theme chosen by the user (set before the styles load to avoid flicker)
+    try { var t = JSON.parse(localStorage.getItem("ktr:theme")); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hl-light">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hl-dark" disabled>
+  <link rel="stylesheet" href="../assets/style.css?v=24">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-logo" aria-hidden="true">K</span>
+      <span class="brand-text">
+        <span class="brand-mark">C · Py → Kt</span>
+        <span class="brand-sub">Object-oriented programming</span>
+      </span>
+    </a>
+    <nav class="modes" aria-label="Mode">
+      <a href="#/" data-mode="path">Path</a>
+      <a href="#/obiektowo" data-mode="oop">Objects</a>
+      <a href="#/sciaga" data-mode="cheat">Cheat sheet</a>
+    </nav>
+    <div class="topbar-right">
+      <div class="compare" role="group" aria-label="Compare with">
+        <span class="compare-label">Compare with:</span>
+        <button type="button" data-lang="c">C</button>
+        <button type="button" data-lang="py">Python</button>
+        <button type="button" data-lang="both">both</button>
+      </div>
+      <a class="icon-btn lang-switch" id="lang-switch" href="../" hreflang="pl" lang="pl" title="Wersja polska" aria-label="Wersja polska">PL</a>
+      <button type="button" class="icon-btn" id="help-btn" title="How to use this site (? key)" aria-label="Help">?</button>
+      <button type="button" class="icon-btn" id="theme-toggle" title="Light / dark theme" aria-label="Switch theme"></button>
+    </div>
+  </header>
+
+  <div class="help-overlay" id="help" hidden>
+    <div class="help-box" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="help-head">
+        <h2 id="help-title">How to use this site</h2>
+        <button type="button" class="btn-close" id="help-close">Close <kbd>Esc</kbd></button>
+      </div>
+      <div class="help-body">
+        <section>
+          <h3>What you will find here</h3>
+          <ul>
+            <li><b>Path</b>: lessons 1–16, Kotlin syntax compared with C and Python.</li>
+            <li><b>Objects</b>: lessons 17–35, covering classes, object equality, operators, generics, inheritance, composition, nested classes, preventing failures, tests, scope functions, delegates and more. Kotlin is shown next to Java, with C++ and Python in the “For comparison” boxes.</li>
+            <li><b>Cheat sheet</b>: a search tool. Type something you know from C, Python or Java (e.g. <code>printf</code>, <code>static</code>) to see its Kotlin equivalent.</li>
+            <li><b>Guides</b> (in the menu): a Gradle project in IntelliJ (packages, tests, logging), UML class diagrams, and the design patterns from the lectures in one place.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Lesson</h3>
+          <ul>
+            <li>“Compare with” in the header sets whether C, Python or both are shown next to Kotlin (only in lessons 1–16).</li>
+            <li>“What changes” and “Pitfalls” gather the most important differences; “Try it yourself” is a short exercise with the expected output and a solution.</li>
+            <li>“Done” marks the lesson in the menu (✓). Your progress and settings are remembered only by your browser.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Kotlin editor</h3>
+          <ul>
+            <li>You can change the code and run it with the green ▶ button; the output appears below the code or next to it.</li>
+            <li>Suggestions appear as you type; <kbd>Ctrl</kbd>+<kbd>Space</kbd> brings them up manually.</li>
+            <li>When an example uses code from other slides, that code is hidden above the example. Expand it with the button at the top of the editor.</li>
+            <li>Running code and suggestions need an internet connection (the compiler runs on the kotlinlang.org server).</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Enlarging and font size</h3>
+          <ul>
+            <li><b>⤢</b> on a code frame shows it on the full screen; clicking again (⤡), “Close” or <kbd>Esc</kbd> restores the previous view.</li>
+            <li>“Full screen” above the code comparison shows all the languages at once. On the bar you can choose the view (e.g. “Only Kotlin”), the column proportions and the font size; column borders can be dragged, and a collapsed panel expands when clicked.</li>
+            <li>On the full screen the font adapts to the window (e.g. on a projector); <b>A−</b> / <b>A+</b> adjust it. The output is always the same size as the code.</li>
+            <li>The ☾ / ☀ button in the header switches between the light and dark themes.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Keyboard shortcuts</h3>
+          <ul class="keys">
+            <li><kbd>?</kbd>: this help</li>
+            <li><kbd>Esc</kbd>: close the full screen or help</li>
+            <li><kbd>Ctrl</kbd>+<kbd>Space</kbd>: suggestions in the editor</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Lessons">
+      <ol id="lesson-list"></ol>
+    </aside>
+    <main id="view" tabindex="-1"></main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://unpkg.com/kotlin-playground@1"></script>
+  <script>window.LESSONS = [];</script>
+  <script src="content/lessons/01-hello.js?v=24"></script>
+  <script src="content/lessons/02-var-val.js?v=24"></script>
+  <script src="content/lessons/03-types.js?v=24"></script>
+  <script src="content/lessons/04-functions.js?v=24"></script>
+  <script src="content/lessons/05-if-expression.js?v=24"></script>
+  <script src="content/lessons/06-strings.js?v=24"></script>
+  <script src="content/lessons/07-booleans.js?v=24"></script>
+  <script src="content/lessons/08-while.js?v=24"></script>
+  <script src="content/lessons/09-looping-ranges.js?v=24"></script>
+  <script src="content/lessons/10-in.js?v=24"></script>
+  <script src="content/lessons/11-when.js?v=24"></script>
+  <script src="content/lessons/12-lists.js?v=24"></script>
+  <script src="content/lessons/13-null.js?v=24"></script>
+  <script src="content/lessons/14-maps-sets.js?v=24"></script>
+  <script src="content/lessons/15-lambdas.js?v=24"></script>
+  <script src="content/lessons/16-input.js?v=24"></script>
+  <script src="content/lessons/17-classes.js?v=24"></script>
+  <script src="content/lessons/18-constructors.js?v=24"></script>
+  <script src="content/lessons/19-equality.js?v=24"></script>
+  <script src="content/lessons/20-visibility.js?v=24"></script>
+  <script src="content/lessons/21-exceptions.js?v=24"></script>
+  <script src="content/lessons/22-operators.js?v=24"></script>
+  <script src="content/lessons/23-enums.js?v=24"></script>
+  <script src="content/lessons/24-data-classes.js?v=24"></script>
+  <script src="content/lessons/25-generics.js?v=24"></script>
+  <script src="content/lessons/26-interfaces.js?v=24"></script>
+  <script src="content/lessons/27-inheritance.js?v=24"></script>
+  <script src="content/lessons/28-composition.js?v=24"></script>
+  <script src="content/lessons/29-sealed.js?v=24"></script>
+  <script src="content/lessons/30-objects.js?v=24"></script>
+  <script src="content/lessons/31-nested-classes.js?v=24"></script>
+  <script src="content/lessons/32-failures.js?v=24"></script>
+  <script src="content/lessons/33-testing.js?v=24"></script>
+  <script src="content/lessons/34-scope-functions.js?v=24"></script>
+  <script src="content/lessons/35-delegated-properties.js?v=24"></script>
+  <script>window.PORADNIKI = [];</script>
+  <script src="content/poradniki/gradle.js?v=24"></script>
+  <script src="content/poradniki/uml.js?v=24"></script>
+  <script src="content/poradniki/wzorce.js?v=24"></script>
+  <script>window.WYKLADY = [];</script>
+  <script src="../assets/app.js?v=24"></script>
+</body>
+</html>

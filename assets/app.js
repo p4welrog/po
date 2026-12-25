@@ -4,7 +4,11 @@
   const LESSONS = window.LESSONS || [];
   const WYKLADY = window.WYKLADY || [];
   const PORADNIKI = window.PORADNIKI || [];
-  const lname = id => id.replace("_cd", " (cd.)");
+  // Dwie wersje językowe strony: polska w katalogu głównym, angielska w en/ (własne index.html i content/).
+  // Trasy (#/lekcja/…, #/wyklad/…) i id są wspólne, dlatego postęp i przełącznik języka działają w obu.
+  const EN = document.documentElement.lang === "en";
+  const tr = (pl, en) => (EN ? en : pl);
+  const lname = id => id.replace("_cd", tr(" (cd.)", " (cont.)"));
   const LANG_NAMES = { c: "C", py: "Python", java: "Java", cpp: "C++", kt: "Kotlin" };
   const HL = { c: "c", py: "python", java: "java", cpp: "cpp", kt: "kotlin" };
   const isOop = l => l && l.track === "oop";
@@ -55,7 +59,7 @@
     document.getElementById("hl-dark").disabled = !dark;
     const b = document.getElementById("theme-toggle");
     b.innerHTML = dark ? ICON.sun : ICON.moon;
-    b.title = dark ? "Jasny motyw" : "Ciemny motyw";
+    b.title = dark ? tr("Jasny motyw", "Light theme") : tr("Ciemny motyw", "Dark theme");
   }
   // ---------- pomoc ----------
   const help = document.getElementById("help");
@@ -84,7 +88,7 @@
   // polska typografia: jednoliterowy spójnik lub przyimek nie zostaje na końcu wiersza
   // (dwa przebiegi, bo sąsiednie spójniki, np. „i w domu”, dzielą spację)
   const SIEROTKA = /(^|[\s(„"])([aiouwzAIOUWZ]) +/g;
-  const sierotki = s => s.replace(SIEROTKA, "$1$2\u00a0").replace(SIEROTKA, "$1$2\u00a0");
+  const sierotki = s => EN ? s : s.replace(SIEROTKA, "$1$2\u00a0").replace(SIEROTKA, "$1$2\u00a0");
   // `kod` -> <code>kod</code>, reszta escapowana; twarde spacje tylko poza kodem
   const inline = s => String(s).split("`").map((part, i) =>
     i % 2 ? `<code>${esc(part)}</code>` : esc(sierotki(part))).join("");
@@ -136,7 +140,7 @@
     const size = Math.max(10, Math.min(48, auto + focusDelta));
     el.style.setProperty("--code-fs", size + "px");
     document.documentElement.style.setProperty("--hint-fs", size + "px");   // lista podpowiedzi jest poza ramką
-    el.querySelectorAll(".fs").forEach(e => { e.textContent = size + "px"; e.title = `dopasowane do ekranu: ${auto}px, poprawka: ${focusDelta > 0 ? "+" : ""}${focusDelta}`; });
+    el.querySelectorAll(".fs").forEach(e => { e.textContent = size + "px"; e.title = `${tr("dopasowane do ekranu", "fitted to the screen")}: ${auto}px, ${tr("poprawka", "adjustment")}: ${focusDelta > 0 ? "+" : ""}${focusDelta}`; });
     if (size !== fitted) { fitted = size; refreshEditors(); }
   }
   window.addEventListener("resize", e => { if (e.isTrusted && focus) fitFocus(); });
@@ -172,9 +176,12 @@
       .catch(() => {
         const b = document.createElement("div");
         b.className = "offline-banner";
-        b.innerHTML = "Nie można połączyć się z serwerem kompilacji Kotlina, więc kod nie da się uruchomić " +
+        b.innerHTML = tr("Nie można połączyć się z serwerem kompilacji Kotlina, więc kod nie da się uruchomić " +
           "(przycisk ▶ nie pojawi się w edytorze). Otwórz stronę przez adres http(s), np. z GitHub Pages, " +
-          "a nie jako plik z dysku, i sprawdź połączenie z internetem.";
+          "a nie jako plik z dysku, i sprawdź połączenie z internetem.",
+          "Cannot connect to the Kotlin compilation server, so the code cannot be run " +
+          "(the ▶ button will not appear in the editor). Open the page through an http(s) address, e.g. from GitHub Pages, " +
+          "not as a file from disk, and check your internet connection.");
         document.querySelector(".topbar").after(b);
       });
   }
@@ -217,14 +224,14 @@
       `<li><a href="#/lekcja/${l.id}" class="${l.id === activeId ? "active" : ""} ${done.has(l.id) ? "done" : ""}">` +
       `<span class="num">${pad(LESSONS.indexOf(l) + 1)}</span><span>${esc(l.title)}</span></a></li>`;
     const syntax = LESSONS.filter(l => !isOop(l)), oop = LESSONS.filter(isOop);
-    const count = n => `${n} ${n === 1 ? "lekcja" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? "lekcje" : "lekcji"}`;
+    const count = n => EN ? `${n} ${n === 1 ? "lesson" : "lessons"}` : `${n} ${n === 1 ? "lekcja" : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? "lekcje" : "lekcji"}`;
     document.getElementById("lesson-list").innerHTML =
-      `<li class="group">Składnia <small>${count(syntax.length)}</small></li>${syntax.map(item).join("")}` +
-      (oop.length ? `<li class="group">Obiektowo <small>${count(oop.length)}</small></li>${oop.map(item).join("")}` : "") +
-      (PORADNIKI.length ? `<li class="group">Poradniki</li>` + PORADNIKI.map(g =>
+      `<li class="group">${tr("Składnia", "Syntax")} <small>${count(syntax.length)}</small></li>${syntax.map(item).join("")}` +
+      (oop.length ? `<li class="group">${tr("Obiektowo", "Objects")} <small>${count(oop.length)}</small></li>${oop.map(item).join("")}` : "") +
+      (PORADNIKI.length ? `<li class="group">${tr("Poradniki", "Guides")}</li>` + PORADNIKI.map(g =>
         `<li><a href="#/poradnik/${g.id}" class="${activeId === "poradnik:" + g.id ? "active" : ""}"><span class="num">§</span><span>${esc(g.title)}</span></a></li>`).join("") : "") +
-      (WYKLADY.length ? `<li class="group">Przykłady z wykładów</li>` + WYKLADY.map(w =>
-        `<li><a href="#/wyklad/${w.id}" class="${activeId === "wyklad:" + w.id ? "active" : ""}"><span class="num">${esc(w.id.replace("_cd", "+"))}</span><span>Wykład ${esc(lname(w.id))}</span></a></li>`).join("") : "");
+      (WYKLADY.length ? `<li class="group">${tr("Przykłady z wykładów", "Lecture examples")}</li>` + WYKLADY.map(w =>
+        `<li><a href="#/wyklad/${w.id}" class="${activeId === "wyklad:" + w.id ? "active" : ""}"><span class="num">${esc(w.id.replace("_cd", "+"))}</span><span>${tr("Wykład", "Lecture")} ${esc(lname(w.id))}</span></a></li>`).join("") : "");
     const a = document.querySelector(".sidebar a.active");
     if (a && a.scrollIntoView && window.innerWidth > 860) a.scrollIntoView({ block: "nearest" });
   }
@@ -256,7 +263,7 @@
       if (i === panels.length - 1) return;
       const s = document.createElement("div");
       s.className = "splitter";
-      s.title = "Przeciągnij, aby zmienić proporcje";
+      s.title = tr("Przeciągnij, aby zmienić proporcje", "Drag to change the proportions");
       s.addEventListener("pointerdown", startDrag);
       p.after(s);
     });
@@ -273,7 +280,7 @@
     box.classList.add("focus");
     backdrop.classList.add("on");
     document.body.classList.add("focus-open");
-    box.querySelectorAll(".ex-max").forEach(b => { b.innerHTML = ICON.shrink; b.title = "Zamknij pełny ekran"; });
+    box.querySelectorAll(".ex-max").forEach(b => { b.innerHTML = ICON.shrink; b.title = tr("Zamknij pełny ekran", "Close full screen"); });
     refreshEditors();
     setTimeout(fitFocus, 80);
     setTimeout(fitFocus, 1200);      // edytor mógł się dopiero załadować
@@ -289,8 +296,8 @@
     fitted = 0;
     el.querySelectorAll(".splitter").forEach(s => s.remove());
     el.querySelectorAll(".compare-grid > .panel").forEach(p => { p.style.flex = ""; p.classList.remove("docked"); });
-    el.querySelectorAll(".ex-max").forEach(b => { b.innerHTML = ICON.expand; b.title = "Pełny ekran"; });
-    el.querySelectorAll('[data-act="max"]').forEach(b => { b.innerHTML = ICON.expand; b.title = `Powiększ: tylko ${LANG_NAMES[b.closest(".panel").dataset.key]}`; });
+    el.querySelectorAll(".ex-max").forEach(b => { b.innerHTML = ICON.expand; b.title = tr("Pełny ekran", "Full screen"); });
+    el.querySelectorAll('[data-act="max"]').forEach(b => { b.innerHTML = ICON.expand; b.title = `${tr("Powiększ: tylko", "Enlarge: only")} ${LANG_NAMES[b.closest(".panel").dataset.key]}`; });
     backdrop.classList.remove("on");
     document.body.classList.remove("focus-open");
     focus = null;
@@ -313,7 +320,7 @@
     panels.forEach(p => {
       const b = p.querySelector('[data-act="max"]'), solo = focus.visible.size === 1 && focus.visible.has(p.dataset.key);
       b.innerHTML = solo ? ICON.shrink : ICON.expand;
-      b.title = solo ? "Przywróć poprzednią wielkość" : `Powiększ: tylko ${LANG_NAMES[p.dataset.key]}`;
+      b.title = solo ? tr("Przywróć poprzednią wielkość", "Restore previous size") : `${tr("Powiększ: tylko", "Enlarge: only")} ${LANG_NAMES[p.dataset.key]}`;
     });
     const vis = focus.keys.filter(k => focus.visible.has(k)).join(",");
     zone.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === vis));
@@ -362,10 +369,10 @@
   }, true);
 
   function fontSeg() {
-    return `<div class="seg" title="Rozmiar czcionki kodu"><button type="button" data-fs="-1" aria-label="Mniejsza czcionka">A−</button>` +
-      `<span class="fs">${codeFs}px</span><button type="button" data-fs="1" aria-label="Większa czcionka">A+</button></div>`;
+    return `<div class="seg" title="${tr("Rozmiar czcionki kodu", "Code font size")}"><button type="button" data-fs="-1" aria-label="${tr("Mniejsza czcionka", "Smaller font")}">A−</button>` +
+      `<span class="fs">${codeFs}px</span><button type="button" data-fs="1" aria-label="${tr("Większa czcionka", "Larger font")}">A+</button></div>`;
   }
-  const closeBtn = `<button type="button" class="btn-close">${ICON.shrink}<span>Zamknij</span><kbd>Esc</kbd></button>`;
+  const closeBtn = `<button type="button" class="btn-close">${ICON.shrink}<span>${tr("Zamknij", "Close")}</span><kbd>Esc</kbd></button>`;
 
   // ---------- widok lekcji ----------
   function renderLesson(id) {
@@ -383,8 +390,12 @@
     const shown = oop ? ["java"] : langsShown();
     const order = oop ? ["kt", "java"] : [...shown, "kt"];
     const runnable = l.runnable !== false;
-    const hint = { java: "to samo w Javie", kt: runnable ? "kod można edytować · podpowiedzi: Ctrl+Spacja" : "uruchom w IntelliJ" };
-    const pairTitle = k => `Powiększ: tylko ${LANG_NAMES[k]}`;
+    const hint = {
+      java: tr("to samo w Javie", "the same in Java"),
+      kt: runnable ? tr("kod można edytować · podpowiedzi: Ctrl+Spacja", "editable code · suggestions: Ctrl+Space")
+                   : tr("uruchom w IntelliJ", "run it in IntelliJ")
+    };
+    const pairTitle = k => `${tr("Powiększ: tylko", "Enlarge: only")} ${LANG_NAMES[k]}`;
     const panel = k => `
       <section class="panel ${k}" data-key="${k}">
         <div class="panel-head">
@@ -392,21 +403,21 @@
           ${hint[k] ? `<span class="hint">${hint[k]}</span>` : ""}
           <div class="tools">
             <button type="button" class="tool" data-act="max" title="${pairTitle(k)}">${ICON.expand}</button>
-            <button type="button" class="tool" data-act="copy" title="Kopiuj kod">${ICON.copy}</button>
+            <button type="button" class="tool" data-act="copy" title="${tr("Kopiuj kod", "Copy code")}">${ICON.copy}</button>
           </div>
         </div>
         <div class="panel-body">${k === "kt"
           ? ktBlock(l.kt, runnable ? "" : "data-highlight-only")
           : `<pre><code class="language-${HL[k]}">${esc(l[k])}</code></pre>`}</div>
-        <div class="dock-label" title="Rozwiń ${LANG_NAMES[k]}"><span class="badge ${k}">${k === "kt" ? "Kt" : k === "java" ? "Java" : LANG_NAMES[k]}</span><span class="vert">${LANG_NAMES[k]}</span>${ICON.expand}</div>
+        <div class="dock-label" title="${tr("Rozwiń", "Expand")} ${LANG_NAMES[k]}"><span class="badge ${k}">${k === "kt" ? "Kt" : k === "java" ? "Java" : LANG_NAMES[k]}</span><span class="vert">${LANG_NAMES[k]}</span>${ICON.expand}</div>
       </section>`;
 
     // widoki w trybie pełnoekranowym
     const srcKeys = order.filter(k => k !== "kt");
     const views = [];
-    if (srcKeys.length > 1) views.push([order, "Wszystkie"]);
+    if (srcKeys.length > 1) views.push([order, tr("Wszystkie", "All")]);
     srcKeys.forEach(k => views.push([order.filter(x => x === k || x === "kt"), `${LANG_NAMES[k]} + Kotlin`]));
-    order.forEach(k => views.push([[k], `Tylko ${LANG_NAMES[k]}`]));
+    order.forEach(k => views.push([[k], `${tr("Tylko", "Only")} ${LANG_NAMES[k]}`]));
     const viewBtns = views.map(([ks, label]) => `<button type="button" data-view="${ks.join(",")}">${label}</button>`).join("");
 
     const traps = oop ? l.traps : l.traps.filter(t => shown.includes(t.from));
@@ -418,38 +429,38 @@
 
     view.innerHTML = `
       <div class="lesson-meta">
-        <span class="pill">${oop ? "Obiektowo" : "Składnia"} · lekcja ${num}</span>
-        ${l.lecture ? `<span class="pill plain">Wykład ${esc(l.lecture)}</span>` : ""}
-        ${l.labs ? `<span class="pill plain">Przyda się: ${esc(l.labs)}</span>` : ""}
-        <span class="progress">Ukończono ${done.size} z ${LESSONS.length}
+        <span class="pill">${oop ? tr("Obiektowo", "Objects") : tr("Składnia", "Syntax")} · ${tr("lekcja", "lesson")} ${num}</span>
+        ${l.lecture ? `<span class="pill plain">${tr("Wykład", "Lecture")} ${esc(l.lecture)}</span>` : ""}
+        ${l.labs ? `<span class="pill plain">${tr("Przyda się", "Useful for")}: ${esc(l.labs)}</span>` : ""}
+        <span class="progress">${tr("Ukończono", "Completed")} ${done.size} ${tr("z", "of")} ${LESSONS.length}
           <span class="progress-bar"><span style="width:${Math.round(100 * done.size / LESSONS.length)}%"></span></span></span>
       </div>
       <header class="lesson-head">
         <h1><span class="num">${num}</span>${esc(sierotki(l.title))}</h1>
-        ${atoms.length ? `<div class="refs"><span class="label">Atomic Kotlin:</span>${atoms.map(a => `<span class="ref-chip">„${esc(a)}”</span>`).join("")}</div>` : ""}
+        ${atoms.length ? `<div class="refs"><span class="label">Atomic Kotlin:</span>${atoms.map(a => `<span class="ref-chip">${tr("„", "“")}${esc(a)}”</span>`).join("")}</div>` : ""}
         <p class="intro">${inline(l.intro)}</p>
       </header>
 
       <section class="code-zone" id="code-zone">
-        <h2><span class="h-ico">${ICON.compare}</span>Porównanie kodu
-          <span class="h-side">${fontSeg()}<button type="button" class="btn small ghost" data-act="focus" title="Pokaż kod na całym ekranie">${ICON.expand}Pełny ekran</button></span></h2>
+        <h2><span class="h-ico">${ICON.compare}</span>${tr("Porównanie kodu", "Code comparison")}
+          <span class="h-side">${fontSeg()}<button type="button" class="btn small ghost" data-act="focus" title="${tr("Pokaż kod na całym ekranie", "Show the code on the full screen")}">${ICON.expand}${tr("Pełny ekran", "Full screen")}</button></span></h2>
         <div class="focus-bar">
           <div class="focus-title"><span class="num">${num}</span>${esc(l.title)}</div>
-          <div class="seg"><span class="seg-label">Widok:</span>${viewBtns}</div>
-          ${order.length > 1 ? `<div class="seg"><span class="seg-label">Proporcje:</span><button type="button" data-ratio="equal">Równe</button><button type="button" data-ratio="kt">Kotlin 60%</button></div>` : ""}
+          <div class="seg"><span class="seg-label">${tr("Widok", "View")}:</span>${viewBtns}</div>
+          ${order.length > 1 ? `<div class="seg"><span class="seg-label">${tr("Proporcje", "Proportions")}:</span><button type="button" data-ratio="equal">${tr("Równe", "Equal")}</button><button type="button" data-ratio="kt">Kotlin 60%</button></div>` : ""}
           ${fontSeg()}
           ${closeBtn}
         </div>
         <div class="compare-grid cols-${order.length}">${order.map(panel).join("")}</div>
       </section>
 
-      <h2><span class="h-ico">${ICON.swap}</span>Co się zmienia</h2>
+      <h2><span class="h-ico">${ICON.swap}</span>${tr("Co się zmienia", "What changes")}</h2>
       <ul class="changes">${l.changes.map(c => `<li>${inline(c)}</li>`).join("")}</ul>
 
-      ${traps.length ? `<h2><span class="h-ico">${ICON.warn}</span>Pułapki</h2>${traps.map(t =>
-        `<div class="trap">${t.from ? `<span class="tag ${t.from}">z ${LANG_NAMES[t.from]}</span>` : ""}<div>${inline(t.text)}</div></div>`).join("")}` : ""}
+      ${traps.length ? `<h2><span class="h-ico">${ICON.warn}</span>${tr("Pułapki", "Pitfalls")}</h2>${traps.map(t =>
+        `<div class="trap">${t.from ? `<span class="tag ${t.from}">${tr("z", "from")} ${LANG_NAMES[t.from]}</span>` : ""}<div>${inline(t.text)}</div></div>`).join("")}` : ""}
 
-      ${extras.length ? `<h2><span class="h-ico">${ICON.layers}</span>Dla porównania</h2>${extras.map(x => `
+      ${extras.length ? `<h2><span class="h-ico">${ICON.layers}</span>${tr("Dla porównania", "For comparison")}</h2>${extras.map(x => `
         <details class="extra ${x.lang}">
           <summary><span class="badge ${x.lang}">${LANG_NAMES[x.lang]}</span>${inline(x.title)}</summary>
           <div class="extra-box">
@@ -461,34 +472,34 @@
           <div class="ex-body">
             <p>${inline(x.text)}</p>
             ${x.code ? `<div class="extra-code"><div class="tools">
-                <button type="button" class="tool ex-max" title="Pełny ekran">${ICON.expand}</button>
-                <button type="button" class="tool" data-act="copy-x" title="Kopiuj kod">${ICON.copy}</button></div>
+                <button type="button" class="tool ex-max" title="${tr("Pełny ekran", "Full screen")}">${ICON.expand}</button>
+                <button type="button" class="tool" data-act="copy-x" title="${tr("Kopiuj kod", "Copy code")}">${ICON.copy}</button></div>
               <pre><code class="language-${HL[x.lang]}">${esc(x.code)}</code></pre></div>` : ""}
           </div>
           </div>
         </details>`).join("")}` : ""}
 
       ${ex ? `
-      <h2><span class="h-ico">${ICON.code}</span>Spróbuj sam</h2>
+      <h2><span class="h-ico">${ICON.code}</span>${tr("Spróbuj sam", "Try it yourself")}</h2>
       <div class="exercise" id="exercise">
         <div class="focus-bar">
-          <div class="focus-title"><span class="num">${num}</span>Spróbuj sam: ${esc(l.title)}</div>
+          <div class="focus-title"><span class="num">${num}</span>${tr("Spróbuj sam", "Try it yourself")}: ${esc(l.title)}</div>
           ${fontSeg()}
           ${closeBtn}
         </div>
         <div class="ex-body">
           <p class="task">${inline(ex.task)}</p>
-          <div class="expected-row"><span class="label">Oczekiwany wynik:</span><pre class="expected-out">${esc(ex.expected)}</pre></div>
+          <div class="expected-row"><span class="label">${tr("Oczekiwany wynik", "Expected output")}:</span><pre class="expected-out">${esc(ex.expected)}</pre></div>
           <div class="editor-frame">
-            <div class="editor-head"><span class="dots"><i></i><i></i><i></i></span>Zadanie.kt
+            <div class="editor-head"><span class="dots"><i></i><i></i><i></i></span>${tr("Zadanie", "Task")}.kt
               <div class="tools">
-                <button type="button" class="tool ex-max" title="Pełny ekran">${ICON.expand}</button>
-                <button type="button" class="tool" data-act="copy-ex" title="Kopiuj kod">${ICON.copy}</button>
+                <button type="button" class="tool ex-max" title="${tr("Pełny ekran", "Full screen")}">${ICON.expand}</button>
+                <button type="button" class="tool" data-act="copy-ex" title="${tr("Kopiuj kod", "Copy code")}">${ICON.copy}</button>
               </div></div>
             ${ktBlock(ex.starter)}
           </div>
           <div class="btn-row">
-            <button type="button" class="btn" id="show-solution">Pokaż rozwiązanie</button>
+            <button type="button" class="btn" id="show-solution">${tr("Pokaż rozwiązanie", "Show solution")}</button>
           </div>
           <div class="solution" id="solution" hidden></div>
         </div>
@@ -497,11 +508,11 @@
       <div class="lesson-foot">
         <div class="left">
           <button type="button" class="btn ${done.has(l.id) ? "" : "primary"}" id="mark-done">
-            ${done.has(l.id) ? "Oznacz jako nieprzerobione" : `${ICON.check} Przerobione`}</button>
+            ${done.has(l.id) ? tr("Oznacz jako nieprzerobione", "Mark as not done") : `${ICON.check} ${tr("Przerobione", "Done")}`}</button>
           ${prev ? `<a class="prev-link" href="#/lekcja/${prev.id}">← ${esc(prev.title)}</a>` : ""}
         </div>
-        ${next ? `<a class="next-card" href="#/lekcja/${next.id}"><span><small>Następna lekcja${isOop(next) && !oop ? " · Obiektowo" : ""}</small><strong>${esc(next.title)}</strong></span><span class="arrow">→</span></a>`
-               : `<a class="next-card" href="#/sciaga"><span><small>Koniec ścieżki</small><strong>Przejdź do ściągi</strong></span><span class="arrow">→</span></a>`}
+        ${next ? `<a class="next-card" href="#/lekcja/${next.id}"><span><small>${tr("Następna lekcja", "Next lesson")}${isOop(next) && !oop ? tr(" · Obiektowo", " · Objects") : ""}</small><strong>${esc(next.title)}</strong></span><span class="arrow">→</span></a>`
+               : `<a class="next-card" href="#/sciaga"><span><small>${tr("Koniec ścieżki", "End of the path")}</small><strong>${tr("Przejdź do ściągi", "Go to the cheat sheet")}</strong></span><span class="arrow">→</span></a>`}
       </div>`;
 
     highlight(view);
@@ -563,13 +574,13 @@
       document.getElementById("show-solution").addEventListener("click", e => {
         const sol = document.getElementById("solution");
         if (sol.hidden) {
-          sol.innerHTML = `<div class="editor-frame"><div class="editor-head"><span class="dots"><i></i><i></i><i></i></span>Rozwiązanie.kt</div>${ktBlock(ex.solution)}</div>`;
+          sol.innerHTML = `<div class="editor-frame"><div class="editor-head"><span class="dots"><i></i><i></i><i></i></span>${tr("Rozwiązanie", "Solution")}.kt</div>${ktBlock(ex.solution)}</div>`;
           sol.hidden = false;
           mountPlaygrounds(sol);
-          e.currentTarget.textContent = "Ukryj rozwiązanie";
+          e.currentTarget.textContent = tr("Ukryj rozwiązanie", "Hide solution");
         } else {
           sol.hidden = true; sol.innerHTML = "";
-          e.currentTarget.textContent = "Pokaż rozwiązanie";
+          e.currentTarget.textContent = tr("Pokaż rozwiązanie", "Show solution");
         }
       });
     }
@@ -583,10 +594,14 @@
   // ---------- przykłady z wykładów ----------
   const MODE = {
     run: ["", ""],
-    wrap: ["main dopisany", "Kod ze slajdu jest wstawiony do funkcji `main()`, żeby dało się go uruchomić."],
-    split: ["main dopisany", "Na końcu dopisano funkcję `main()` z instrukcjami ze slajdu."],
-    decl: ["same deklaracje", "Slajd zawiera same deklaracje. Wypróbuj je w dopisanej na końcu funkcji `main()`."],
-    frag: ["fragment", "Fragment, który zakłada kod spoza slajdu, więc nie uruchomi się samodzielnie."]
+    wrap: [tr("main dopisany", "main added"), tr("Kod ze slajdu jest wstawiony do funkcji `main()`, żeby dało się go uruchomić.",
+      "The code from the slide is placed inside a `main()` function so that it can be run.")],
+    split: [tr("main dopisany", "main added"), tr("Na końcu dopisano funkcję `main()` z instrukcjami ze slajdu.",
+      "A `main()` function with the statements from the slide has been added at the end.")],
+    decl: [tr("same deklaracje", "declarations only"), tr("Slajd zawiera same deklaracje. Wypróbuj je w dopisanej na końcu funkcji `main()`.",
+      "The slide contains only declarations. Try them out in the `main()` function added at the end.")],
+    frag: [tr("fragment", "fragment"), tr("Fragment, który zakłada kod spoza slajdu, więc nie uruchomi się samodzielnie.",
+      "A fragment that relies on code outside the slide, so it will not run on its own.")]
   };
 
   // Playground ładowany dopiero, gdy przykład zbliża się do ekranu (na stronie jest ich kilkadziesiąt)
@@ -611,11 +626,11 @@
 
     const g = target.startsWith("poradnik:") && PORADNIKI.find(x => x.id === target.slice(9));
 
-    if (g) return `<span class="h-side"><a class="btn small ghost" href="#/poradnik/${g.id}">Poradnik: ${esc(g.title)} →</a></span>`;
+    if (g) return `<span class="h-side"><a class="btn small ghost" href="#/poradnik/${g.id}">${tr("Poradnik", "Guide")}: ${esc(g.title)} →</a></span>`;
 
     const l = LESSONS.find(x => x.id === target);
 
-    return l ? `<span class="h-side"><a class="btn small ghost" href="#/lekcja/${l.id}">Lekcja: ${esc(l.title)} →</a></span>` : "";
+    return l ? `<span class="h-side"><a class="btn small ghost" href="#/lekcja/${l.id}">${tr("Lekcja", "Lesson")}: ${esc(l.title)} →</a></span>` : "";
 
   }
 
@@ -623,6 +638,8 @@
   function renderLecture(id, n) {
     closeFocus();
     const w = WYKLADY.find(x => x.id === id);
+    // przykłady nieprzetłumaczonego jeszcze wykładu: otwórz polską wersję
+    if (!w && EN) { location.replace("../" + location.hash); return; }
     if (!w) { location.hash = "#/"; return; }
     setMode("lecture");
     document.body.classList.remove("oop");
@@ -634,12 +651,13 @@
     });
     const runnable = w.examples.filter(e => e.mode !== "frag").length;
     view.innerHTML = `<div class="lecture-root">
-      <div class="lesson-meta"><span class="pill">Przykłady z wykładu ${esc(lname(w.id))}</span>
-        <span class="pill plain">${w.examples.length} przykładów · ${runnable} do uruchomienia</span>
-        <span class="progress"><span class="seg-label">Czcionka kodu:</span>${fontSeg()}</span></div>
+      <div class="lesson-meta"><span class="pill">${tr("Przykłady z wykładu", "Examples from lecture")} ${esc(lname(w.id))}</span>
+        <span class="pill plain">${w.examples.length} ${tr("przykładów", "examples")} · ${runnable} ${tr("do uruchomienia", "runnable")}</span>
+        <span class="progress"><span class="seg-label">${tr("Czcionka kodu", "Code font")}:</span>${fontSeg()}</span></div>
       <header class="lesson-head">
         <h1><span class="num">${esc(lname(w.id))}</span>${esc(sierotki(w.title))}</h1>
-        <p class="intro">${inline("Kod ze slajdów wykładu, gotowy do uruchomienia i zmieniania. Na slajdzie kliknij ▶ przy przykładzie, żeby trafić prosto do niego. Gdy przykład korzysta z klas z wcześniejszych slajdów, są one ukryte nad kodem i rozwiniesz je przyciskiem w edytorze. Podczas pisania edytor podpowiada nazwy (także Ctrl+Spacja).")}</p>
+        <p class="intro">${inline(tr("Kod ze slajdów wykładu, gotowy do uruchomienia i zmieniania. Na slajdzie kliknij ▶ przy przykładzie, żeby trafić prosto do niego. Gdy przykład korzysta z klas z wcześniejszych slajdów, są one ukryte nad kodem i rozwiniesz je przyciskiem w edytorze. Podczas pisania edytor podpowiada nazwy (także Ctrl+Spacja).",
+          "Code from the lecture slides, ready to run and change. On a slide, click ▶ next to an example to go straight to it. When an example uses classes from earlier slides, they are hidden above the code, and you can expand them with a button in the editor. The editor suggests names as you type (also with Ctrl+Space)."))}</p>
       </header>
       ${sections.map(sec => `
         <h2><span class="h-ico">${ICON.code}</span>${esc(sec.title)}
@@ -655,8 +673,8 @@
               <span class="badge kt">${exNum(e)}</span><span class="hint ex-slide">${inline(e.slide)}</span>
               ${MODE[e.mode][0] ? `<span class="pill plain">${MODE[e.mode][0]}</span>` : ""}
               <div class="tools">
-                <button type="button" class="tool ex-max" title="Pełny ekran">${ICON.expand}</button>
-                <button type="button" class="tool" data-act="copy" title="Kopiuj kod">${ICON.copy}</button></div>
+                <button type="button" class="tool ex-max" title="${tr("Pełny ekran", "Full screen")}">${ICON.expand}</button>
+                <button type="button" class="tool" data-act="copy" title="${tr("Kopiuj kod", "Copy code")}">${ICON.copy}</button></div>
             </div>
             ${MODE[e.mode][1] ? `<p class="ex-note">${inline(MODE[e.mode][1])}</p>` : ""}
             <div class="panel-body">${ktBlock(e.code, e.mode === "frag" ? "data-highlight-only" : "")}</div>
@@ -705,15 +723,16 @@
     renderSidebar(null);
     view.innerHTML = `
       <header class="lesson-head cheat-head">
-        <h1>Ściąga</h1>
-        <p class="intro">Wpisz, co znasz z ${lang === "both" ? "C lub Pythona" : LANG_NAMES[lang]}, np. <code>range</code>, <code>printf</code>, <code>ternary</code>, <code>stała</code>. Wpisy z Javy (z lekcji obiektowych) są widoczne zawsze, np. <code>static</code>, <code>extends</code>.</p>
+        <h1>${tr("Ściąga", "Cheat sheet")}</h1>
+        <p class="intro">${tr(`Wpisz, co znasz z ${lang === "both" ? "C lub Pythona" : LANG_NAMES[lang]}, np. <code>range</code>, <code>printf</code>, <code>ternary</code>, <code>stała</code>. Wpisy z Javy (z lekcji obiektowych) są widoczne zawsze, np. <code>static</code>, <code>extends</code>.`,
+          `Type something you know from ${lang === "both" ? "C or Python" : LANG_NAMES[lang]}, e.g. <code>range</code>, <code>printf</code>, <code>ternary</code>, <code>constant</code>. Entries from Java (from the lessons on objects) are always visible, e.g. <code>static</code>, <code>extends</code>.`)}</p>
       </header>
       <div class="cheat-controls">
-        <input class="search" id="search" type="search" placeholder="Szukaj konstrukcji, np. printf, range, static…" autocomplete="off" value="${esc(lastSearch)}">
+        <input class="search" id="search" type="search" placeholder="${tr("Szukaj konstrukcji, np. printf, range, static…", "Search for a construct, e.g. printf, range, static…")}" autocomplete="off" value="${esc(lastSearch)}">
         <div class="filter-pills" id="cheat-filter">
-          <button type="button" data-t="all">Wszystkie</button>
-          <button type="button" data-t="syntax">Składnia</button>
-          <button type="button" data-t="oop">Obiektowo</button>
+          <button type="button" data-t="all">${tr("Wszystkie", "All")}</button>
+          <button type="button" data-t="syntax">${tr("Składnia", "Syntax")}</button>
+          <button type="button" data-t="oop">${tr("Obiektowo", "Objects")}</button>
         </div>
       </div>
       <div class="cheat-count" id="cheat-count"></div>
@@ -741,7 +760,7 @@
     if (words.length && !rows.length)
       rows = candidates.filter(matches(c => [c.src, c.kt, c.note, c.lesson.title, c.lesson.keywords].join(" ")));
     document.getElementById("cheat-count").textContent =
-      words.length ? `Wyniki: ${rows.length}` : `Wszystkie wpisy: ${rows.length}`;
+      words.length ? `${tr("Wyniki", "Results")}: ${rows.length}` : `${tr("Wszystkie wpisy", "All entries")}: ${rows.length}`;
     const groups = [];
     rows.forEach(c => {
       const g = groups[groups.length - 1];
@@ -757,7 +776,8 @@
             <div class="cheat-note">${inline(c.note || "")}</div>
           </div>`).join("")}
       </section>`).join("")
-      : `<p class="empty">Brak wpisów. Spróbuj innego słowa, zmień filtr albo przełącz „Porównuj z” na „oba”.</p>`;
+      : `<p class="empty">${tr("Brak wpisów. Spróbuj innego słowa, zmień filtr albo przełącz „Porównuj z” na „oba”.",
+          "No entries. Try another word, change the filter or switch “Compare with” to “both”.")}</p>`;
   }
 
   // ---------- poradniki ----------
@@ -770,7 +790,7 @@
     renderSidebar("poradnik:" + id);
     const link = ([label, href]) => `<a class="btn small ghost" href="${esc(href)}">${inline(label)} →</a>`;
     view.innerHTML = `<div class="guide-root">
-      <div class="lesson-meta"><span class="pill">Poradnik</span></div>
+      <div class="lesson-meta"><span class="pill">${tr("Poradnik", "Guide")}</span></div>
       <header class="lesson-head">
         <h1>${esc(sierotki(g.title))}</h1>
         <p class="intro">${inline(g.intro)}</p>
@@ -790,8 +810,10 @@
   }
 
   // ---------- router ----------
+  const langLink = document.getElementById("lang-switch");
   function route() {
     const h = location.hash;
+    if (langLink) langLink.href = (EN ? "../" : "en/") + h;      // ta sama lekcja lub wykład w drugim języku
     if (h.startsWith("#/lekcja/")) renderLesson(decodeURIComponent(h.slice(9)));
     else if (h === "#/sciaga") renderCheat();
     else if (h.startsWith("#/poradnik/")) renderGuide(decodeURIComponent(h.slice(11)));
